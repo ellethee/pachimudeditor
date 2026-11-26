@@ -40,6 +40,7 @@ REVISIONS: tuple[str, ...] = (
     "e5a1c9d37b42", "a7b2d94c1e60", "b8c3e05d2f71", "a9e3c4d7f152", "c4d8e1a7b930", "d1a5b9c3e7f2",
     "e3b7c1d5a902", "f6a2c8d4e1b7", "a7d1e5c9b3f4", "b8e2d4f6a1c3", "c9f3a5b7d2e4", "d1a4b6c8e2f5",
     "e2b5c7d9f1a3", "f3c6d8e0a2b4", "a4f7c1d9b3e6", "b5d9f1a3c7e8", "b5d9e1f3a7c2",
+    "c7e2a9d4b1f8", "d8f3b0e5c2a9", "a1c4e7b2d935", "d4e7a1c9b358",
 )  # fmt: skip
 """Revisioni alembic del gioco note, dalla piu' vecchia (`alembic/versions` del repo pachimud)."""
 
@@ -68,6 +69,10 @@ REVISION_NOTES: dict[str, str] = {
     "a4f7c1d9b3e6": "player_character.rented_at e rent_cost (pensione)",
     "b5d9f1a3c7e8": "tabella room_objects (oggetti a terra delle stanze SAVE_ROOM)",
     "b5d9e1f3a7c2": "player_character.hometown (stanza di word of recall)",
+    "c7e2a9d4b1f8": "player_character.transfer_day e transfer_count (accrediti bancari)",
+    "d8f3b0e5c2a9": "player_character.safe_box (cassetta di sicurezza)",
+    "a1c4e7b2d935": "tabelle clan, clan_member e clan_diary",
+    "d4e7a1c9b358": "player_character.quests e missions",
 }
 HEAD = REVISIONS[-1]
 """L'ultima revisione nota."""
@@ -182,6 +187,11 @@ EXPECTED: dict[str, dict[str, Col]] = {
         "rented_at": _c("datetime", null=True, since=26),
         "rent_cost": _c("int", default=0, since=26),
         "hometown": _c("int", null=True, since=28),
+        "transfer_day": _c("str", since=29),
+        "transfer_count": _c("int", default=0, since=29),
+        "safe_box": _c("list", null=True, since=30),
+        "quests": _c("dict", since=32),
+        "missions": _c("dict", since=32),
         "created_at": _c("datetime", default=_now),
         "last_played_at": _c("datetime", null=True),
     },
@@ -204,6 +214,37 @@ EXPECTED: dict[str, dict[str, Col]] = {
         "room_vnum": _ID,
         "objects": _c("list", since=27),
     },
+    "clan": {
+        "id": _ID,
+        "tag": _c("str", since=31),
+        "name": _c("str", since=31),
+        "glory": _c("int", default=0, since=31),
+        "glory_record": _c("int", default=0, since=31),
+        "xp_bank": _c("int", default=0, since=31),
+        "shout": _c("str", since=31),
+        "titles": _c("dict", since=31),
+        "created_at": _c("datetime", default=_now, since=31),
+    },
+    "clan_member": {
+        "id": _ID,
+        "clan_id": _c("int", since=31),
+        "name_key": _c("str", since=31),
+        "name": _c("str", since=31),
+        "account_id": _c("int", null=True, since=31),
+        "social_level": _c("int", default=10, since=31),
+        "military_level": _c("int", default=10, since=31),
+        "is_captain": _c("bool", since=31),
+        "mercenary": _c("bool", since=31),
+        "vote": _c("str", null=True, since=31),
+        "diary_read": _c("int", default=0, since=31),
+        "joined_at": _c("datetime", default=_now, since=31),
+    },
+    "clan_diary": {
+        "id": _ID,
+        "clan_id": _c("int", since=31),
+        "text": _c("str", since=31),
+        "created_at": _c("datetime", default=_now, since=31),
+    },
 }
 """Tabella -> colonna -> specifica, per la revisione `HEAD`."""
 
@@ -218,7 +259,7 @@ OPTIONAL_TABLES: dict[str, str] = {
 }
 """Tabella -> capability che spegne se manca."""
 
-UNUSED_TABLES: tuple[str, ...] = ("room_objects",)
+UNUSED_TABLES: tuple[str, ...] = ("room_objects", "clan", "clan_member", "clan_diary")
 """Tabelle del gioco che l'editor non legge (qui solo per il confronto coi modelli): se mancano non si segnala nulla."""
 
 CLASS_NAMES: dict[str, str] = {"account": "Account", "player_character": "PlayerCharacter"}

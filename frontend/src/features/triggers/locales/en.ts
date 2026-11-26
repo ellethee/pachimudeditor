@@ -106,7 +106,7 @@ const en: PachiMessages<typeof it> = {
       alignment: 'Alignment',
       alignments: { good: 'good', neutral: 'neutral', evil: 'evil' },
       other: 'Other conditions (JSON)',
-      otherHint: 'or, mobexists, objexists, stat, ifsaves and the game\'s other conditions, as a JSON object.',
+      otherHint: 'or, quest, mobexists, objexists, stat, ifsaves and the game\'s other conditions, as a JSON object.',
       unknown: 'unknown condition: {key}',
     },
     types: {

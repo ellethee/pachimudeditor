@@ -469,7 +469,7 @@ class SocialItem(SocialBody):
 SCHEMAS_DIR = Path(__file__).parents[2] / "schemas"
 """Copia versionata dei JSON Schema del gioco (`pachimud json-schema`); `tests/test_pachimud_files.py` la confronta col gioco."""
 
-SchemaName = Annotated[str, PathParam(pattern=r"^(pachimud|character-class|race|zone|rooms|mobs|objects|resets)$")]
+SchemaName = Annotated[str, PathParam(pattern=r"^(pachimud|character-class|race|zone|rooms|mobs|objects|resets|quests|specs)$")]
 
 
 @router.get("/schemas/{name}", response_model=dict[str, Any])

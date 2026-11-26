@@ -244,7 +244,7 @@ OWNER_TYPES: dict[str, tuple[str, ...]] = {
 MP_VERBS = (
     "mptransfer", "mpgoto", "mpat", "mpload", "mppurge", "mpkill", "mpforce", "mpset", "mpunset", "mpadd", "mpdamage", "mpheal", "mpgiveexp",
     "mpgivemoney", "mpcast", "mpscast", "block", "mpopen", "mpclose", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo", "mpimpugno",
-    "mpaggressive", "mpposition",
+    "mpaggressive", "mpposition", "mpquest",
 )  # fmt: skip
 """Comandi MP veri (oltre a `mpecho*`/`mpasound`, validi per tutti)."""
 MOB_ONLY_MP = ("mpgoto", "mpkill", "mpforce", "mpcast", "mpscast", "mpcommand", "mpjunk", "mpscrap", "mpprendo", "mpposo", "mpimpugno")
@@ -646,11 +646,19 @@ class ObjectBaseProto(BaseModel):
     sex: str = "NEUTRAL"
     material: Optional[Literal["METAL", "MINERAL", "ORGANIC"]] = None
     spec: Optional[str] = None
+    clan_id: Optional[str] = None
+    """Sigla del clan per `CLAN_ONLY`."""
     extra_flags: list[str] = []
     wear_flags: list[str] = []
     affects: dict[str, int] = {}
     extra_descriptions: list[LoaderExtraDescription] = []
     scripts: list[LoaderTrigger] = []
+
+    @field_validator("clan_id", mode="before")
+    @classmethod
+    def _clan_tag(cls, v: object) -> object:
+        """Sigla minuscola; `0` o vuoto = nessun clan."""
+        return None if v in (None, "", 0, "0") else str(v).strip().lower()
 
     @field_validator("sex")
     @classmethod

@@ -7,6 +7,7 @@ riga): se non e' valido non si scrive nulla. Un testo identico a quello su disco
 invalidata: la lettura successiva (zone, stanze, mob...) rilegge i file dal disco.
 """
 
+import os
 import hashlib
 from pathlib import Path
 from typing import Annotated, Any
@@ -22,11 +23,11 @@ from pachimudeditor.sdk import require_capability
 from pachimudeditor_adapter_pachimud.apps.content.files_store import MAX_BYTES
 from pachimudeditor_adapter_pachimud.editor.db import PachimudDep, ReadOnlyGuard
 from pachimudeditor_adapter_pachimud.loaders import LoaderResetFile, LoaderZone, validate_entry
-from pachimudeditor_adapter_pachimud.store import LIST_KEY, PREFIX, FileKind, YamlStore, new_yaml, plain, write_text_atomic
+from pachimudeditor_adapter_pachimud.store import LIST_KEY, PREFIX, YamlStore, new_yaml, plain, write_text_atomic
 
 router = get_router(name="content", deps=[Depends(require_capability("supports_content_races")), ReadOnlyGuard])
 
-SCHEMA_OF: dict[str, str] = {"zone": "zone", "rooms": "rooms", "mobs": "mobs", "objects": "objects", "resets": "resets"}
+SCHEMA_OF: dict[str, str] = {"zone": "zone", "rooms": "rooms", "mobs": "mobs", "objects": "objects", "resets": "resets", "quests": "quests"}
 """Tipo di file -> nome dello schema di `GET /content/schemas/{name}`."""
 MAX_ISSUES = 20
 """Violazioni riportate al massimo in una risposta 422."""
@@ -65,7 +66,16 @@ def _etag(data: bytes) -> str:
     return hashlib.sha1(data).hexdigest()[:16]  # noqa: S324 - solo impronta di cambiamento, non sicurezza
 
 
-def _entry(store: YamlStore, path: Path, kind: FileKind, data: bytes) -> dict[str, Any]:
+def _files(store: YamlStore) -> dict[Path, str]:
+    """I file YAML delle zone che l'editor conosce, piu' i `quest*.yaml` (per l'editor grezzo: nessun altro modello li legge)."""
+    found: dict[Path, str] = dict(store.files_on_disk())
+    if store.root.is_dir():
+        for current, _dirs, names in os.walk(store.root):
+            found.update({Path(current, n): "quests" for n in names if n.startswith("quest") and n.endswith(".yaml")})
+    return dict(sorted(found.items()))
+
+
+def _entry(store: YamlStore, path: Path, kind: Any, data: bytes) -> dict[str, Any]:
     rel = path.relative_to(store.root)
     return {
         "path": rel.as_posix(),
@@ -78,9 +88,9 @@ def _entry(store: YamlStore, path: Path, kind: FileKind, data: bytes) -> dict[st
     }
 
 
-def _resolve(store: YamlStore, rel: str) -> tuple[Path, FileKind]:
+def _resolve(store: YamlStore, rel: str) -> tuple[Path, Any]:
     """Il file `rel` se e' fra quelli che il gioco legge (404 `pachimud.zonefile_not_found` altrimenti)."""
-    for path, kind in store.files_on_disk().items():
+    for path, kind in _files(store).items():
         if path.relative_to(store.root).as_posix() == rel:
             return path, kind
     raise api_error(404, "pachimud.zonefile_not_found", path=rel)
@@ -108,7 +118,7 @@ def _issue(doc: Any, error: ValidationError, prefix: tuple[Any, ...] = ()) -> li
     return out
 
 
-def _check(kind: FileKind, text: str) -> None:
+def _check(kind: Any, text: str) -> None:
     """Legge il testo come YAML e lo valida come file di tipo `kind` (stessi modelli del gioco); 422 se non va."""
     try:
         doc = new_yaml().load(text)
@@ -124,6 +134,8 @@ def _check(kind: FileKind, text: str) -> None:
     issues: list[dict[str, Any]] = []
     if not isinstance(doc, dict):
         issues.append({"field": "", "line": 1, "message": "il file deve contenere una mappa YAML"})
+    elif kind == "quests":
+        pass  # il gioco ha lo schema (`quests.json`, per l'editor); qui basta che sia YAML
     elif kind in ("zone", "resets"):
         try:
             (LoaderZone if kind == "zone" else LoaderResetFile).model_validate(plain(doc))
@@ -159,7 +171,7 @@ def _check(kind: FileKind, text: str) -> None:
 async def list_zone_files(adapter: PachimudDep) -> list[dict[str, Any]]:
     """I file YAML delle zone (anche quelli rotti), per percorso."""
     store = adapter.sync()
-    return [_entry(store, p, k, p.read_bytes()) for p, k in store.files_on_disk().items()]
+    return [_entry(store, p, k, p.read_bytes()) for p, k in _files(store).items()]
 
 
 @router.get("/zonefiles/{rel:path}", response_model=ZoneFileContent)

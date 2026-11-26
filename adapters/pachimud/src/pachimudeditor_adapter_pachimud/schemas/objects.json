@@ -125,6 +125,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -323,6 +335,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -532,6 +556,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -721,6 +757,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -937,6 +985,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -1884,6 +1944,21 @@
           "default": null,
           "title": "Stat"
         },
+        "quest": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
         "or": {
           "anyOf": [
             {
@@ -2036,6 +2111,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -2259,6 +2346,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -2448,6 +2547,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -2695,6 +2806,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -2894,6 +3017,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -3088,6 +3223,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -3335,6 +3482,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -3523,6 +3682,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -3713,6 +3884,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -3918,6 +4101,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -4107,6 +4302,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -4320,6 +4527,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -4522,6 +4741,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -4722,6 +4953,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],
@@ -5032,6 +5275,18 @@
           "title": "Extra Flags",
           "type": "array"
         },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -5245,6 +5500,18 @@
           },
           "title": "Extra Flags",
           "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
         },
         "wear_flags": {
           "default": [],

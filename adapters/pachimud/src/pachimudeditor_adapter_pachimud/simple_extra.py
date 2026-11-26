@@ -33,6 +33,7 @@ TABLE: dict[str, dict[str, tuple[str, Any]]] = {
         "maxLevel": ("max_level", None),
         "objectSex": ("sex", "NEUTRAL"),
         "objectMaterial": ("material", None),
+        "clanId": ("clan_id", None),
         "spec": ("spec", None),
     },
 }

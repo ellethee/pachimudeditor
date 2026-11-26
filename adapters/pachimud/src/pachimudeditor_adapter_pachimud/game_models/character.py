@@ -5,7 +5,7 @@
 """The `PlayerCharacter` model: a player-controlled character owned by an `Account`."""
 
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
+from typing import Any, TYPE_CHECKING
 
 import sqlalchemy as sa
 from sqlalchemy import ForeignKey
@@ -177,6 +177,16 @@ class PlayerCharacter(Base):
     """Quando il personaggio e' andato in pensione con `rent` (vuoto: non e' in pensione)."""
     rent_cost: Mapped[int] = mapped_column(default=0, nullable=False)
     """Costo giornaliero della pensione (`rent`)."""
+    safe_box: Mapped[list[dict] | None] = mapped_column(sa.JSON, default=None, nullable=True)
+    """Cassetta di sicurezza della banca (`None`: non comprata)."""
+    transfer_day: Mapped[str] = mapped_column(default="", nullable=False)
+    """Giorno (UTC) dell'ultimo accredito bancario."""
+    transfer_count: Mapped[int] = mapped_column(default=0, nullable=False)
+    """Accrediti fatti in `transfer_day`."""
+    quests: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Quest di zona: attive, concluse, legend."""
+    missions: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Missioni degli assegnatari."""
     hometown: Mapped[int | None] = mapped_column(default=None, nullable=True)
     """Stanza a cui riporta `word of recall` (`player.hometown` di LeU)."""
     created_at: Mapped[datetime] = mapped_column(nullable=False, default=lambda: datetime.now(UTC))

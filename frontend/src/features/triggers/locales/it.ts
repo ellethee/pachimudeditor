@@ -103,7 +103,7 @@ export default {
       alignment: 'Allineamento',
       alignments: { good: 'buono', neutral: 'neutrale', evil: 'malvagio' },
       other: 'Altre condizioni (JSON)',
-      otherHint: 'or, mobexists, objexists, stat, ifsaves e le altre condizioni del gioco, come oggetto JSON.',
+      otherHint: 'or, quest, mobexists, objexists, stat, ifsaves e le altre condizioni del gioco, come oggetto JSON.',
       unknown: 'condizione sconosciuta: {key}',
     },
     types: {

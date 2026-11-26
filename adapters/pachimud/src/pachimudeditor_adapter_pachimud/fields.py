@@ -40,7 +40,7 @@ EXTRA: dict[ResourceType, list[ExtraFieldDescriptor]] = {
     "object": [
         xf("area"), xf("extraDescriptions", "json"), xf("typeFields", "json"), xf("scripts", "json"), xf("durability", "number"),
         xf("minLevel", "number", nullable=True), xf("maxLevel", "number", nullable=True), xf("objectSex", "enum", "pachimudObjectSex"),
-        xf("objectMaterial", "enum", "pachimudMaterial", nullable=True), xf("spec", "enum", "pachimudObjectSpecs", nullable=True),
+        xf("objectMaterial", "enum", "pachimudMaterial", nullable=True), xf("clanId", nullable=True), xf("spec", "enum", "pachimudObjectSpecs", nullable=True),
     ],
     "exit": [xf("isMale", "boolean"), xf("openCmd", "enum", "openCmd", nullable=True), xf("climb", "boolean")],
 }  # fmt: skip

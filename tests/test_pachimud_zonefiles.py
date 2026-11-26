@@ -6,7 +6,7 @@ import pytest
 from pachimudeditor.common.adapters.registry import get_registry
 
 from tests.helpers import data, error_code
-from tests.support.stack import zones_dir
+from tests.support.stack import write_world_file, zones_dir
 
 URL = "/api/content/zonefiles"
 MOBS = "ZonaAlfa/mobs.yaml"
@@ -81,3 +81,23 @@ async def test_read_only_world(client: httpx.AsyncClient, monkeypatch: pytest.Mo
     assert data(await client.get(URL)) and data(await client.get(f"{URL}/{MOBS}"))["text"] == old
     assert error_code(await client.put(f"{URL}/{MOBS}", json={"text": old + "# x\n"}), 409) == "world.read_only"
     assert (zones_dir() / MOBS).read_text() == old
+
+
+async def test_quest_files_are_listed_and_edited_as_yaml(client: httpx.AsyncClient) -> None:
+    """I `quest*.yaml` della zona compaiono con lo schema `quests`; si scrivono come YAML (un YAML rotto e' 422)."""
+    write_world_file("ZonaAlfa/quests.yaml", "quests:\n  - id: prova\n")
+    try:
+        await _quest_checks(client)
+    finally:
+        (zones_dir() / "ZonaAlfa" / "quests.yaml").unlink(missing_ok=True)
+
+
+async def _quest_checks(client: httpx.AsyncClient) -> None:
+    """Controlli sul file `quests.yaml` appena scritto."""
+    listed = data(await client.get("/api/content/zonefiles"))
+    entry = next(e for e in listed if e["name"] == "quests.yaml")
+    assert entry["kind"] == "quests" and entry["schemaName"] == "quests"
+    assert data(await client.get("/api/content/schemas/quests"))["type"] == "object"
+    assert data(await client.put("/api/content/zonefiles/ZonaAlfa/quests.yaml", json={"text": "quests:\n  - id: altra\n"}))["size"] > 0
+    bad = await client.put("/api/content/zonefiles/ZonaAlfa/quests.yaml", json={"text": "quests: [aperta\n"})
+    assert error_code(bad, 422) == "pachimud.yaml_invalid"

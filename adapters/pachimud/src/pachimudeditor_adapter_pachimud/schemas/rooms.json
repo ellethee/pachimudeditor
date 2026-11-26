@@ -881,6 +881,21 @@
           "default": null,
           "title": "Stat"
         },
+        "quest": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
         "or": {
           "anyOf": [
             {

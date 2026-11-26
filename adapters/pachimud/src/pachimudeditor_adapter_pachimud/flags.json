@@ -450,6 +450,18 @@
       "implemented": false
     },
     {
+      "name": "TAVERN",
+      "aliases": [
+        "TAVERNA"
+      ],
+      "description": {
+        "it": "Taverna: `menu`, `meal` (consumo) e `treat` (offro) servono il piatto del giorno del negoziante presente, sempre aperta.",
+        "en": "Tavern: `menu`, `meal` and `treat` serve the dish of the day of the shopkeeper present, always open."
+      },
+      "origin": "clessidra",
+      "implemented": true
+    },
+    {
       "name": "TRANSPORT",
       "aliases": [
         "TRASPORTO"
@@ -1493,7 +1505,7 @@
         "en": "Reserved to a clan."
       },
       "origin": "clessidra",
-      "implemented": false
+      "implemented": true
     },
     {
       "name": "BARBARIAN_CAN_TAKE",

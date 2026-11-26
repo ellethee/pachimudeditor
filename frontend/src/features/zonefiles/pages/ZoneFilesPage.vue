@@ -118,7 +118,7 @@ const zoneOptions = computed(() => [
 ])
 const kindOptions = computed(() => [
   { label: t('zonefiles.allKinds'), value: '' },
-  ...(['zone', 'rooms', 'mobs', 'objects', 'resets'] as const).map((k) => ({ label: t(`zonefiles.kinds.${k}`), value: k })),
+  ...(['zone', 'rooms', 'mobs', 'objects', 'resets', 'quests'] as const).map((k) => ({ label: t(`zonefiles.kinds.${k}`), value: k })),
 ])
 const filtered = computed(() => rows.value.filter((r) => (!zoneFilter.value || r.zone === zoneFilter.value) && (!kindFilter.value || r.kind === kindFilter.value)))
 const dirty = computed(() => text.value !== original.value)

@@ -1,0 +1,347 @@
+{
+  "$defs": {
+    "LoaderMissionGiver": {
+      "description": "Un mob assegnatario di missioni (Poldir, Ulav, Guelfus): i numeri li decide chi costruisce, il manuale non li fissa.",
+      "properties": {
+        "mob": {
+          "title": "Mob",
+          "type": "integer"
+        },
+        "min_level": {
+          "default": 6,
+          "minimum": 1,
+          "title": "Min Level",
+          "type": "integer"
+        },
+        "time_limit_minutes": {
+          "minimum": 1,
+          "title": "Time Limit Minutes",
+          "type": "integer"
+        },
+        "cooldown_minutes": {
+          "default": 30,
+          "minimum": 0,
+          "title": "Cooldown Minutes",
+          "type": "integer"
+        },
+        "mob_targets": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Mob Targets",
+          "type": "array"
+        },
+        "object_targets": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Object Targets",
+          "type": "array"
+        },
+        "points_min": {
+          "minimum": 0,
+          "title": "Points Min",
+          "type": "integer"
+        },
+        "points_max": {
+          "minimum": 0,
+          "title": "Points Max",
+          "type": "integer"
+        },
+        "gold_min": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gold Min",
+          "type": "integer"
+        },
+        "gold_max": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gold Max",
+          "type": "integer"
+        },
+        "penalty_points": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Penalty Points",
+          "type": "integer"
+        },
+        "rewards": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/MissionReward"
+          },
+          "title": "Rewards",
+          "type": "array"
+        }
+      },
+      "required": [
+        "mob",
+        "time_limit_minutes",
+        "points_min",
+        "points_max"
+      ],
+      "title": "LoaderMissionGiver",
+      "type": "object"
+    },
+    "LoaderQuest": {
+      "description": "Una quest di zona: la da' (`mpquest give`) un trigger di un mob, di un oggetto o di una stanza.",
+      "properties": {
+        "id": {
+          "pattern": "^\\w+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "requires": {
+          "$ref": "#/$defs/QuestRequires",
+          "default": {
+            "level": 0,
+            "classes": [],
+            "quests": []
+          }
+        },
+        "objectives": {
+          "items": {
+            "$ref": "#/$defs/QuestObjective"
+          },
+          "minItems": 1,
+          "title": "Objectives",
+          "type": "array"
+        },
+        "rewards": {
+          "$ref": "#/$defs/QuestRewards",
+          "default": {
+            "experience": 0,
+            "gold": 0,
+            "objects": []
+          }
+        },
+        "repeat_rewards": {
+          "default": false,
+          "title": "Repeat Rewards",
+          "type": "boolean"
+        },
+        "auto_complete": {
+          "default": false,
+          "title": "Auto Complete",
+          "type": "boolean"
+        },
+        "legend": {
+          "default": true,
+          "title": "Legend",
+          "type": "boolean"
+        },
+        "complete_message": {
+          "default": "",
+          "title": "Complete Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "objectives"
+      ],
+      "title": "LoaderQuest",
+      "type": "object"
+    },
+    "MissionReward": {
+      "description": "Un premio acquistabile coi punti missione (`missione compro`).",
+      "properties": {
+        "id": {
+          "pattern": "^\\w+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "integer"
+        },
+        "price": {
+          "minimum": 1,
+          "title": "Price",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "object",
+        "price"
+      ],
+      "title": "MissionReward",
+      "type": "object"
+    },
+    "QuestObjective": {
+      "description": "Un obiettivo. `kill` e `visit` avanzano da soli; `bring` si verifica al completamento; `talk` e `deliver` li segna un trigger\ncon `mpquest advance`.",
+      "properties": {
+        "id": {
+          "pattern": "^\\w+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "kill",
+            "bring",
+            "talk",
+            "deliver",
+            "visit"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "mob": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mob"
+        },
+        "object": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Object"
+        },
+        "room": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Room"
+        },
+        "count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "consume": {
+          "default": false,
+          "title": "Consume",
+          "type": "boolean"
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "title": "QuestObjective",
+      "type": "object"
+    },
+    "QuestRequires": {
+      "description": "Cosa serve per poter iniziare la quest (`mpquest give` la rifiuta altrimenti).",
+      "properties": {
+        "level": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Level",
+          "type": "integer"
+        },
+        "classes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Classes",
+          "type": "array"
+        },
+        "quests": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Quests",
+          "type": "array"
+        }
+      },
+      "title": "QuestRequires",
+      "type": "object"
+    },
+    "QuestRewards": {
+      "description": "I premi di una quest (tutti facoltativi).",
+      "properties": {
+        "experience": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Experience",
+          "type": "integer"
+        },
+        "gold": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "objects": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Objects",
+          "type": "array"
+        }
+      },
+      "title": "QuestRewards",
+      "type": "object"
+    }
+  },
+  "description": "Un file `quest*.yaml` di una zona.",
+  "properties": {
+    "quests": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderQuest"
+      },
+      "title": "Quests",
+      "type": "array"
+    },
+    "mission_givers": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderMissionGiver"
+      },
+      "title": "Mission Givers",
+      "type": "array"
+    }
+  },
+  "title": "LoaderQuestsFile",
+  "type": "object"
+}

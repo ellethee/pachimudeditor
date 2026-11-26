@@ -42,6 +42,7 @@ export const MP_USAGE: Record<string, string> = {
   mpimpugno: 'mpimpugno <oggetto>',
   mpaggressive: 'mpaggressive <mob|self> <0|1|on|off>',
   mpposition: 'mpposition <chi|self> <1-9>',
+  mpquest: 'mpquest give|complete|fail <chi> <quest> | mpquest advance <chi> <quest> <obiettivo>',
 }
 
 /** I comandi MP che richiedono un corpo: oggetti e stanze non li usano (né `mppurge self`). */
