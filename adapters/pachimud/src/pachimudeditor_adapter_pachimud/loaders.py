@@ -501,6 +501,39 @@ class LoaderShop(BaseModel):
         return value
 
 
+class StableMount(BaseModel):
+    """Una cavalcatura in vendita: il mob prototipo (con `PERSONAL_MOUNT`) e il prezzo."""
+
+    mob: int
+    price: int = Field(ge=0)
+
+
+class StableProto(BaseModel):
+    """Il campo `stable:` di uno stalliere (copia di `StableProto` del gioco)."""
+
+    mounts: list[StableMount] = Field(min_length=1)
+    min_ride: int = Field(default=86, ge=0, le=100)
+    quest: Optional[str] = None
+    name_cost: int = Field(default=0, ge=0)
+    color_cost: int = Field(default=0, ge=0)
+
+
+class MercenaryProto(BaseModel):
+    """Il campo `mercenary:` di un mob dell'agenzia dei mercenari: monete per ora-mud."""
+
+    cost: int = Field(gt=0)
+
+
+class MarketProto(BaseModel):
+    """Il campo `market:` di un oggetto di mercato (copia di `MarketProto` del gioco)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    role: int = Field(default=1, ge=1, le=8)
+    ingredients: dict[int, int] = {}
+    points: int = Field(default=1, ge=0)
+
+
 MobPosition = Literal["SLEEPING", "RESTING", "SITTING", "STANDING"]
 """Le posizioni di partenza ammesse per un mob."""
 
@@ -569,6 +602,8 @@ class LoaderMob(BaseModel):
     """Nomi di `ResistanceFlags`, sommati a quelli della razza."""
     spec: Optional[str] = None
     """Procedura speciale (nome del catalogo `specs.json`)."""
+    stable: Optional[StableProto] = None
+    mercenary: Optional[MercenaryProto] = None
 
     @field_validator("position", mode="before")
     @classmethod
@@ -648,6 +683,7 @@ class ObjectBaseProto(BaseModel):
     spec: Optional[str] = None
     clan_id: Optional[str] = None
     """Sigla del clan per `CLAN_ONLY`."""
+    market: Optional[MarketProto] = None
     extra_flags: list[str] = []
     wear_flags: list[str] = []
     affects: dict[str, int] = {}

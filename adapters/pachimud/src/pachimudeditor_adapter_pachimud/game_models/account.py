@@ -5,6 +5,7 @@
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
+import sqlalchemy as sa
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -28,6 +29,8 @@ class Account(Base):
     last_login_at: Mapped[datetime | None] = mapped_column(default=None, nullable=True)
     is_banned: Mapped[bool] = mapped_column(default=False, nullable=False)
     language: Mapped[str | None] = mapped_column(default=None, nullable=True)
+    objectives: Mapped[dict] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Obiettivi di profilo: contatori, visti, completati."""
     """Codice lingua dei messaggi; `None`: quella predefinita del server."""
 
     characters: Mapped[list[PlayerCharacter]] = relationship(back_populates="account")

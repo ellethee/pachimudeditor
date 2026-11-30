@@ -41,6 +41,7 @@ REVISIONS: tuple[str, ...] = (
     "e3b7c1d5a902", "f6a2c8d4e1b7", "a7d1e5c9b3f4", "b8e2d4f6a1c3", "c9f3a5b7d2e4", "d1a4b6c8e2f5",
     "e2b5c7d9f1a3", "f3c6d8e0a2b4", "a4f7c1d9b3e6", "b5d9f1a3c7e8", "b5d9e1f3a7c2",
     "c7e2a9d4b1f8", "d8f3b0e5c2a9", "a1c4e7b2d935", "d4e7a1c9b358",
+    "e6b1c3a9d7f2", "f2a8c5d1b7e4", "e6b2c8d4f1a9", "e1b0a7c3d291", "e2c9b8d4f302", "e3d0c1a5b413",
 )  # fmt: skip
 """Revisioni alembic del gioco note, dalla piu' vecchia (`alembic/versions` del repo pachimud)."""
 
@@ -73,6 +74,12 @@ REVISION_NOTES: dict[str, str] = {
     "d8f3b0e5c2a9": "player_character.safe_box (cassetta di sicurezza)",
     "a1c4e7b2d935": "tabelle clan, clan_member e clan_diary",
     "d4e7a1c9b358": "player_character.quests e missions",
+    "e6b1c3a9d7f2": "player_character.market (mercato)",
+    "f2a8c5d1b7e4": "player_character.runes",
+    "e6b2c8d4f1a9": "player_character.personal_mounts (cavalcature personali)",
+    "e1b0a7c3d291": "player_character.bounty (taglie)",
+    "e2c9b8d4f302": "player_character.duel (sfide)",
+    "e3d0c1a5b413": "account.objectives (obiettivi di profilo)",
 }
 HEAD = REVISIONS[-1]
 """L'ultima revisione nota."""
@@ -129,6 +136,7 @@ EXPECTED: dict[str, dict[str, Col]] = {
         "last_login_at": _c("datetime", null=True),
         "is_banned": _c("bool", default=False),
         "language": _c("str", null=True, since=9),
+        "objectives": _c("dict", default=dict, since=38),
     },
     "player_character": {
         "id": _ID,
@@ -187,11 +195,16 @@ EXPECTED: dict[str, dict[str, Col]] = {
         "rented_at": _c("datetime", null=True, since=26),
         "rent_cost": _c("int", default=0, since=26),
         "hometown": _c("int", null=True, since=28),
-        "transfer_day": _c("str", since=29),
+        "transfer_day": _c("str", default="", since=29),
         "transfer_count": _c("int", default=0, since=29),
         "safe_box": _c("list", null=True, since=30),
-        "quests": _c("dict", since=32),
-        "missions": _c("dict", since=32),
+        "quests": _c("dict", default=dict, since=32),
+        "missions": _c("dict", default=dict, since=32),
+        "market": _c("dict", default=dict, since=33),
+        "runes": _c("int", default=0, since=34),
+        "personal_mounts": _c("dict", default=dict, since=35),
+        "bounty": _c("dict", default=dict, since=36),
+        "duel": _c("dict", default=dict, since=37),
         "created_at": _c("datetime", default=_now),
         "last_played_at": _c("datetime", null=True),
     },

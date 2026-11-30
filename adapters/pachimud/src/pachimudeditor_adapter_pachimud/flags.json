@@ -387,7 +387,7 @@
         "en": "Arena: player versus player combat."
       },
       "origin": "clessidra",
-      "implemented": false
+      "implemented": true
     },
     {
       "name": "NO_INVADERS",
@@ -462,16 +462,28 @@
       "implemented": true
     },
     {
+      "name": "MARKET_STALLS",
+      "aliases": [
+        "BANCARELLE"
+      ],
+      "description": {
+        "it": "Le bancarelle del mercato: qui si produce, si affiggono le inserzioni e si fanno le compravendite (`market`).",
+        "en": "The market stalls: here you produce, post listings and trade (`market`)."
+      },
+      "origin": "clessidra",
+      "implemented": true
+    },
+    {
       "name": "TRANSPORT",
       "aliases": [
         "TRASPORTO"
       ],
       "description": {
-        "it": "Fa parte di un trasporto pubblico (carrozza, battello).",
-        "en": "Part of a public transport (coach, ferry)."
+        "it": "E' il mezzo di una linea di trasporto pubblico (carrozza, battello): si sale con `enter`, si scende con `leave`, `route` mostra la linea.",
+        "en": "The vehicle of a public transport line (coach, ferry): `enter` boards, `leave` gets off, `route` shows the line."
       },
       "origin": "clessidra",
-      "implemented": false
+      "implemented": true
     }
   ],
   "mob": [
@@ -843,7 +855,7 @@
         "en": "A bounty falls on whoever kills it."
       },
       "origin": "clessidra",
-      "implemented": false
+      "implemented": true
     },
     {
       "name": "QUEST_GIVER",
@@ -867,7 +879,7 @@
         "en": "Cannot be a quest target."
       },
       "origin": "clessidra",
-      "implemented": false
+      "implemented": true
     },
     {
       "name": "NO_XP_IF_KNOWN",
@@ -939,7 +951,7 @@
         "en": "A personal mount."
       },
       "origin": "clessidra",
-      "implemented": false
+      "implemented": true
     },
     {
       "name": "NO_SPELLS",

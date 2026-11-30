@@ -187,6 +187,16 @@ class PlayerCharacter(Base):
     """Quest di zona: attive, concluse, legend."""
     missions: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
     """Missioni degli assegnatari."""
+    runes: Mapped[int] = mapped_column(default=0, nullable=False)
+    """Rune accumulate."""
+    market: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Mercato di Clessidra: punti, prestigio, bancarella, licenza."""
+    personal_mounts: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Cavalcature personali."""
+    bounty: Mapped[dict[str, Any]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Taglie."""
+    duel: Mapped[dict[str, int]] = mapped_column(sa.JSON, default=dict, nullable=False)
+    """Sfide: vittorie, sconfitte, punti."""
     hometown: Mapped[int | None] = mapped_column(default=None, nullable=True)
     """Stanza a cui riporta `word of recall` (`player.hometown` di LeU)."""
     created_at: Mapped[datetime] = mapped_column(nullable=False, default=lambda: datetime.now(UTC))

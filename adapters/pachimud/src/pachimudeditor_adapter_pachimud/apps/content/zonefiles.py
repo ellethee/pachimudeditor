@@ -27,7 +27,15 @@ from pachimudeditor_adapter_pachimud.store import LIST_KEY, PREFIX, YamlStore, n
 
 router = get_router(name="content", deps=[Depends(require_capability("supports_content_races")), ReadOnlyGuard])
 
-SCHEMA_OF: dict[str, str] = {"zone": "zone", "rooms": "rooms", "mobs": "mobs", "objects": "objects", "resets": "resets", "quests": "quests"}
+SCHEMA_OF: dict[str, str] = {
+    "zone": "zone",
+    "rooms": "rooms",
+    "mobs": "mobs",
+    "objects": "objects",
+    "resets": "resets",
+    "quests": "quests",
+    "transports": "transports",
+}
 """Tipo di file -> nome dello schema di `GET /content/schemas/{name}`."""
 MAX_ISSUES = 20
 """Violazioni riportate al massimo in una risposta 422."""
@@ -67,11 +75,12 @@ def _etag(data: bytes) -> str:
 
 
 def _files(store: YamlStore) -> dict[Path, str]:
-    """I file YAML delle zone che l'editor conosce, piu' i `quest*.yaml` (per l'editor grezzo: nessun altro modello li legge)."""
+    """I file YAML delle zone che l'editor conosce, piu' i `quest*.yaml` e `transport*.yaml` (per l'editor grezzo: nessun altro modello li legge)."""
     found: dict[Path, str] = dict(store.files_on_disk())
     if store.root.is_dir():
         for current, _dirs, names in os.walk(store.root):
             found.update({Path(current, n): "quests" for n in names if n.startswith("quest") and n.endswith(".yaml")})
+            found.update({Path(current, n): "transports" for n in names if n.startswith("transport") and n.endswith(".yaml")})
     return dict(sorted(found.items()))
 
 
@@ -134,7 +143,7 @@ def _check(kind: Any, text: str) -> None:
     issues: list[dict[str, Any]] = []
     if not isinstance(doc, dict):
         issues.append({"field": "", "line": 1, "message": "il file deve contenere una mappa YAML"})
-    elif kind == "quests":
+    elif kind in ("quests", "transports"):
         pass  # il gioco ha lo schema (`quests.json`, per l'editor); qui basta che sia YAML
     elif kind in ("zone", "resets"):
         try:

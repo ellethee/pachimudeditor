@@ -1321,6 +1321,28 @@
           "default": null,
           "title": "Spec"
         },
+        "stable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StableProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "mercenary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MercenaryProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "triggers": {
           "default": [],
           "items": {
@@ -1343,6 +1365,21 @@
         "damage_dice"
       ],
       "title": "LoaderMob",
+      "type": "object"
+    },
+    "MercenaryProto": {
+      "description": "Un mercenario assoldabile: quanto costa a ora-mud (il manuale non dice come si calcola: lo scrive chi costruisce).",
+      "properties": {
+        "cost": {
+          "exclusiveMinimum": 0,
+          "title": "Cost",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "cost"
+      ],
+      "title": "MercenaryProto",
       "type": "object"
     },
     "MobNoise": {
@@ -1488,6 +1525,75 @@
         }
       },
       "title": "ShopProto",
+      "type": "object"
+    },
+    "StableMount": {
+      "description": "Una cavalcatura in vendita: il mob prototipo (con il flag `PERSONAL_MOUNT`) e il prezzo.",
+      "properties": {
+        "mob": {
+          "title": "Mob",
+          "type": "integer"
+        },
+        "price": {
+          "minimum": 0,
+          "title": "Price",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mob",
+        "price"
+      ],
+      "title": "StableMount",
+      "type": "object"
+    },
+    "StableProto": {
+      "description": "Le regole di uno stalliere. I requisiti del manuale sono Cavalcare «almeno Perfetto» e la quest «I finimenti di una cavalcatura».",
+      "properties": {
+        "mounts": {
+          "items": {
+            "$ref": "#/$defs/StableMount"
+          },
+          "minItems": 1,
+          "title": "Mounts",
+          "type": "array"
+        },
+        "min_ride": {
+          "default": 86,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Min Ride",
+          "type": "integer"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
+        "name_cost": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Name Cost",
+          "type": "integer"
+        },
+        "color_cost": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Color Cost",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mounts"
+      ],
+      "title": "StableProto",
       "type": "object"
     },
     "Trigger": {

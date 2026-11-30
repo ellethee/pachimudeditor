@@ -1,0 +1,77 @@
+{
+  "$defs": {
+    "LoaderTransport": {
+      "description": "Una linea: un mezzo (una stanza col flag `TRANSPORT`) che va avanti e indietro lungo una lista di fermate.",
+      "properties": {
+        "id": {
+          "pattern": "^\\w+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "default": "coach",
+          "enum": [
+            "coach",
+            "ferry"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "vehicle_room": {
+          "title": "Vehicle Room",
+          "type": "integer"
+        },
+        "stops": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "title": "Stops",
+          "type": "array"
+        },
+        "stop_seconds": {
+          "default": 10,
+          "minimum": 1,
+          "title": "Stop Seconds",
+          "type": "integer"
+        },
+        "fare": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Fare",
+          "type": "integer"
+        },
+        "keywords": {
+          "default": "",
+          "title": "Keywords",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "vehicle_room",
+        "stops"
+      ],
+      "title": "LoaderTransport",
+      "type": "object"
+    }
+  },
+  "description": "Un file `transport*.yaml`.",
+  "properties": {
+    "transports": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderTransport"
+      },
+      "title": "Transports",
+      "type": "array"
+    }
+  },
+  "title": "LoaderTransportsFile",
+  "type": "object"
+}

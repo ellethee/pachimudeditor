@@ -137,6 +137,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -347,6 +358,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -568,6 +590,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -769,6 +802,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -997,6 +1041,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -2124,6 +2179,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -2358,6 +2424,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -2559,6 +2636,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -2818,6 +2906,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -3029,6 +3128,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -3235,6 +3345,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -3494,6 +3615,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -3695,6 +3827,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -3758,6 +3901,35 @@
         "object_type"
       ],
       "title": "LightProto",
+      "type": "object"
+    },
+    "MarketProto": {
+      "additionalProperties": false,
+      "description": "Regole del mercato di Clessidra (manuale 8.5) di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette non sono nel manuale (si scoprono giocando): stanno qui, nei dati dell'oggetto che si ottiene.",
+      "properties": {
+        "role": {
+          "default": 1,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Role",
+          "type": "integer"
+        },
+        "ingredients": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Ingredients",
+          "type": "object"
+        },
+        "points": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Points",
+          "type": "integer"
+        }
+      },
+      "title": "MarketProto",
       "type": "object"
     },
     "MissileProto": {
@@ -3896,6 +4068,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -4113,6 +4296,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -4314,6 +4508,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -4539,6 +4744,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -4753,6 +4969,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -4965,6 +5192,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],
@@ -5287,6 +5525,17 @@
           "default": null,
           "title": "Clan Id"
         },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "wear_flags": {
           "default": [],
           "items": {
@@ -5512,6 +5761,17 @@
           ],
           "default": null,
           "title": "Clan Id"
+        },
+        "market": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MarketProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "wear_flags": {
           "default": [],

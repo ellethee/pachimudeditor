@@ -13,11 +13,11 @@
     {
       "name": "agente_mercenari",
       "clessidra": "spec_AgenteMercenari",
-      "status": "inert",
+      "status": "implemented",
       "requires": [],
       "description": {
-        "it": "Procedura speciale di Clessidra `AgenteMercenari`: nome riservato, non ancora implementato.",
-        "en": "Clessidra special procedure `AgenteMercenari`: reserved name, not implemented yet."
+        "it": "L'agenzia dei mercenari: `list` elenca i mob con `mercenary` nella stanza; `assoldo` e `congedo` li ingaggiano e li licenziano.",
+        "en": "The mercenary agency: `list` shows the mobs with `mercenary` in the room; `hire` and `dismiss` engage and fire them."
       }
     },
     {
@@ -963,11 +963,13 @@
     {
       "name": "stalliere",
       "clessidra": "spec_Stalliere",
-      "status": "inert",
-      "requires": [],
+      "status": "implemented",
+      "requires": [
+        "stable"
+      ],
       "description": {
-        "it": "Procedura speciale di Clessidra `Stalliere`: nome riservato, non ancora implementato.",
-        "en": "Clessidra special procedure `Stalliere`: reserved name, not implemented yet."
+        "it": "Lo stalliere dei box: serve `stable` (cavalcature personali in vendita con `list` e `buy`).",
+        "en": "The stable master: needs `stable` (personal mounts sold with `list` and `buy`)."
       }
     },
     {

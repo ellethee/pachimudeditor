@@ -86,10 +86,12 @@ async def test_read_only_world(client: httpx.AsyncClient, monkeypatch: pytest.Mo
 async def test_quest_files_are_listed_and_edited_as_yaml(client: httpx.AsyncClient) -> None:
     """I `quest*.yaml` della zona compaiono con lo schema `quests`; si scrivono come YAML (un YAML rotto e' 422)."""
     write_world_file("ZonaAlfa/quests.yaml", "quests:\n  - id: prova\n")
+    write_world_file("ZonaAlfa/transports.yaml", "transports:\n  - id: linea\n")
     try:
         await _quest_checks(client)
     finally:
         (zones_dir() / "ZonaAlfa" / "quests.yaml").unlink(missing_ok=True)
+        (zones_dir() / "ZonaAlfa" / "transports.yaml").unlink(missing_ok=True)
 
 
 async def _quest_checks(client: httpx.AsyncClient) -> None:
@@ -98,6 +100,8 @@ async def _quest_checks(client: httpx.AsyncClient) -> None:
     entry = next(e for e in listed if e["name"] == "quests.yaml")
     assert entry["kind"] == "quests" and entry["schemaName"] == "quests"
     assert data(await client.get("/api/content/schemas/quests"))["type"] == "object"
+    transport = next(e for e in listed if e["name"] == "transports.yaml")
+    assert transport["kind"] == "transports" and data(await client.get("/api/content/schemas/transports"))["type"] == "object"
     assert data(await client.put("/api/content/zonefiles/ZonaAlfa/quests.yaml", json={"text": "quests:\n  - id: altra\n"}))["size"] > 0
     bad = await client.put("/api/content/zonefiles/ZonaAlfa/quests.yaml", json={"text": "quests: [aperta\n"})
     assert error_code(bad, 422) == "pachimud.yaml_invalid"

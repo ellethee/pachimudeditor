@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from pachifast.i18n import api_error
+from pydantic import ValidationError
 
 SPECS_FILE = Path(__file__).with_name("schemas") / "specs.json"
 """Copia di `json-schema/specs.json` del gioco (`pachimud json-schema`)."""
@@ -26,6 +27,8 @@ TABLE: dict[str, dict[str, tuple[str, Any]]] = {
         "resistances": ("resistance", []),
         "vulnerabilities": ("vulnerability", []),
         "spec": ("spec", None),
+        "stable": ("stable", None),
+        "mercenary": ("mercenary", None),
     },
     "object": {
         "durability": ("durability", -1),
@@ -35,6 +38,7 @@ TABLE: dict[str, dict[str, tuple[str, Any]]] = {
         "objectMaterial": ("material", None),
         "clanId": ("clan_id", None),
         "spec": ("spec", None),
+        "market": ("market", None),
     },
 }
 """Risorsa -> {chiave di `extra`: (chiave del file, valore di default che il file omette)}."""
@@ -73,13 +77,39 @@ def out(kind: str, model: Any) -> dict[str, Any]:
     return result
 
 
+def _models() -> dict[str, Any]:
+    """I campi che sono sotto-modelli del loader: nome del file -> modello (per confrontare e normalizzare)."""
+    from pachimudeditor_adapter_pachimud import loaders
+
+    return {
+        "noise": loaders.MobNoise, "current": loaders.RoomCurrent, "teleport": loaders.RoomTeleport,
+        "stable": loaders.StableProto, "mercenary": loaders.MercenaryProto, "market": loaders.MarketProto,
+    }  # fmt: skip
+
+
+def _normal(name: str, value: Any) -> Any:
+    """Un sotto-modello come va scritto: validato (ValidationError -> 422 dal chiamante) e ridotto ai campi diversi dal default."""
+    model = _models().get(name)
+    if model is None or not isinstance(value, dict):
+        return value
+    from pachimudeditor_adapter_pachimud.mapping import invalid
+
+    try:
+        return model.model_validate(value).model_dump(exclude_defaults=True)
+    except ValidationError as error:
+        raise invalid(error, name) from error
+
+
 def apply(kind: str, raw: Any, extra: dict[str, Any]) -> None:
-    """Scrive in `raw` (la voce del file, modifica selettiva) i campi presenti in `extra`."""
-    from pachimudeditor_adapter_pachimud.mapping import put
+    """Scrive in `raw` (la voce del file, modifica selettiva) i campi presenti in `extra`; un sotto-modello equivalente a quello nel file resta com'e'."""
+    from pachimudeditor_adapter_pachimud.mapping import plain, put
 
     for key, (name, default) in TABLE[kind].items():
         if key in extra:
-            put(raw, name, _clean(kind, key, extra[key], default), default=default)
+            value = _normal(name, _clean(kind, key, extra[key], default))
+            if isinstance(value, dict) and name in raw and _normal(name, plain(raw[name])) == value:
+                continue
+            put(raw, name, value, default=default)
 
 
 def values(kind: str, extra: dict[str, Any]) -> dict[str, Any]:
@@ -87,7 +117,7 @@ def values(kind: str, extra: dict[str, Any]) -> dict[str, Any]:
     result: dict[str, Any] = {}
     for key, (name, default) in TABLE[kind].items():
         if key in extra:
-            value = _clean(kind, key, extra[key], default)
+            value = _normal(name, _clean(kind, key, extra[key], default))
             if value is not None and value != default:
                 result[name] = value
     return result
