@@ -1,7 +1,7 @@
 /** Tipi dei file YAML grezzi delle zone (`/api/content/zonefiles`). */
 
 /** Tipo di file di zona. */
-export type ZoneFileKind = 'zone' | 'rooms' | 'mobs' | 'objects' | 'resets' | 'quests' | 'transports'
+export type ZoneFileKind = 'zone' | 'rooms' | 'mobs' | 'objects' | 'resets' | 'quests' | 'transports' | 'wild'
 
 /** Un file di zona nell'elenco. */
 export interface IZoneFileEntry {

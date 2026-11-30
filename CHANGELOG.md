@@ -4,6 +4,8 @@ Un solo file per i cinque pacchetti. Le release sono sezioni `## <pacchetto> X.Y
 
 ## Non rilasciato
 
+- **pachimud**: allineamento al gioco E2 (7712e9a): schema `wild.json` e `wild*.yaml` nei file grezzi di zona (filtro «Wilderness»), colonna `player_character.souls` (revisione `e7d3a9c5b126`), etichette Controllo `wild-*`.
+
 - Adapter pachimud e frontend, allineamento al gioco F10.11 D1-E1 (mercato, trasporti, cavalcature, mercenari, taglie): `schemas/transports.json` copiato e i `transport*.yaml` compaiono nei file grezzi (filtro «Trasporti»); mob con `stable` e `mercenary` e oggetti con `market` (campi JSON in `extra`, validati con i modelli del gioco e riscritti solo se cambiano); flag nuovi dal catalogo; spec attive nel catalogo; etichette it/en dei codici `transport-*`. Schema database: revisioni `e6b1c3a9d7f2`, `f2a8c5d1b7e4`, `e6b2c8d4f1a9`, `e1b0a7c3d291`, `e2c9b8d4f302`, `e3d0c1a5b413`; colonne `player_character` (`market`, `runes`, `personal_mounts`, `bounty`, `duel`) e `account.objectives`.
 
 - Adapter pachimud e frontend, allineamento al gioco F10.11 (quest, clan, banca): `schemas/quests.json` copiato e i file `quest*.yaml` compaiono nei file grezzi delle zone (filtro «Quest», schema nell'editor; si controlla solo che siano YAML); oggetti con `clanId` (per `CLAN_ONLY`); flag `TAVERN`; verbo MP `mpquest` e condizione `quest` (nel campo JSON delle altre condizioni); etichette it/en dei codici `quest-*` e `trigger-quest-missing`. Schema database: revisioni `c7e2a9d4b1f8`, `d8f3b0e5c2a9`, `a1c4e7b2d935`, `d4e7a1c9b358`, colonne `player_character` (`transfer_day`, `transfer_count`, `safe_box`, `quests`, `missions`), tabelle `clan*` (ignorate dall'editor, `UNUSED_TABLES`).

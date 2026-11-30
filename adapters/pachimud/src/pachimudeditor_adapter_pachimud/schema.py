@@ -42,6 +42,7 @@ REVISIONS: tuple[str, ...] = (
     "e2b5c7d9f1a3", "f3c6d8e0a2b4", "a4f7c1d9b3e6", "b5d9f1a3c7e8", "b5d9e1f3a7c2",
     "c7e2a9d4b1f8", "d8f3b0e5c2a9", "a1c4e7b2d935", "d4e7a1c9b358",
     "e6b1c3a9d7f2", "f2a8c5d1b7e4", "e6b2c8d4f1a9", "e1b0a7c3d291", "e2c9b8d4f302", "e3d0c1a5b413",
+    "e7d3a9c5b126",
 )  # fmt: skip
 """Revisioni alembic del gioco note, dalla piu' vecchia (`alembic/versions` del repo pachimud)."""
 
@@ -80,6 +81,7 @@ REVISION_NOTES: dict[str, str] = {
     "e1b0a7c3d291": "player_character.bounty (taglie)",
     "e2c9b8d4f302": "player_character.duel (sfide)",
     "e3d0c1a5b413": "account.objectives (obiettivi di profilo)",
+    "e7d3a9c5b126": "player_character.souls (anime del Necromante)",
 }
 HEAD = REVISIONS[-1]
 """L'ultima revisione nota."""
@@ -205,6 +207,7 @@ EXPECTED: dict[str, dict[str, Col]] = {
         "personal_mounts": _c("dict", default=dict, since=35),
         "bounty": _c("dict", default=dict, since=36),
         "duel": _c("dict", default=dict, since=37),
+        "souls": _c("int", default=0, since=39),
         "created_at": _c("datetime", default=_now),
         "last_played_at": _c("datetime", null=True),
     },

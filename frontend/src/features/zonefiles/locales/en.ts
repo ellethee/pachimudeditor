@@ -17,7 +17,7 @@ const en: PachiMessages<typeof it> = {
     filterZone: 'Zone',
     filterKind: 'Kind',
     columns: { zone: 'Zone', file: 'File', kind: 'Kind', size: 'Size' },
-    kinds: { zone: 'Zone', rooms: 'Rooms', mobs: 'Mobs', objects: 'Objects', resets: 'Resets', quests: 'Quests', transports: 'Transports' },
+    kinds: { zone: 'Zone', rooms: 'Rooms', mobs: 'Mobs', objects: 'Objects', resets: 'Resets', quests: 'Quests', transports: 'Transports', wild: 'Wild' },
     issues: 'Schema violations (first {n})',
     issueLine: 'line {line}',
     changedTitle: 'The file changed on disk',

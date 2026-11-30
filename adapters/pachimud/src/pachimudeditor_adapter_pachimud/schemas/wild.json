@@ -1,0 +1,133 @@
+{
+  "$defs": {
+    "LoaderWildBlock": {
+      "description": "Un blocco di wild: una griglia di simboli, una riga per `y` (la prima e' a nord), una colonna per `x` (la prima e' a ovest).",
+      "properties": {
+        "block": {
+          "minimum": 1,
+          "title": "Block",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "terrains": {
+          "additionalProperties": {
+            "$ref": "#/$defs/WildTerrain"
+          },
+          "title": "Terrains",
+          "type": "object"
+        },
+        "rows": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        },
+        "links": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/WildLink"
+          },
+          "title": "Links",
+          "type": "array"
+        }
+      },
+      "required": [
+        "block",
+        "name",
+        "terrains",
+        "rows"
+      ],
+      "title": "LoaderWildBlock",
+      "type": "object"
+    },
+    "WildLink": {
+      "description": "Un ingresso: la cella `x`,`y` e' un'area di gioco (`@`) e, andando verso `direction`, si entra nella stanza `target_vnum`.",
+      "properties": {
+        "x": {
+          "exclusiveMaximum": 50,
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "exclusiveMaximum": 50,
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "direction": {
+          "default": "NORTH",
+          "title": "Direction",
+          "type": "string"
+        },
+        "target_vnum": {
+          "title": "Target Vnum",
+          "type": "integer"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "target_vnum"
+      ],
+      "title": "WildLink",
+      "type": "object"
+    },
+    "WildTerrain": {
+      "description": "Un tipo di terreno: il simbolo che lo rappresenta sulla mappa e come sono le celle che lo usano.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "sector_type": {
+          "default": "FIELD",
+          "title": "Sector Type",
+          "type": "string"
+        },
+        "flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "WildTerrain",
+      "type": "object"
+    }
+  },
+  "description": "Un file `wild*.yaml`.",
+  "properties": {
+    "blocks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderWildBlock"
+      },
+      "title": "Blocks",
+      "type": "array"
+    }
+  },
+  "title": "LoaderWildFile",
+  "type": "object"
+}

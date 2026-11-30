@@ -14,7 +14,7 @@ export default {
     filterZone: 'Zona',
     filterKind: 'Tipo',
     columns: { zone: 'Zona', file: 'File', kind: 'Tipo', size: 'Dimensione' },
-    kinds: { zone: 'Zona', rooms: 'Stanze', mobs: 'Mob', objects: 'Oggetti', resets: 'Reset', quests: 'Quest', transports: 'Trasporti' },
+    kinds: { zone: 'Zona', rooms: 'Stanze', mobs: 'Mob', objects: 'Oggetti', resets: 'Reset', quests: 'Quest', transports: 'Trasporti', wild: 'Wilderness' },
     issues: 'Violazioni dello schema (prime {n})',
     issueLine: 'riga {line}',
     changedTitle: 'Il file è cambiato sul disco',

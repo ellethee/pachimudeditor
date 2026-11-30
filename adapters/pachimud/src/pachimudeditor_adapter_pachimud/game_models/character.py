@@ -197,6 +197,8 @@ class PlayerCharacter(Base):
     """Taglie."""
     duel: Mapped[dict[str, int]] = mapped_column(sa.JSON, default=dict, nullable=False)
     """Sfide: vittorie, sconfitte, punti."""
+    souls: Mapped[int] = mapped_column(default=0, nullable=False)
+    """Anime immagazzinate dal Necromante."""
     hometown: Mapped[int | None] = mapped_column(default=None, nullable=True)
     """Stanza a cui riporta `word of recall` (`player.hometown` di LeU)."""
     created_at: Mapped[datetime] = mapped_column(nullable=False, default=lambda: datetime.now(UTC))
