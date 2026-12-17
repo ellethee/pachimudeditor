@@ -1,0 +1,54 @@
+race_id: half_dwarf
+name: Half-Dwarf
+description: A mix of dwarven toughness and human versatility, rude but loyal.
+mob_only: false
+who_name: HalfDwarf
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+stats:  # punteggi di base (tabella di rollaggio)
+  strength: 9
+  wisdom: 9
+  intelligence: 8
+  dexterity: 8
+  constitution: 12
+  charisma: 5
+max_stats:  # punteggi massimi in rollaggio
+  strength: 16
+  wisdom: 16
+  intelligence: 15
+  dexterity: 15
+  constitution: 16
+  charisma: 13
+points: 17  # punti assegnabili in rollaggio
+class_max_level:  # livello massimo per classe (0 = non ammessa); le classi con Necromante mancano
+  mage: 0
+  cleric: 50
+  warrior: 50
+  thief: 50
+  druid: 0
+  monk: 0
+  barbarian: 0
+  sorcerer: 0
+  paladin: 50
+  ranger: 0
+  psi: 0
+class_choices:  # classi singole e combinazioni multi-classe
+  - [cleric]
+  - [warrior]
+  - [thief]
+  - [paladin]
+  - [cleric, warrior]
+  - [warrior, thief]
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [100, 150]
+    weight: [120, 180]
+  female:
+    height: [100, 150]
+    weight: [100, 160]
+default_language: dwarvish
+class_skills:
+  thief: {}
+order: 15

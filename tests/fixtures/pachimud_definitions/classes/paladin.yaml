@@ -1,0 +1,111 @@
+class_id: paladin
+index: 8
+name: Paladin
+abbreviation: Pa
+description: A class of holy warriors who join martial skill and divine power.
+attrs_priority:  # ordine di default dei punteggi alla creazione
+  - strength
+  - wisdom
+  - constitution
+  - charisma
+  - dexterity
+  - intelligence
+exp_per_level:  # livelli 1-50 (51-60 immortali): esperienza totale per raggiungere il livello
+  [0, 1, 1000, 2500, 4700, 9200, 18000, 36000, 72000, 144000, 288000, 530000, 800000, 1100000, 1400000, 1700000, 2000000, 2300000, 2600000, 2900000, 3200000, 3600000, 4000000, 4400000, 4800000, 5200000, 5600000, 6000000, 6400000, 6900000, 7400000, 8000000, 9000000, 10000000, 11000000, 12000000, 13000000, 14000000, 16000000, 18000000, 20000000, 23000000, 26000000, 29000000, 32000000, 35000000, 38000000, 43000000, 48000000, 53000000, 60000000, 229500000, 231000000, 232000000, 233000000, 234000000, 235000000, 236000000, 237000000, 238000000, 239000000]
+titles:  # titolo maschile e femminile per livello (indice = livello)
+  - {male: Man, female: Woman}
+  - {male: Holy Page, female: Holy Page}
+  - {male: Holy Squire, female: Holy Squire}
+  - {male: Holy Warrior, female: Holy Warrior}
+  - {male: Protector, female: Protector}
+  - {male: Defender, female: Defender}
+  - {male: Crusader, female: Crusader}
+  - {male: Holy Brother, female: Holy Sister}
+  - {male: Knight, female: Knight}
+  - {male: Knight Defender, female: Knight Defender}
+  - {male: Knight Crusader, female: Knight Crusader}
+  - {male: Bodyguard, female: Bodyguard}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Paladin, female: Paladin}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Grand Knight, female: Grand Knight}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Defender, female: Paladin Defender}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Paladin Crusader, female: Paladin Crusader}
+  - {male: Grand Paladin, female: Grand Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+  - {male: Immortal Paladin, female: Immortal Paladin}
+thac0:  # THAC0 per livello: piu' basso e' meglio
+  [100, 20, 20, 19, 19, 18, 18, 17, 17, 16, 16, 15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+hp_gain:  # number(n, m) sotto until_level, poi flat_after; + bonus Costituzione, diviso per le classi
+  dice: [3, 16]
+  until_level: 10
+  flat_after: 4
+saving_throws:  # tiri salvezza per livello (indice = livello): piu' basso e' meglio
+  para: [11, 10, 10, 10, 9, 9, 9, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  rod: [16, 14, 14, 14, 13, 13, 13, 11, 11, 11, 10, 10, 10, 9, 9, 9, 8, 8, 8, 6, 6, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  petri: [15, 13, 13, 13, 12, 12, 12, 10, 10, 10, 9, 9, 9, 8, 8, 8, 7, 7, 7, 5, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  breath: [18, 16, 16, 16, 15, 15, 15, 13, 13, 13, 12, 12, 12, 11, 11, 11, 10, 10, 10, 8, 8, 7, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  spell: [17, 15, 15, 15, 14, 14, 14, 12, 12, 12, 11, 11, 11, 10, 10, 10, 9, 9, 9, 7, 7, 6, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+start_hp:  # 10 + un tiro di dice + bonus, diviso per le classi
+  dice: [1, 10]
+  bonus: 0
+  group: fighter
+mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
+  base: 100
+  per_level: 5
+  level_divisor: 4
+start_alignment: 1000  # allineamento iniziale
+magic_order: 4  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
+cast_order: 4  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
+abilities: [bash, kick, rescue, disarm, heroic, blessing, layhands, warcry, panic_flee, memorize, first_aid]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 5  # colonna in `allspells`
+letters: p  # lettere di `advance`
+attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30
+affects: [DETECT_EVIL, PROTECT_EVIL]  # `ClassSpecificStuff`: il paladino buono vede il male e ne e' protetto
+affects_min_alignment: 350
+faith:  # il paladino resta buono; sotto 350 diventa guerriero
+  keep: extreme
+  steps: [950, 550, 350]
+  convert: {to: warrior, below: 350}
+level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
+  {below: 10, low: 16, high: 4, minimum: 6}

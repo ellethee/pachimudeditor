@@ -1,0 +1,58 @@
+race_id: snake_man
+name: Snake-Man
+description: A scaly humanoid with a forked tongue, devoted to the occult and resistant to poison.
+mob_only: false
+who_name: Snake-Man
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+resistance:
+  - POISON
+stats:  # punteggi di base (tabella di rollaggio)
+  strength: 8
+  wisdom: 8
+  intelligence: 7
+  dexterity: 10
+  constitution: 12
+  charisma: 7
+max_stats:  # punteggi massimi in rollaggio
+  strength: 15
+  wisdom: 16
+  intelligence: 16
+  dexterity: 16
+  constitution: 15
+  charisma: 15
+points: 12  # punti assegnabili in rollaggio
+class_max_level:  # livello massimo per classe (0 = non ammessa); le classi con Necromante mancano
+  mage: 50
+  cleric: 0
+  warrior: 50
+  thief: 50
+  druid: 0
+  monk: 0
+  barbarian: 0
+  sorcerer: 50
+  paladin: 0
+  ranger: 50
+  psi: 0
+class_choices:  # classi singole e combinazioni multi-classe
+  - [mage]
+  - [warrior]
+  - [thief]
+  - [sorcerer]
+  - [ranger]
+  - [mage, warrior]
+  - [warrior, thief]
+  - [mage, thief]
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [160, 200]
+    weight: [120, 180]
+  female:
+    height: [150, 180]
+    weight: [100, 160]
+default_language: reptilian
+class_skills:
+  thief: {}
+order: 13

@@ -1,0 +1,59 @@
+race_id: half_gnome
+name: Half-Gnome
+description: A cross between humans and gnomes, inventive and fond of the arcane arts.
+mob_only: false
+who_name: HalfGnome
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+stats:  # punteggi di base (tabella di rollaggio)
+  strength: 8
+  wisdom: 10
+  intelligence: 10
+  dexterity: 10
+  constitution: 10
+  charisma: 7
+max_stats:  # punteggi massimi in rollaggio
+  strength: 15
+  wisdom: 16
+  intelligence: 16
+  dexterity: 16
+  constitution: 15
+  charisma: 12
+points: 15  # punti assegnabili in rollaggio
+class_max_level:  # livello massimo per classe (0 = non ammessa); le classi con Necromante mancano
+  mage: 50
+  cleric: 50
+  warrior: 35
+  thief: 50
+  druid: 0
+  monk: 0
+  barbarian: 0
+  sorcerer: 50
+  paladin: 0
+  ranger: 50
+  psi: 50
+class_choices:  # classi singole e combinazioni multi-classe
+  - [mage]
+  - [cleric]
+  - [thief]
+  - [sorcerer]
+  - [psi]
+  - [cleric, ranger]
+  - [mage, cleric]
+  - [cleric, thief]
+  - [mage, warrior, thief]
+  - [warrior, psi]
+  - [thief, psi]
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [100, 150]
+    weight: [120, 180]
+  female:
+    height: [100, 150]
+    weight: [100, 160]
+default_language: gnomish
+class_skills:
+  thief: {}
+order: 16

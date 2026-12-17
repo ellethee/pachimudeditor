@@ -1,0 +1,2099 @@
+{
+  "$defs": {
+    "Condition": {
+      "additionalProperties": true,
+      "description": "Le verifiche di un `if`: valgono tutte insieme (e). Quelle su una creatura guardano `$n` (o il mob con `who: i`).",
+      "properties": {
+        "chance": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chance"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "hp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hp"
+        },
+        "sex": {
+          "anyOf": [
+            {
+              "enum": [
+                "male",
+                "female",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sex"
+        },
+        "race": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Race"
+        },
+        "class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class"
+        },
+        "carries": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Carries"
+        },
+        "is_player": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Player"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time"
+        },
+        "is_night": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Night"
+        },
+        "is_fighting": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Fighting"
+        },
+        "has_effect": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Effect"
+        },
+        "vnum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vnum"
+        },
+        "var": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Var"
+        },
+        "sameroom": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sameroom"
+        },
+        "cansee": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cansee"
+        },
+        "isimmort": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isimmort"
+        },
+        "ispresent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ispresent"
+        },
+        "inroom": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inroom"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "enum": [
+                "good",
+                "neutral",
+                "evil"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment"
+        },
+        "gold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gold"
+        },
+        "mana": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mana"
+        },
+        "move": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Move"
+        },
+        "hit_points": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hit Points"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "mobexists": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mobexists"
+        },
+        "objexists": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objexists"
+        },
+        "mobinroom": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mobinroom"
+        },
+        "ovnumhere": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumhere"
+        },
+        "ovnumroom": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumroom"
+        },
+        "otypehere": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypehere"
+        },
+        "ovnuminv": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnuminv"
+        },
+        "ovnumwear": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumwear"
+        },
+        "ovnumcarry": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumcarry"
+        },
+        "pcinzone": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinzone"
+        },
+        "pcinroom": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinroom"
+        },
+        "isweather": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isweather"
+        },
+        "isday": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isday"
+        },
+        "ismonth": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ismonth"
+        },
+        "ovnum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnum"
+        },
+        "objtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objtype"
+        },
+        "age": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age"
+        },
+        "numclass": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numclass"
+        },
+        "manaprcnt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manaprcnt"
+        },
+        "moveprcnt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Moveprcnt"
+        },
+        "goldbank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Goldbank"
+        },
+        "isgroupnumber": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isgroupnumber"
+        },
+        "ischarmed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ischarmed"
+        },
+        "ismounted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ismounted"
+        },
+        "isflying": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isflying"
+        },
+        "isfollow": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isfollow"
+        },
+        "hashit": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hashit"
+        },
+        "washit": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Washit"
+        },
+        "ifsaves": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ifsaves"
+        },
+        "hasmonoclass": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hasmonoclass"
+        },
+        "isresistant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isresistant"
+        },
+        "isimmune": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isimmune"
+        },
+        "issusceptible": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issusceptible"
+        },
+        "isholding": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isholding"
+        },
+        "iswearing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iswearing"
+        },
+        "stat": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "enum": [
+                  "str",
+                  "int",
+                  "wis",
+                  "con",
+                  "dex",
+                  "cha"
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stat"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
+        "pvar": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pvar"
+        },
+        "pcinzonenoimmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinzonenoimmo"
+        },
+        "pcinroomnoimmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinroomnoimmo"
+        },
+        "isgroupnumberhere": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isgroupnumberhere"
+        },
+        "otyperoom": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otyperoom"
+        },
+        "otypeinv": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypeinv"
+        },
+        "otypewear": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypewear"
+        },
+        "otypecarry": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypecarry"
+        },
+        "ovnumherecomplete": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumherecomplete"
+        },
+        "hasslotfilled": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hasslotfilled"
+        },
+        "ismobinvis": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ismobinvis"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "opened": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "boolean"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opened"
+        },
+        "lastcmd": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lastcmd"
+        },
+        "objval": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objval"
+        },
+        "hasquest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hasquest"
+        },
+        "nquest": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nquest"
+        },
+        "or": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Or"
+        },
+        "who": {
+          "default": "n",
+          "enum": [
+            "n",
+            "i"
+          ],
+          "title": "Who",
+          "type": "string"
+        }
+      },
+      "title": "Condition",
+      "type": "object"
+    },
+    "HarnessItem": {
+      "description": "Un finimento in vendita (`cavalcatura equipaggiamento`): uno per tipo su ogni cavalcatura, il nuovo sostituisce il vecchio.",
+      "properties": {
+        "id": {
+          "pattern": "^[a-z0-9_]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "slot": {
+          "enum": [
+            "saddle",
+            "barding",
+            "bags"
+          ],
+          "title": "Slot",
+          "type": "string"
+        },
+        "name": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Name",
+          "type": "object"
+        },
+        "price": {
+          "minimum": 0,
+          "title": "Price",
+          "type": "integer"
+        },
+        "hp": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Hp",
+          "type": "integer"
+        },
+        "mv": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Mv",
+          "type": "integer"
+        },
+        "armor": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Armor",
+          "type": "integer"
+        },
+        "ride": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Ride",
+          "type": "integer"
+        },
+        "carry": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Carry",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "slot",
+        "name",
+        "price"
+      ],
+      "title": "HarnessItem",
+      "type": "object"
+    },
+    "IfBlock": {
+      "description": "`if`/`else`: se la condizione e' vera le azioni di `then`, altrimenti quelle di `else`.",
+      "properties": {
+        "if": {
+          "$ref": "#/$defs/Condition"
+        },
+        "then": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/IfBlock"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Then",
+          "type": "array"
+        },
+        "else": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/IfBlock"
+              }
+            ]
+          },
+          "title": "Else",
+          "type": "array"
+        }
+      },
+      "required": [
+        "if",
+        "then"
+      ],
+      "title": "IfBlock",
+      "type": "object"
+    },
+    "LoaderMob": {
+      "additionalProperties": true,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "",
+          "description": "Nome del mob mostrato nei messaggi (come `short_description`)",
+          "title": "Name"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "detailed_description": {
+          "title": "Detailed Description",
+          "type": "string"
+        },
+        "level": {
+          "title": "Level",
+          "type": "integer"
+        },
+        "thac0": {
+          "title": "Thac0",
+          "type": "integer"
+        },
+        "attacks": {
+          "default": 1,
+          "title": "Attacks",
+          "type": "integer"
+        },
+        "armor_class": {
+          "title": "Armor Class",
+          "type": "integer"
+        },
+        "hp_dice": {
+          "title": "Hp Dice",
+          "type": "string"
+        },
+        "damage_dice": {
+          "title": "Damage Dice",
+          "type": "string"
+        },
+        "strength": {
+          "default": 0,
+          "title": "Strength",
+          "type": "integer"
+        },
+        "dexterity": {
+          "default": 0,
+          "title": "Dexterity",
+          "type": "integer"
+        },
+        "constitution": {
+          "default": 0,
+          "title": "Constitution",
+          "type": "integer"
+        },
+        "intelligence": {
+          "default": 0,
+          "title": "Intelligence",
+          "type": "integer"
+        },
+        "wisdom": {
+          "default": 0,
+          "title": "Wisdom",
+          "type": "integer"
+        },
+        "charisma": {
+          "default": 0,
+          "title": "Charisma",
+          "type": "integer"
+        },
+        "gold": {
+          "default": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "experience": {
+          "default": 0,
+          "title": "Experience",
+          "type": "integer"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        },
+        "position": {
+          "default": "STANDING",
+          "enum": [
+            "SLEEPING",
+            "RESTING",
+            "SITTING",
+            "STANDING"
+          ],
+          "title": "Position",
+          "type": "string"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "noise": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MobNoise"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alignment": {
+          "default": 0,
+          "title": "Alignment",
+          "type": "integer"
+        },
+        "race_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Race Id"
+        },
+        "class_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class Id"
+        },
+        "debuff_skill_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Debuff Skill Id"
+        },
+        "persona": {
+          "default": "",
+          "title": "Persona",
+          "type": "string"
+        },
+        "shop_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Shop Id"
+        },
+        "shop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShopProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "quest_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Quest Ids",
+          "type": "array"
+        },
+        "is_banker": {
+          "default": false,
+          "title": "Is Banker",
+          "type": "boolean"
+        },
+        "postmaster": {
+          "default": false,
+          "title": "Postmaster",
+          "type": "boolean"
+        },
+        "receptionist": {
+          "default": false,
+          "title": "Receptionist",
+          "type": "boolean"
+        },
+        "weapon_immunity": {
+          "anyOf": [
+            {
+              "maximum": 4,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weapon Immunity"
+        },
+        "affects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Affects",
+          "type": "array"
+        },
+        "immunity": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Immunity",
+          "type": "array"
+        },
+        "resistance": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Resistance",
+          "type": "array"
+        },
+        "vulnerability": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Vulnerability",
+          "type": "array"
+        },
+        "breath": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Breath",
+          "type": "array"
+        },
+        "breath_cost": {
+          "default": 30,
+          "title": "Breath Cost",
+          "type": "integer"
+        },
+        "teaches_class_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Teaches Class Ids"
+        },
+        "teaches_skill_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Teaches Skill Ids"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "stable": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StableProto"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "triggers": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Triggers",
+          "type": "array"
+        },
+        "mercenary": {
+          "description": "Un mercenario assoldabile: quanto costa a ora-mud (il manuale non dice come si calcola: lo scrive chi costruisce).",
+          "properties": {
+            "cost": {
+              "exclusiveMinimum": 0,
+              "title": "Cost",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "cost"
+          ],
+          "title": "MercenaryProto",
+          "type": "object"
+        },
+        "agency": {
+          "description": "L'agente di un'agenzia con mercenari a rotazione (spec `agente_mercenari`): quali prototipi usare e come si calcolano livello e costo.",
+          "properties": {
+            "pool": {
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 1,
+              "title": "Pool",
+              "type": "array"
+            },
+            "slots": {
+              "default": 3,
+              "minimum": 1,
+              "title": "Slots",
+              "type": "integer"
+            },
+            "rotate_hours": {
+              "default": 6,
+              "minimum": 1,
+              "title": "Rotate Hours",
+              "type": "integer"
+            },
+            "cost_per_level": {
+              "default": 2,
+              "exclusiveMinimum": 0,
+              "title": "Cost Per Level",
+              "type": "integer"
+            },
+            "level_bonus": {
+              "default": 2,
+              "minimum": 0,
+              "title": "Level Bonus",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "pool"
+          ],
+          "title": "AgencyProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "detailed_description",
+        "level",
+        "thac0",
+        "armor_class",
+        "hp_dice",
+        "damage_dice"
+      ],
+      "title": "LoaderMob",
+      "type": "object"
+    },
+    "MobNoise": {
+      "description": "Il mob rumoroso: ogni tanto emette un suono nella sua stanza (vicino) e nelle adiacenti (lontano).",
+      "properties": {
+        "near": {
+          "default": "",
+          "title": "Near",
+          "type": "string"
+        },
+        "far": {
+          "default": "",
+          "title": "Far",
+          "type": "string"
+        },
+        "chance": {
+          "default": 3,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Chance",
+          "type": "integer"
+        }
+      },
+      "title": "MobNoise",
+      "type": "object"
+    },
+    "ShopProto": {
+      "description": "Un negozio: cosa vende, cosa compra, a che prezzo e quando e' aperto.",
+      "properties": {
+        "produces": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Produces",
+          "type": "array"
+        },
+        "profit_buy": {
+          "default": 1.0,
+          "title": "Profit Buy",
+          "type": "number"
+        },
+        "profit_sell": {
+          "default": 0.0,
+          "title": "Profit Sell",
+          "type": "number"
+        },
+        "trades": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Trades",
+          "type": "array"
+        },
+        "room": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Room"
+        },
+        "open1": {
+          "default": 0,
+          "title": "Open1",
+          "type": "integer"
+        },
+        "close1": {
+          "default": 28,
+          "title": "Close1",
+          "type": "integer"
+        },
+        "open2": {
+          "default": 0,
+          "title": "Open2",
+          "type": "integer"
+        },
+        "close2": {
+          "default": 0,
+          "title": "Close2",
+          "type": "integer"
+        },
+        "hours": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Hours",
+          "type": "array"
+        },
+        "inventory_closed": {
+          "default": false,
+          "title": "Inventory Closed",
+          "type": "boolean"
+        },
+        "no_money_reaction": {
+          "default": "puke",
+          "enum": [
+            "puke",
+            "grin",
+            "none"
+          ],
+          "title": "No Money Reaction",
+          "type": "string"
+        },
+        "attacked_reaction": {
+          "default": "warn",
+          "enum": [
+            "warn",
+            "insult",
+            "none"
+          ],
+          "title": "Attacked Reaction",
+          "type": "string"
+        },
+        "messages": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "default": {},
+          "title": "Messages",
+          "type": "object"
+        },
+        "handler": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handler"
+        }
+      },
+      "title": "ShopProto",
+      "type": "object"
+    },
+    "StableMount": {
+      "description": "Una cavalcatura in vendita: il mob prototipo (con il flag `PERSONAL_MOUNT`) e il prezzo.",
+      "properties": {
+        "mob": {
+          "title": "Mob",
+          "type": "integer"
+        },
+        "price": {
+          "minimum": 0,
+          "title": "Price",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Rent",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mob",
+        "price"
+      ],
+      "title": "StableMount",
+      "type": "object"
+    },
+    "StableProto": {
+      "description": "Le regole di uno stalliere. I requisiti del manuale sono Cavalcare «almeno Perfetto» e la quest «I finimenti di una cavalcatura».",
+      "properties": {
+        "mounts": {
+          "items": {
+            "$ref": "#/$defs/StableMount"
+          },
+          "minItems": 1,
+          "title": "Mounts",
+          "type": "array"
+        },
+        "min_ride": {
+          "default": 86,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Min Ride",
+          "type": "integer"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
+        "name_cost": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Name Cost",
+          "type": "integer"
+        },
+        "color_cost": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Color Cost",
+          "type": "integer"
+        },
+        "gear": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HarnessItem"
+          },
+          "title": "Gear",
+          "type": "array"
+        },
+        "insurance_percent": {
+          "default": 20,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Insurance Percent",
+          "type": "integer"
+        },
+        "rune_hp": {
+          "default": 20,
+          "minimum": 0,
+          "title": "Rune Hp",
+          "type": "integer"
+        },
+        "rune_mv": {
+          "default": 20,
+          "minimum": 0,
+          "title": "Rune Mv",
+          "type": "integer"
+        },
+        "max_runes": {
+          "default": 5,
+          "minimum": 0,
+          "title": "Max Runes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mounts"
+      ],
+      "title": "StableProto",
+      "type": "object"
+    },
+    "Trigger": {
+      "description": "Un trigger: quando succede `type` (e `argument` e `chance` lo permettono) chi lo possiede esegue le `actions`.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^\\w+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "type": {
+          "enum": [
+            "speech",
+            "greet",
+            "give",
+            "random",
+            "death",
+            "fight",
+            "hitprcnt",
+            "act",
+            "tell",
+            "bribe",
+            "all_greet",
+            "entry",
+            "command",
+            "get",
+            "drop",
+            "wear",
+            "enter",
+            "exit",
+            "init",
+            "reset",
+            "hour",
+            "listen",
+            "wield",
+            "throw",
+            "remove",
+            "put",
+            "open",
+            "ocommand",
+            "rcommand",
+            "fightwashit"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "argument": {
+          "default": "",
+          "title": "Argument",
+          "type": "string"
+        },
+        "block": {
+          "default": false,
+          "title": "Block",
+          "type": "boolean"
+        },
+        "chance": {
+          "default": 100,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Chance",
+          "type": "integer"
+        },
+        "actions": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/IfBlock"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "actions"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "area": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Area"
+    },
+    "mobs": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderMob"
+      },
+      "title": "Mobs",
+      "type": "array"
+    }
+  },
+  "title": "LoaderMobsFile",
+  "type": "object"
+}

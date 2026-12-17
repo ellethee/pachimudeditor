@@ -1,0 +1,81 @@
+---
+race_id: elf
+name: Elf
+description: Graceful and intelligent race, known for their longevity and affinity with nature.
+mob_only: false
+who_name: Elf
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+affected_by:
+  - INFRARED
+resistance:
+  - CHARM
+vulnerability:
+  - IRON
+stats:
+  strength: 12
+  dexterity: 15
+  constitution: 11
+  intelligence: 14
+  wisdom: 13
+  charisma: 0
+max_stats:
+  strength: 16
+  dexterity: 21
+  constitution: 15
+  intelligence: 20
+  wisdom: 18
+  charisma: 18
+class_max_level:  # livello massimo per classe, 0 = non ammessa
+  mage: 51
+  cleric: 30
+  warrior: 20
+  thief: 51
+  druid: 51
+  monk: 20
+  barbarian: 0
+  sorcerer: 51
+  paladin: 40
+  ranger: 51
+  psi: 40
+class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
+  - [mage]
+  - [cleric]
+  - [warrior]
+  - [thief]
+  - [druid]
+  - [monk]
+  - [paladin]
+  - [ranger]
+  - [psi]
+  - [warrior, mage]
+  - [warrior, thief]
+  - [mage, thief]
+  - [mage, warrior, thief]
+  - [mage, cleric, warrior]
+  - [cleric, ranger]
+  - [mage, cleric]
+  - [warrior, psi]
+  - [thief, psi]
+stat_modifiers:  # ritocchi ai punteggi alla creazione
+  dexterity: 1
+  constitution: -1
+move_modifier: 20  # modificatore del movimento massimo
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [160, 200]
+    weight: [100, 150]
+  female:
+    height: [150, 180]
+    weight: [80, 230]
+default_language: elvish  # lingua parlata all'inizio
+class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
+  thief:
+    sneak: 10
+    hide: 5
+    steal: 15
+    backstab: 10
+    pick_lock: 10
+order: 2  # posizione nella scelta della razza

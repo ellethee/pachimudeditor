@@ -1,0 +1,57 @@
+race_id: dark_dwarf
+name: Dark Dwarf
+description: A dark-skinned cousin of the dwarves of the deep, gifted in magic and mind powers.
+mob_only: false
+who_name: DarkDwarf
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+affected_by:
+  - INFRARED
+stats:  # punteggi di base (tabella di rollaggio)
+  strength: 9
+  wisdom: 9
+  intelligence: 9
+  dexterity: 7
+  constitution: 12
+  charisma: 5
+max_stats:  # punteggi massimi in rollaggio
+  strength: 16
+  wisdom: 16
+  intelligence: 15
+  dexterity: 14
+  constitution: 17
+  charisma: 13
+points: 16  # punti assegnabili in rollaggio
+class_max_level:  # livello massimo per classe (0 = non ammessa); Necromante compreso
+  mage: 50
+  cleric: 0
+  warrior: 30
+  thief: 50
+  druid: 0
+  monk: 0
+  barbarian: 0
+  sorcerer: 50
+  paladin: 0
+  ranger: 0
+  psi: 50
+class_choices:  # classi singole e combinazioni multi-classe
+  - [mage]
+  - [thief]
+  - [sorcerer]
+  - [psi]
+  - [mage, warrior]
+  - [mage, thief]
+  - [warrior, psi]
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [100, 150]
+    weight: [120, 180]
+  female:
+    height: [100, 150]
+    weight: [100, 160]
+default_language: dwarvish
+class_skills:
+  thief: {}
+order: 14

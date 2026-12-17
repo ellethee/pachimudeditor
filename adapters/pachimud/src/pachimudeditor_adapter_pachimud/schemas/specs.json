@@ -1,0 +1,390 @@
+{
+  "mob": [
+    {
+      "name": "agente_mercenari",
+      "status": "inert",
+      "requires": [],
+      "description": {
+        "it": "Procedura speciale: nome riservato, non ancora implementato.",
+        "en": "Special procedure: reserved name, not implemented yet."
+      }
+    },
+    {
+      "name": "cacciatore_di_taglie",
+      "status": "inert",
+      "requires": [],
+      "description": {
+        "it": "Procedura speciale: nome riservato, non ancora implementato.",
+        "en": "Special procedure: reserved name, not implemented yet."
+      }
+    },
+    {
+      "name": "fabbro",
+      "status": "inert",
+      "requires": [],
+      "description": {
+        "it": "Procedura speciale: nome riservato, non ancora implementato.",
+        "en": "Special procedure: reserved name, not implemented yet."
+      }
+    },
+    {
+      "name": "guardia_cittadina",
+      "status": "implemented",
+      "requires": [],
+      "description": {
+        "it": "Attacca chi e' stato segnato come assassino (`PLR_KILLER`).",
+        "en": "Attacks anyone marked as a killer (`PLR_KILLER`)."
+      }
+    },
+    {
+      "name": "locandiere",
+      "status": "alias",
+      "requires": [
+        "receptionist"
+      ],
+      "description": {
+        "it": "E' il locandiere: serve `receptionist: true`.",
+        "en": "The innkeeper: needs `receptionist: true`."
+      }
+    },
+    {
+      "name": "maestro_alchimista",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_araldica",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_cacciatore",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_conoscenze_oggetti",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_equitazione",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_gilda",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_magico",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_marinaio",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_mimo",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_ofiologo",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_ornitologo",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_poliglotta",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_sapiente",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_specialista",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_storia",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "maestro_viandante",
+      "status": "alias",
+      "requires": [
+        "teaches_class_ids",
+        "teaches_skill_ids",
+        "flag:GUILDMASTER"
+      ],
+      "description": {
+        "it": "E' un maestro: serve `teaches_class_ids`, `teaches_skill_ids` o il flag `GUILDMASTER`.",
+        "en": "A teacher: needs `teaches_class_ids`, `teaches_skill_ids` or the `GUILDMASTER` flag."
+      }
+    },
+    {
+      "name": "negoziante",
+      "status": "alias",
+      "requires": [
+        "shop"
+      ],
+      "description": {
+        "it": "E' un negoziante: serve il campo `shop`.",
+        "en": "A shopkeeper: needs the `shop` field."
+      }
+    },
+    {
+      "name": "postino",
+      "status": "alias",
+      "requires": [
+        "postmaster"
+      ],
+      "description": {
+        "it": "E' il postino: serve `postmaster: true`.",
+        "en": "The postmaster: needs `postmaster: true`."
+      }
+    },
+    {
+      "name": "soffio_acido",
+      "status": "alias",
+      "requires": [],
+      "description": {
+        "it": "Soffia in combattimento: equivale a `breath: [acid]`.",
+        "en": "Breathes in combat: same as `breath: [acid]`."
+      }
+    },
+    {
+      "name": "soffio_elettrico",
+      "status": "alias",
+      "requires": [],
+      "description": {
+        "it": "Soffia in combattimento: equivale a `breath: [lightning]`.",
+        "en": "Breathes in combat: same as `breath: [lightning]`."
+      }
+    },
+    {
+      "name": "soffio_gassoso",
+      "status": "alias",
+      "requires": [],
+      "description": {
+        "it": "Soffia in combattimento: equivale a `breath: [gas]`.",
+        "en": "Breathes in combat: same as `breath: [gas]`."
+      }
+    },
+    {
+      "name": "soffio_gelido",
+      "status": "alias",
+      "requires": [],
+      "description": {
+        "it": "Soffia in combattimento: equivale a `breath: [frost]`.",
+        "en": "Breathes in combat: same as `breath: [frost]`."
+      }
+    },
+    {
+      "name": "soffio_infuocato",
+      "status": "alias",
+      "requires": [],
+      "description": {
+        "it": "Soffia in combattimento: equivale a `breath: [fire]`.",
+        "en": "Breathes in combat: same as `breath: [fire]`."
+      }
+    },
+    {
+      "name": "stalliere",
+      "status": "implemented",
+      "requires": [
+        "stable"
+      ],
+      "description": {
+        "it": "Lo stalliere dei box: serve `stable` (cavalcature personali in vendita con `list` e `buy`).",
+        "en": "The stable master: needs `stable` (personal mounts sold with `list` and `buy`)."
+      }
+    },
+    {
+      "name": "velenoso",
+      "status": "implemented",
+      "requires": [],
+      "description": {
+        "it": "In combattimento morde e avvelena.",
+        "en": "Bites and poisons in combat."
+      }
+    }
+  ],
+  "object": [
+    {
+      "name": "bacheca",
+      "status": "alias",
+      "requires": [
+        "type:BOARD"
+      ],
+      "description": {
+        "it": "L'oggetto e' una bacheca: serve `object_type: BOARD`.",
+        "en": "The object is a bulletin board: needs `object_type: BOARD`."
+      }
+    }
+  ],
+  "room": [
+    {
+      "name": "casa_da_gioco",
+      "status": "inert",
+      "requires": [],
+      "description": {
+        "it": "La stanza ha la slot machine: abilita `play` (estensione `casino`).",
+        "en": "The room has the slot machine: enables `play` (`casino` extension)."
+      }
+    },
+    {
+      "name": "banca",
+      "status": "alias",
+      "requires": [
+        "flag:BANK"
+      ],
+      "description": {
+        "it": "La stanza e' una banca: serve il flag `BANK`.",
+        "en": "The room is a bank: needs the `BANK` flag."
+      }
+    },
+    {
+      "name": "guarnigione",
+      "status": "inert",
+      "requires": [],
+      "description": {
+        "it": "Procedura speciale: nome riservato, non ancora implementato.",
+        "en": "Special procedure: reserved name, not implemented yet."
+      }
+    }
+  ]
+}

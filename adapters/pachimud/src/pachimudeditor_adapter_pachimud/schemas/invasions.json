@@ -1,0 +1,149 @@
+{
+  "$defs": {
+    "LoaderInvader": {
+      "description": "Un tipo di invasore: il prototipo del mob, quanti ne arrivano (a caso tra `min` e `max`) e quanto scalpo vale ciascuno.",
+      "properties": {
+        "mob": {
+          "title": "Mob",
+          "type": "integer"
+        },
+        "min": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Max",
+          "type": "integer"
+        },
+        "scalps": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Scalps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mob"
+      ],
+      "title": "LoaderInvader",
+      "type": "object"
+    },
+    "LoaderInvasion": {
+      "description": "Un'invasione possibile della zona che contiene il file.",
+      "properties": {
+        "id": {
+          "pattern": "^\\w+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "entry_rooms": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Entry Rooms",
+          "type": "array"
+        },
+        "invaders": {
+          "items": {
+            "$ref": "#/$defs/LoaderInvader"
+          },
+          "minItems": 1,
+          "title": "Invaders",
+          "type": "array"
+        },
+        "weight": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "duration_minutes": {
+          "default": 30,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Duration Minutes",
+          "type": "integer"
+        },
+        "siege_rooms": {
+          "default": [],
+          "items": {
+            "type": "integer"
+          },
+          "title": "Siege Rooms",
+          "type": "array"
+        },
+        "siege_threshold": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Siege Threshold",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "entry_rooms",
+        "invaders"
+      ],
+      "title": "LoaderInvasion",
+      "type": "object"
+    },
+    "LoaderReward": {
+      "description": "Un premio acquistabile dal mastro fabbro (mob con `spec: fabbro`) in cambio di scalpi.",
+      "properties": {
+        "id": {
+          "pattern": "^\\w+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "integer"
+        },
+        "cost": {
+          "minimum": 1,
+          "title": "Cost",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "object",
+        "cost"
+      ],
+      "title": "LoaderReward",
+      "type": "object"
+    }
+  },
+  "description": "Un file `invasion*.yaml`.",
+  "properties": {
+    "invasions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderInvasion"
+      },
+      "title": "Invasions",
+      "type": "array"
+    },
+    "rewards": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/LoaderReward"
+      },
+      "title": "Rewards",
+      "type": "array"
+    }
+  },
+  "title": "LoaderInvasionsFile",
+  "type": "object"
+}

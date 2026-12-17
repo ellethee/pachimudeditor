@@ -1,0 +1,72 @@
+---
+race_id: dwarf
+name: Dwarf
+description: Stout and hardy race, known for their craftsmanship and resilience.
+mob_only: false
+who_name: Dwarf
+affected_by:
+  - INFRARED
+resistance:
+  - POISON
+  - DISEASE
+vulnerability:
+  - DROWNING
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+stats:
+  strength: 14
+  dexterity: 10
+  constitution: 15
+  intelligence: 12
+  wisdom: 14
+  charisma: 0
+max_stats:
+  strength: 20
+  dexterity: 14
+  constitution: 21
+  intelligence: 16
+  wisdom: 19
+  charisma: 18
+class_max_level:  # livello massimo per classe, 0 = non ammessa
+  mage: 0
+  cleric: 51
+  warrior: 51
+  thief: 35
+  druid: 0
+  monk: 0
+  barbarian: 0
+  sorcerer: 0
+  paladin: 45
+  ranger: 30
+  psi: 0
+class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
+  - [cleric]
+  - [warrior]
+  - [thief]
+  - [paladin]
+  - [ranger]
+  - [warrior, thief]
+  - [warrior, cleric]
+  - [cleric, thief]
+stat_modifiers:  # ritocchi ai punteggi alla creazione
+  constitution: 1
+  dexterity: -1
+move_modifier: -35  # modificatore del movimento massimo
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [100, 150]
+    weight: [120, 180]
+  female:
+    height: [100, 150]
+    weight: [100, 160]
+default_language: dwarvish  # lingua parlata all'inizio
+class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
+  thief:
+    sneak: 10
+    hide: 5
+    steal: 15
+    backstab: 10
+    pick_lock: 10
+order: 1  # posizione nella scelta della razza

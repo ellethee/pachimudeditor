@@ -1,0 +1,6939 @@
+{
+  "$defs": {
+    "AlchemyProto": {
+      "additionalProperties": false,
+      "description": "Composto alchemico: dichiarato, senza comportamento.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "ALCHEMY",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "applies_to": {
+          "default": 0,
+          "title": "Applies To",
+          "type": "integer"
+        },
+        "duration": {
+          "default": 0,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "effect": {
+          "default": 0,
+          "title": "Effect",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "AlchemyProto",
+      "type": "object"
+    },
+    "ArmorProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "ARMOR",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "armor_class": {
+          "default": 0,
+          "title": "Armor Class",
+          "type": "integer"
+        },
+        "max_armor_class": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Armor Class"
+        },
+        "decay_percent": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Decay Percent",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "ArmorProto",
+      "type": "object"
+    },
+    "AudioProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "AUDIO",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "frequency": {
+          "default": 0,
+          "title": "Frequency",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "AudioProto",
+      "type": "object"
+    },
+    "BoardProto": {
+      "additionalProperties": false,
+      "description": "Bacheca: i messaggi stanno nel DB, uno stesso `board_id` e' la stessa bacheca ovunque.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "BOARD",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "board_id": {
+          "default": "",
+          "title": "Board Id",
+          "type": "string"
+        },
+        "min_read_level": {
+          "default": 0,
+          "title": "Min Read Level",
+          "type": "integer"
+        },
+        "min_write_level": {
+          "default": 1,
+          "title": "Min Write Level",
+          "type": "integer"
+        },
+        "min_remove_level": {
+          "default": 51,
+          "title": "Min Remove Level",
+          "type": "integer"
+        },
+        "max_messages": {
+          "default": 99,
+          "exclusiveMinimum": 0,
+          "title": "Max Messages",
+          "type": "integer"
+        },
+        "max_length": {
+          "default": 2048,
+          "exclusiveMinimum": 0,
+          "title": "Max Length",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "BoardProto",
+      "type": "object"
+    },
+    "BookProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "BOOK",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "language": {
+          "default": "common",
+          "title": "Language",
+          "type": "string"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "BookProto",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": true,
+      "description": "Le verifiche di un `if`: valgono tutte insieme (e). Quelle su una creatura guardano `$n` (o il mob con `who: i`).",
+      "properties": {
+        "chance": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Chance"
+        },
+        "level": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Level"
+        },
+        "hp": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hp"
+        },
+        "sex": {
+          "anyOf": [
+            {
+              "enum": [
+                "male",
+                "female",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sex"
+        },
+        "race": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Race"
+        },
+        "class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class"
+        },
+        "carries": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Carries"
+        },
+        "is_player": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Player"
+        },
+        "time": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time"
+        },
+        "is_night": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Night"
+        },
+        "is_fighting": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Fighting"
+        },
+        "has_effect": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Effect"
+        },
+        "vnum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vnum"
+        },
+        "var": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Var"
+        },
+        "sameroom": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sameroom"
+        },
+        "cansee": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cansee"
+        },
+        "isimmort": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isimmort"
+        },
+        "ispresent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ispresent"
+        },
+        "inroom": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Inroom"
+        },
+        "position": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position"
+        },
+        "alignment": {
+          "anyOf": [
+            {
+              "enum": [
+                "good",
+                "neutral",
+                "evil"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alignment"
+        },
+        "gold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gold"
+        },
+        "mana": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mana"
+        },
+        "move": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Move"
+        },
+        "hit_points": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hit Points"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "mobexists": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mobexists"
+        },
+        "objexists": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objexists"
+        },
+        "mobinroom": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mobinroom"
+        },
+        "ovnumhere": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumhere"
+        },
+        "ovnumroom": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumroom"
+        },
+        "otypehere": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypehere"
+        },
+        "ovnuminv": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnuminv"
+        },
+        "ovnumwear": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumwear"
+        },
+        "ovnumcarry": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumcarry"
+        },
+        "pcinzone": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinzone"
+        },
+        "pcinroom": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinroom"
+        },
+        "isweather": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isweather"
+        },
+        "isday": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isday"
+        },
+        "ismonth": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ismonth"
+        },
+        "ovnum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnum"
+        },
+        "objtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objtype"
+        },
+        "age": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Age"
+        },
+        "numclass": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numclass"
+        },
+        "manaprcnt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manaprcnt"
+        },
+        "moveprcnt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Moveprcnt"
+        },
+        "goldbank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Goldbank"
+        },
+        "isgroupnumber": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isgroupnumber"
+        },
+        "ischarmed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ischarmed"
+        },
+        "ismounted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ismounted"
+        },
+        "isflying": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isflying"
+        },
+        "isfollow": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isfollow"
+        },
+        "hashit": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hashit"
+        },
+        "washit": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Washit"
+        },
+        "ifsaves": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ifsaves"
+        },
+        "hasmonoclass": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hasmonoclass"
+        },
+        "isresistant": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isresistant"
+        },
+        "isimmune": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isimmune"
+        },
+        "issusceptible": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issusceptible"
+        },
+        "isholding": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isholding"
+        },
+        "iswearing": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iswearing"
+        },
+        "stat": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "enum": [
+                  "str",
+                  "int",
+                  "wis",
+                  "con",
+                  "dex",
+                  "cha"
+                ]
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stat"
+        },
+        "quest": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quest"
+        },
+        "pvar": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pvar"
+        },
+        "pcinzonenoimmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinzonenoimmo"
+        },
+        "pcinroomnoimmo": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pcinroomnoimmo"
+        },
+        "isgroupnumberhere": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Isgroupnumberhere"
+        },
+        "otyperoom": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otyperoom"
+        },
+        "otypeinv": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypeinv"
+        },
+        "otypewear": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypewear"
+        },
+        "otypecarry": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Otypecarry"
+        },
+        "ovnumherecomplete": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ovnumherecomplete"
+        },
+        "hasslotfilled": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hasslotfilled"
+        },
+        "ismobinvis": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ismobinvis"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zone"
+        },
+        "opened": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "boolean"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Opened"
+        },
+        "lastcmd": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lastcmd"
+        },
+        "objval": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objval"
+        },
+        "hasquest": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hasquest"
+        },
+        "nquest": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nquest"
+        },
+        "or": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Or"
+        },
+        "who": {
+          "default": "n",
+          "enum": [
+            "n",
+            "i"
+          ],
+          "title": "Who",
+          "type": "string"
+        }
+      },
+      "title": "Condition",
+      "type": "object"
+    },
+    "ContainerProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "CONTAINER",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "max_weight": {
+          "default": 0,
+          "title": "Max Weight",
+          "type": "integer"
+        },
+        "container_flags": {
+          "default": [],
+          "items": {
+            "enum": [
+              "CLOSEABLE",
+              "PICKPROOF",
+              "CLOSED",
+              "LOCKED",
+              "NO_WEIGHT"
+            ],
+            "type": "string"
+          },
+          "title": "Container Flags",
+          "type": "array"
+        },
+        "key_vnum": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Vnum"
+        },
+        "corpse": {
+          "default": false,
+          "title": "Corpse",
+          "type": "boolean"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "ContainerProto",
+      "type": "object"
+    },
+    "CorpseProto": {
+      "additionalProperties": false,
+      "description": "Cadavere come tipo dell'oggetto (`CADAVERE`: corpo, scheletro, resti).",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "CORPSE",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "souls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Souls",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "CorpseProto",
+      "type": "object"
+    },
+    "DrinkConProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "DRINKCON",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "capacity": {
+          "default": 0,
+          "title": "Capacity",
+          "type": "integer"
+        },
+        "units": {
+          "default": 0,
+          "title": "Units",
+          "type": "integer"
+        },
+        "liquid": {
+          "default": "water",
+          "enum": [
+            "water",
+            "beer",
+            "wine",
+            "ale",
+            "darkale",
+            "whisky",
+            "lemonade",
+            "firebrt",
+            "localspc",
+            "slime",
+            "milk",
+            "tea",
+            "coffee",
+            "blood",
+            "saltwater",
+            "coke"
+          ],
+          "title": "Liquid",
+          "type": "string"
+        },
+        "poisoned": {
+          "default": false,
+          "title": "Poisoned",
+          "type": "boolean"
+        },
+        "permanent": {
+          "default": false,
+          "title": "Permanent",
+          "type": "boolean"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "DrinkConProto",
+      "type": "object"
+    },
+    "ExtraDescriptionProto": {
+      "properties": {
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keywords",
+        "text"
+      ],
+      "title": "ExtraDescriptionProto",
+      "type": "object"
+    },
+    "FireWeaponProto": {
+      "additionalProperties": false,
+      "description": "Arco o balestra: si impugna, si carica con `load` e si usa con `fire`/`shoot`.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "FIREWEAPON",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "strength": {
+          "default": 0,
+          "title": "Strength",
+          "type": "integer"
+        },
+        "range_bonus": {
+          "default": 0,
+          "title": "Range Bonus",
+          "type": "integer"
+        },
+        "ammo_type": {
+          "default": 0,
+          "title": "Ammo Type",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "FireWeaponProto",
+      "type": "object"
+    },
+    "FoodProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "FOOD",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "hours": {
+          "default": 0,
+          "title": "Hours",
+          "type": "integer"
+        },
+        "poisoned": {
+          "default": false,
+          "title": "Poisoned",
+          "type": "boolean"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "FoodProto",
+      "type": "object"
+    },
+    "GenericProto": {
+      "additionalProperties": false,
+      "description": "Tipi senza valori, o il cui comportamento non e' ancora implementato (es. `BOARD`).",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "enum": [
+            "TREASURE",
+            "WORN",
+            "OTHER",
+            "TRASH",
+            "NOTE",
+            "PEN",
+            "BOAT",
+            "TREE",
+            "ROCK",
+            "FOUNTAIN",
+            "LIFESAVER",
+            "FURNISHING",
+            "PRECIOUS",
+            "RAW_MATERIAL",
+            "PROCESSED_MATERIAL",
+            "CRAFTED",
+            "MERCHANT"
+          ],
+          "title": "Object Type",
+          "type": "string"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "GenericProto",
+      "type": "object"
+    },
+    "IfBlock": {
+      "description": "`if`/`else`: se la condizione e' vera le azioni di `then`, altrimenti quelle di `else`.",
+      "properties": {
+        "if": {
+          "$ref": "#/$defs/Condition"
+        },
+        "then": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/IfBlock"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Then",
+          "type": "array"
+        },
+        "else": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/IfBlock"
+              }
+            ]
+          },
+          "title": "Else",
+          "type": "array"
+        }
+      },
+      "required": [
+        "if",
+        "then"
+      ],
+      "title": "IfBlock",
+      "type": "object"
+    },
+    "KeyProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "KEY",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "key_type": {
+          "default": 0,
+          "title": "Key Type",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "KeyProto",
+      "type": "object"
+    },
+    "LightProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "LIGHT",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "hours": {
+          "default": -1,
+          "title": "Hours",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "LightProto",
+      "type": "object"
+    },
+    "MissileProto": {
+      "additionalProperties": false,
+      "description": "Freccia o dardo: si carica nell'arma da lancio con `load`.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "MISSILE",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "break_chance": {
+          "default": 0,
+          "title": "Break Chance",
+          "type": "integer"
+        },
+        "dice_count": {
+          "default": 1,
+          "title": "Dice Count",
+          "type": "integer"
+        },
+        "die_size": {
+          "default": 4,
+          "title": "Die Size",
+          "type": "integer"
+        },
+        "ammo_type": {
+          "default": 0,
+          "title": "Ammo Type",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "MissileProto",
+      "type": "object"
+    },
+    "MoneyProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "MONEY",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "gold": {
+          "default": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "MoneyProto",
+      "type": "object"
+    },
+    "MountFoodProto": {
+      "additionalProperties": false,
+      "description": "Cibo per cavalcature personali (`cavalcatura nutri`): i suoi `affects` valgono per `hours` ore di gioco.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "MOUNT_FOOD",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "hours": {
+          "default": 24,
+          "minimum": 1,
+          "title": "Hours",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "MountFoodProto",
+      "type": "object"
+    },
+    "OintmentProto": {
+      "additionalProperties": false,
+      "description": "Unguento (`UNGUENTO`): dichiarato, senza comportamento.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "OINTMENT",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "level": {
+          "default": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "max_uses": {
+          "default": 1,
+          "title": "Max Uses",
+          "type": "integer"
+        },
+        "uses": {
+          "default": 1,
+          "title": "Uses",
+          "type": "integer"
+        },
+        "spell": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spell"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "OintmentProto",
+      "type": "object"
+    },
+    "PortalProto": {
+      "additionalProperties": false,
+      "description": "Portale magico (`PORTALE`): `enter <portale>` porta alla stanza `destination`.",
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "PORTAL",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "duration": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Duration",
+          "type": "integer"
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "PortalProto",
+      "type": "object"
+    },
+    "ScrollProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "enum": [
+            "SCROLL",
+            "POTION"
+          ],
+          "title": "Object Type",
+          "type": "string"
+        },
+        "level": {
+          "default": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "spells": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Spells",
+          "type": "array"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "ScrollProto",
+      "type": "object"
+    },
+    "TrapProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "TRAP",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "triggers": {
+          "default": [],
+          "items": {
+            "enum": [
+              "MOVE",
+              "OBJECT",
+              "ROOM",
+              "NORTH",
+              "EAST",
+              "SOUTH",
+              "WEST",
+              "UP",
+              "DOWN"
+            ],
+            "type": "string"
+          },
+          "title": "Triggers",
+          "type": "array"
+        },
+        "damage": {
+          "default": "pierce",
+          "enum": [
+            "sleep",
+            "teleport",
+            "poison",
+            "fire",
+            "cold",
+            "acid",
+            "energy",
+            "blunt",
+            "pierce",
+            "slash"
+          ],
+          "title": "Damage",
+          "type": "string"
+        },
+        "level": {
+          "default": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "charges": {
+          "default": 1,
+          "title": "Charges",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "TrapProto",
+      "type": "object"
+    },
+    "Trigger": {
+      "description": "Un trigger: quando succede `type` (e `argument` e `chance` lo permettono) chi lo possiede esegue le `actions`.",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "pattern": "^\\w+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "type": {
+          "enum": [
+            "speech",
+            "greet",
+            "give",
+            "random",
+            "death",
+            "fight",
+            "hitprcnt",
+            "act",
+            "tell",
+            "bribe",
+            "all_greet",
+            "entry",
+            "command",
+            "get",
+            "drop",
+            "wear",
+            "enter",
+            "exit",
+            "init",
+            "reset",
+            "hour",
+            "listen",
+            "wield",
+            "throw",
+            "remove",
+            "put",
+            "open",
+            "ocommand",
+            "rcommand",
+            "fightwashit"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "argument": {
+          "default": "",
+          "title": "Argument",
+          "type": "string"
+        },
+        "block": {
+          "default": false,
+          "title": "Block",
+          "type": "boolean"
+        },
+        "chance": {
+          "default": 100,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Chance",
+          "type": "integer"
+        },
+        "actions": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/IfBlock"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "actions"
+      ],
+      "title": "Trigger",
+      "type": "object"
+    },
+    "WandProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "enum": [
+            "WAND",
+            "STAFF"
+          ],
+          "title": "Object Type",
+          "type": "string"
+        },
+        "level": {
+          "default": 1,
+          "title": "Level",
+          "type": "integer"
+        },
+        "max_charges": {
+          "default": 1,
+          "title": "Max Charges",
+          "type": "integer"
+        },
+        "charges": {
+          "default": 1,
+          "title": "Charges",
+          "type": "integer"
+        },
+        "spell": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spell"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "WandProto",
+      "type": "object"
+    },
+    "WeaponProto": {
+      "additionalProperties": false,
+      "properties": {
+        "vnum": {
+          "title": "Vnum",
+          "type": "integer"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "short_description": {
+          "title": "Short Description",
+          "type": "string"
+        },
+        "long_description": {
+          "title": "Long Description",
+          "type": "string"
+        },
+        "action_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Description"
+        },
+        "weight": {
+          "default": 0,
+          "title": "Weight",
+          "type": "integer"
+        },
+        "cost": {
+          "default": 0,
+          "title": "Cost",
+          "type": "integer"
+        },
+        "rent": {
+          "default": 0,
+          "minimum": -1,
+          "title": "Rent",
+          "type": "integer"
+        },
+        "durability": {
+          "default": -1,
+          "minimum": -1,
+          "title": "Durability",
+          "type": "integer"
+        },
+        "min_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Level"
+        },
+        "max_level": {
+          "anyOf": [
+            {
+              "maximum": 70,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Level"
+        },
+        "sex": {
+          "default": "NEUTRAL",
+          "title": "Sex",
+          "type": "string"
+        },
+        "material": {
+          "anyOf": [
+            {
+              "enum": [
+                "METAL",
+                "MINERAL",
+                "ORGANIC"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material"
+        },
+        "extra_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Extra Flags",
+          "type": "array"
+        },
+        "clan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Clan Id"
+        },
+        "ext": {
+          "additionalProperties": true,
+          "title": "Ext",
+          "type": "object"
+        },
+        "wear_flags": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Wear Flags",
+          "type": "array"
+        },
+        "affects": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Affects",
+          "type": "object"
+        },
+        "extra_descriptions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExtraDescriptionProto"
+          },
+          "title": "Extra Descriptions",
+          "type": "array"
+        },
+        "spec": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Spec"
+        },
+        "scripts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Trigger"
+          },
+          "title": "Scripts",
+          "type": "array"
+        },
+        "object_type": {
+          "const": "WEAPON",
+          "title": "Object Type",
+          "type": "string"
+        },
+        "dice_count": {
+          "default": 1,
+          "title": "Dice Count",
+          "type": "integer"
+        },
+        "die_size": {
+          "default": 4,
+          "title": "Die Size",
+          "type": "integer"
+        },
+        "weapon_type": {
+          "default": 3,
+          "title": "Weapon Type",
+          "type": "integer"
+        },
+        "break_chance": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Break Chance",
+          "type": "integer"
+        },
+        "market": {
+          "additionalProperties": false,
+          "description": "Regole del mercato di un oggetto di mercato: come si produce e quanti punti mercato vale.\n\nLe ricette si scoprono giocando: stanno qui, nei dati dell'oggetto che si ottiene.",
+          "properties": {
+            "role": {
+              "default": 1,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Role",
+              "type": "integer"
+            },
+            "ingredients": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "default": {},
+              "title": "Ingredients",
+              "type": "object"
+            },
+            "points": {
+              "default": 1,
+              "minimum": 0,
+              "title": "Points",
+              "type": "integer"
+            }
+          },
+          "title": "MarketProto",
+          "type": "object"
+        }
+      },
+      "required": [
+        "vnum",
+        "keywords",
+        "short_description",
+        "long_description",
+        "object_type"
+      ],
+      "title": "WeaponProto",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "area": {
+      "anyOf": [
+        {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Area"
+    },
+    "objects": {
+      "default": [],
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "ALCHEMY": "#/$defs/AlchemyProto",
+            "ARMOR": "#/$defs/ArmorProto",
+            "AUDIO": "#/$defs/AudioProto",
+            "BOARD": "#/$defs/BoardProto",
+            "BOAT": "#/$defs/GenericProto",
+            "BOOK": "#/$defs/BookProto",
+            "CONTAINER": "#/$defs/ContainerProto",
+            "CORPSE": "#/$defs/CorpseProto",
+            "CRAFTED": "#/$defs/GenericProto",
+            "DRINKCON": "#/$defs/DrinkConProto",
+            "FIREWEAPON": "#/$defs/FireWeaponProto",
+            "FOOD": "#/$defs/FoodProto",
+            "FOUNTAIN": "#/$defs/GenericProto",
+            "FURNISHING": "#/$defs/GenericProto",
+            "KEY": "#/$defs/KeyProto",
+            "LIFESAVER": "#/$defs/GenericProto",
+            "LIGHT": "#/$defs/LightProto",
+            "MERCHANT": "#/$defs/GenericProto",
+            "MISSILE": "#/$defs/MissileProto",
+            "MONEY": "#/$defs/MoneyProto",
+            "MOUNT_FOOD": "#/$defs/MountFoodProto",
+            "NOTE": "#/$defs/GenericProto",
+            "OINTMENT": "#/$defs/OintmentProto",
+            "OTHER": "#/$defs/GenericProto",
+            "PEN": "#/$defs/GenericProto",
+            "PORTAL": "#/$defs/PortalProto",
+            "POTION": "#/$defs/ScrollProto",
+            "PRECIOUS": "#/$defs/GenericProto",
+            "PROCESSED_MATERIAL": "#/$defs/GenericProto",
+            "RAW_MATERIAL": "#/$defs/GenericProto",
+            "ROCK": "#/$defs/GenericProto",
+            "SCROLL": "#/$defs/ScrollProto",
+            "STAFF": "#/$defs/WandProto",
+            "TRAP": "#/$defs/TrapProto",
+            "TRASH": "#/$defs/GenericProto",
+            "TREASURE": "#/$defs/GenericProto",
+            "TREE": "#/$defs/GenericProto",
+            "WAND": "#/$defs/WandProto",
+            "WEAPON": "#/$defs/WeaponProto",
+            "WORN": "#/$defs/GenericProto"
+          },
+          "propertyName": "object_type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/LightProto"
+          },
+          {
+            "$ref": "#/$defs/ScrollProto"
+          },
+          {
+            "$ref": "#/$defs/WandProto"
+          },
+          {
+            "$ref": "#/$defs/WeaponProto"
+          },
+          {
+            "$ref": "#/$defs/FireWeaponProto"
+          },
+          {
+            "$ref": "#/$defs/MissileProto"
+          },
+          {
+            "$ref": "#/$defs/ArmorProto"
+          },
+          {
+            "$ref": "#/$defs/ContainerProto"
+          },
+          {
+            "$ref": "#/$defs/DrinkConProto"
+          },
+          {
+            "$ref": "#/$defs/FoodProto"
+          },
+          {
+            "$ref": "#/$defs/MountFoodProto"
+          },
+          {
+            "$ref": "#/$defs/MoneyProto"
+          },
+          {
+            "$ref": "#/$defs/KeyProto"
+          },
+          {
+            "$ref": "#/$defs/AudioProto"
+          },
+          {
+            "$ref": "#/$defs/TrapProto"
+          },
+          {
+            "$ref": "#/$defs/BoardProto"
+          },
+          {
+            "$ref": "#/$defs/PortalProto"
+          },
+          {
+            "$ref": "#/$defs/BookProto"
+          },
+          {
+            "$ref": "#/$defs/CorpseProto"
+          },
+          {
+            "$ref": "#/$defs/OintmentProto"
+          },
+          {
+            "$ref": "#/$defs/AlchemyProto"
+          },
+          {
+            "$ref": "#/$defs/GenericProto"
+          }
+        ]
+      },
+      "title": "Objects",
+      "type": "array"
+    }
+  },
+  "title": "LoaderObjectsFile",
+  "type": "object"
+}

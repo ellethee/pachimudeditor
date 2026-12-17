@@ -1,0 +1,1191 @@
+{
+  "room": [
+    {
+      "name": "DARK",
+      "aliases": [],
+      "description": {
+        "it": "Buia: servono sorgenti di luce.",
+        "en": "Dark: a light source is needed."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "DEATH",
+      "aliases": [],
+      "description": {
+        "it": "Mortale: chi entra muore.",
+        "en": "Deadly: whoever enters dies."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_MOB",
+      "aliases": [],
+      "description": {
+        "it": "Vietata ai mob che vagano.",
+        "en": "Closed to wandering mobs."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "INDOORS",
+      "aliases": [],
+      "description": {
+        "it": "Al chiuso: niente meteo, costo di movimento maggiore.",
+        "en": "Indoors: no weather, higher movement cost."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "PEACEFUL",
+      "aliases": [],
+      "description": {
+        "it": "Pacifica: non si combatte.",
+        "en": "Peaceful: no fighting."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_STEAL",
+      "aliases": [],
+      "description": {
+        "it": "Non si ruba.",
+        "en": "No stealing."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_SUMMON",
+      "aliases": [
+        "NO_PORTALS",
+        "NOPORTALI"
+      ],
+      "description": {
+        "it": "Niente evocazioni, portali o teletrasporti da e verso la stanza.",
+        "en": "No summoning, portals or teleports to or from the room."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_MAGIC",
+      "aliases": [],
+      "description": {
+        "it": "Niente magia (restano abilita' e poteri mentali).",
+        "en": "No magic (skills and mind powers still work)."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "TUNNEL",
+      "aliases": [],
+      "description": {
+        "it": "Tunnel: ci stanno pochi personaggi e non ci si evoca.",
+        "en": "Tunnel: few characters fit and nobody can be summoned in."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "PRIVATE",
+      "aliases": [],
+      "description": {
+        "it": "Privata: al massimo due personaggi.",
+        "en": "Private: at most two characters."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "SILENCE",
+      "aliases": [],
+      "description": {
+        "it": "Silenziata: nessun suono.",
+        "en": "Silent: no sound."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_DEATH",
+      "aliases": [],
+      "description": {
+        "it": "Non si muore: si torna a meta' dei PF e si fugge.",
+        "en": "No dying: back to half hit points, then flee."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "SAVE_ROOM",
+      "aliases": [],
+      "description": {
+        "it": "Gli oggetti a terra restano dopo il riavvio.",
+        "en": "Objects on the floor survive a reboot."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_TRACK",
+      "aliases": [],
+      "description": {
+        "it": "Il tracciamento si interrompe qui.",
+        "en": "Tracking stops here."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_MIND",
+      "aliases": [],
+      "description": {
+        "it": "Niente poteri mentali (restano magia e abilita').",
+        "en": "No mind powers (magic and skills still work)."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "BRIGHT",
+      "aliases": [],
+      "description": {
+        "it": "Illuminata: si vede anche senza luce.",
+        "en": "Bright: visible without a light."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_ASTRAL",
+      "aliases": [],
+      "description": {
+        "it": "Niente viaggio astrale.",
+        "en": "No astral travel."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_REGAIN",
+      "aliases": [],
+      "description": {
+        "it": "Non si recuperano PF, mana e movimento.",
+        "en": "No regeneration."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_TAKE_ALL",
+      "aliases": [],
+      "description": {
+        "it": "`get all` non funziona (stanza delle donazioni).",
+        "en": "`get all` does not work (donation room)."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "BANK",
+      "aliases": [],
+      "description": {
+        "it": "La stanza e' una banca.",
+        "en": "The room is a bank."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_WHERE",
+      "aliases": [
+        "NODOVE"
+      ],
+      "description": {
+        "it": "Chi e' qui non puo' usare `where`.",
+        "en": "`where` cannot be used from here."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_POSITION",
+      "aliases": [
+        "NOPOSIZIONE"
+      ],
+      "description": {
+        "it": "Chi e' qui non si trova con `where` da altre stanze.",
+        "en": "Whoever is here cannot be found with `where` from other rooms."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_FLY",
+      "aliases": [
+        "NOVOLO"
+      ],
+      "description": {
+        "it": "Entrando si perde il volo e non si puo' riottenere.",
+        "en": "Flight is lost on entering and cannot be regained."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_DROPPING",
+      "aliases": [
+        "NOPOSO"
+      ],
+      "description": {
+        "it": "Non si posano oggetti a terra.",
+        "en": "Nothing can be dropped on the floor."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_THROW",
+      "aliases": [
+        "NON_LANCIABILE"
+      ],
+      "description": {
+        "it": "Non si lancia nulla.",
+        "en": "Nothing can be thrown."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_MOB_EXT",
+      "aliases": [
+        "VIETATA_AI_MOB_ESTESA"
+      ],
+      "description": {
+        "it": "Vietata ai mob anche se inseguono o fuggono.",
+        "en": "Closed to mobs even when hunting or fleeing."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "SERVICE",
+      "aliases": [
+        "SERVIZIO"
+      ],
+      "description": {
+        "it": "Stanza di servizio: vale come NO_STEAL, NO_SUMMON, NO_MOB, NO_TRACK, INDOORS, PEACEFUL, NO_THROW, NO_DEATH, BRIGHT.",
+        "en": "Service room: counts as NO_STEAL, NO_SUMMON, NO_MOB, NO_TRACK, INDOORS, PEACEFUL, NO_THROW, NO_DEATH, BRIGHT."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ARENA",
+      "aliases": [],
+      "description": {
+        "it": "Arena: combattimento giocatore contro giocatore.",
+        "en": "Arena: player versus player combat."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "TAVERN",
+      "aliases": [
+        "TAVERNA"
+      ],
+      "description": {
+        "it": "Taverna: `menu`, `meal` (consumo) e `treat` (offro) servono il piatto del giorno del negoziante presente, sempre aperta.",
+        "en": "Tavern: `menu`, `meal` and `treat` serve the dish of the day of the shopkeeper present, always open."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "MARKET_STALLS",
+      "aliases": [
+        "BANCARELLE"
+      ],
+      "description": {
+        "it": "Le bancarelle del mercato: qui si produce, si affiggono le inserzioni e si fanno le compravendite (`market`).",
+        "en": "The market stalls: here you produce, post listings and trade (`market`)."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "TRANSPORT",
+      "aliases": [
+        "TRASPORTO"
+      ],
+      "description": {
+        "it": "E' il mezzo di una linea di trasporto pubblico (carrozza, battello): si sale con `enter`, si scende con `leave`, `route` mostra la linea.",
+        "en": "The vehicle of a public transport line (coach, ferry): `enter` boards, `leave` gets off, `route` shows the line."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    }
+  ],
+  "mob": [
+    {
+      "name": "SENTINEL",
+      "aliases": [],
+      "description": {
+        "it": "Sentinella: non vaga.",
+        "en": "Sentinel: does not wander."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NOCHASE",
+      "aliases": [],
+      "description": {
+        "it": "Non insegue chi fugge.",
+        "en": "Does not chase."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "STAY_SECTOR",
+      "aliases": [],
+      "description": {
+        "it": "Resta nel suo tipo di terreno.",
+        "en": "Stays on its kind of terrain."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "HUNTING",
+      "aliases": [],
+      "description": {
+        "it": "Cacciatore: insegue chi gli fugge.",
+        "en": "Hunter: chases whoever flees from it."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "AFRAID",
+      "aliases": [],
+      "description": {
+        "it": "Pauroso: fugge da chi e' molto piu' forte.",
+        "en": "Afraid: flees from much stronger players."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "SCAVENGER",
+      "aliases": [],
+      "description": {
+        "it": "Spazzino: raccoglie gli oggetti a terra.",
+        "en": "Scavenger: picks up items on the floor."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NICE_THIEF",
+      "aliases": [],
+      "description": {
+        "it": "Tollera i ladri: non attacca chi lo deruba.",
+        "en": "Tolerates thieves."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "AGGRESSIVE",
+      "aliases": [],
+      "description": {
+        "it": "Aggressivo: attacca i giocatori.",
+        "en": "Aggressive: attacks players."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "STAY_ZONE",
+      "aliases": [
+        "STAY_AREA"
+      ],
+      "description": {
+        "it": "Resta nella sua zona.",
+        "en": "Stays in its zone."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "WIMPY",
+      "aliases": [],
+      "description": {
+        "it": "Vigliacco: fugge quando e' ferito.",
+        "en": "Wimpy: flees when hurt."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANNOYING",
+      "aliases": [],
+      "description": {
+        "it": "Irritante: lo attaccano anche altri mob.",
+        "en": "Annoying: other mobs attack it."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "IMMORTAL",
+      "aliases": [],
+      "description": {
+        "it": "Immortale: non si uccide.",
+        "en": "Immortal: cannot be killed."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "DEADLY",
+      "aliases": [],
+      "description": {
+        "it": "Veleno mortale.",
+        "en": "Deadly poison."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "META_AGG",
+      "aliases": [
+        "META_AGGRESSIVE"
+      ],
+      "description": {
+        "it": "Molto aggressivo: attacca anche altri mob.",
+        "en": "Very aggressive: attacks mobs too."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "GUARDIAN",
+      "aliases": [
+        "GUARDING"
+      ],
+      "description": {
+        "it": "Fa la guardia al suo padrone.",
+        "en": "Guards its master."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "HUGE",
+      "aliases": [],
+      "description": {
+        "it": "Enorme: solo i giganti lo pugnalano o lo buttano a terra; non si sposta con la mente.",
+        "en": "Huge: only giants can backstab or bash it; it cannot be moved with the mind."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "MAGIC_USER",
+      "aliases": [
+        "MAGE"
+      ],
+      "description": {
+        "it": "Si comporta da mago.",
+        "en": "Behaves as a mage."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "WARRIOR",
+      "aliases": [],
+      "description": {
+        "it": "Si comporta da guerriero.",
+        "en": "Behaves as a warrior."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_OPINIONS",
+      "aliases": [
+        "NO_OPINIONI"
+      ],
+      "description": {
+        "it": "Non prova mai odio ne' paura.",
+        "en": "Never feels hatred or fear."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_SUMMONABLE",
+      "aliases": [
+        "NON_CONVOCABILE"
+      ],
+      "description": {
+        "it": "Non si puo' convocare.",
+        "en": "Cannot be summoned."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_PORTAL",
+      "aliases": [
+        "NON_PORTALABILE"
+      ],
+      "description": {
+        "it": "Non consente portali su di se'.",
+        "en": "Allows no portals to itself."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "PROTECTED",
+      "aliases": [
+        "PROTETTO"
+      ],
+      "description": {
+        "it": "Se ucciso, il giocatore ha una taglia.",
+        "en": "A bounty falls on whoever kills it."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_QUEST_TARGET",
+      "aliases": [
+        "NO_OBIETTIVO_MISSIONE"
+      ],
+      "description": {
+        "it": "Non puo' essere l'obiettivo di una missione.",
+        "en": "Cannot be a quest target."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "PERSONAL_MOUNT",
+      "aliases": [
+        "CAVALCATURA_PERSONALE"
+      ],
+      "description": {
+        "it": "E' una cavalcatura personale.",
+        "en": "A personal mount."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "GUILDMASTER",
+      "aliases": [],
+      "description": {
+        "it": "Maestro: sta al suo posto come un negoziante (non vaga); insegna chi ha `teaches_class_ids` o `teaches_skill_ids`.",
+        "en": "Guildmaster: stays at its post like a shopkeeper (does not wander); it teaches if it has `teaches_class_ids` or `teaches_skill_ids`."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    }
+  ],
+  "object_extra": [
+    {
+      "name": "GLOW",
+      "aliases": [],
+      "description": {
+        "it": "Splende (luce e segnalazione).",
+        "en": "Glows."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "HUM",
+      "aliases": [],
+      "description": {
+        "it": "Ronza (non per i ladri).",
+        "en": "Hums."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "INVISIBLE",
+      "aliases": [],
+      "description": {
+        "it": "Invisibile.",
+        "en": "Invisible."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "MAGIC",
+      "aliases": [],
+      "description": {
+        "it": "Magico.",
+        "en": "Magic."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NODROP",
+      "aliases": [
+        "NO_DROP"
+      ],
+      "description": {
+        "it": "Maledetto: non si lascia.",
+        "en": "Cursed: cannot be dropped."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "BLESS",
+      "aliases": [],
+      "description": {
+        "it": "Benedetto.",
+        "en": "Blessed."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_GOOD",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i buoni.",
+        "en": "Not for good characters."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_EVIL",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i malvagi.",
+        "en": "Not for evil characters."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_NEUTRAL",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i neutrali.",
+        "en": "Not for neutral characters."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_CLERIC",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i chierici.",
+        "en": "Not for clerics."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_MAGE",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i maghi.",
+        "en": "Not for mages."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_THIEF",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i ladri.",
+        "en": "Not for thieves."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_WARRIOR",
+      "aliases": [
+        "ANTI_FIGHTER"
+      ],
+      "description": {
+        "it": "Non lo usano i guerrieri.",
+        "en": "Not for warriors."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "BRITTLE",
+      "aliases": [],
+      "description": {
+        "it": "Fragile: si rovina di piu'.",
+        "en": "Brittle."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "RESISTANT",
+      "aliases": [],
+      "description": {
+        "it": "Resistente.",
+        "en": "Resistant."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "IMMUNE",
+      "aliases": [],
+      "description": {
+        "it": "Indistruttibile.",
+        "en": "Indestructible."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_MEN",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano gli uomini.",
+        "en": "Not for men."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_WOMEN",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano le donne.",
+        "en": "Not for women."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_BARBARIAN",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i barbari.",
+        "en": "Not for barbarians."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_RANGER",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i ranger.",
+        "en": "Not for rangers."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_PALADIN",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i paladini.",
+        "en": "Not for paladins."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_PSIONIST",
+      "aliases": [
+        "ANTI_PSI"
+      ],
+      "description": {
+        "it": "Non lo usano gli psionici.",
+        "en": "Not for psionists."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_MONK",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i monaci.",
+        "en": "Not for monks."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ANTI_DRUID",
+      "aliases": [],
+      "description": {
+        "it": "Non lo usano i druidi.",
+        "en": "Not for druids."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ONLY_CLASS",
+      "aliases": [],
+      "description": {
+        "it": "Solo per le classi nominate.",
+        "en": "Only for the named classes."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "DIG",
+      "aliases": [],
+      "description": {
+        "it": "Si apre scavando.",
+        "en": "Opens by digging."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "SCYTHE",
+      "aliases": [],
+      "description": {
+        "it": "Si taglia con la falce.",
+        "en": "Cut with a scythe."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_RUNES",
+      "aliases": [
+        "NON_RUNABILE"
+      ],
+      "description": {
+        "it": "Non si modifica con le rune.",
+        "en": "Cannot be changed with runes."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "STAY_IN_ZONE",
+      "aliases": [
+        "RESTA_IN_ZONA"
+      ],
+      "description": {
+        "it": "Sparisce se portato fuori dalla sua zona.",
+        "en": "Vanishes when carried out of its zone."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_CONTAINERS",
+      "aliases": [
+        "NO_CONTENITORI"
+      ],
+      "description": {
+        "it": "Non va in nessun contenitore.",
+        "en": "Cannot go into any container."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_FLOOR",
+      "aliases": [
+        "NO_POSO"
+      ],
+      "description": {
+        "it": "Non si lascia a terra in nessun modo.",
+        "en": "Cannot be left on the floor in any way."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NO_IDENTIFY",
+      "aliases": [
+        "NON_IDENTIFICABILE"
+      ],
+      "description": {
+        "it": "Non si identifica con l'incantesimo.",
+        "en": "Cannot be identified with the spell."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "CLAN_ONLY",
+      "aliases": [
+        "RISERVATO_AD_UN_CLAN"
+      ],
+      "description": {
+        "it": "Riservato a un clan.",
+        "en": "Reserved to a clan."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "META_INVISIBLE",
+      "aliases": [
+        "META_INVISIBILE"
+      ],
+      "description": {
+        "it": "Lo vedono solo gli immortali.",
+        "en": "Visible only to immortals."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    }
+  ],
+  "object_wear": [
+    {
+      "name": "TAKE",
+      "aliases": [],
+      "description": {
+        "it": "Si raccoglie.",
+        "en": "Can be picked up."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "FINGER",
+      "aliases": [],
+      "description": {
+        "it": "Al dito.",
+        "en": "On a finger."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "NECK",
+      "aliases": [],
+      "description": {
+        "it": "Al collo.",
+        "en": "Around the neck."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "BODY",
+      "aliases": [],
+      "description": {
+        "it": "Sul corpo.",
+        "en": "On the body."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "HEAD",
+      "aliases": [],
+      "description": {
+        "it": "Sulla testa.",
+        "en": "On the head."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "LEGS",
+      "aliases": [],
+      "description": {
+        "it": "Sulle gambe.",
+        "en": "On the legs."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "FEET",
+      "aliases": [],
+      "description": {
+        "it": "Ai piedi.",
+        "en": "On the feet."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "HANDS",
+      "aliases": [],
+      "description": {
+        "it": "Alle mani.",
+        "en": "On the hands."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ARMS",
+      "aliases": [],
+      "description": {
+        "it": "Alle braccia.",
+        "en": "On the arms."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "SHIELD",
+      "aliases": [],
+      "description": {
+        "it": "Come scudo.",
+        "en": "As a shield."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "ABOUT",
+      "aliases": [],
+      "description": {
+        "it": "Attorno al corpo.",
+        "en": "About the body."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "WAIST",
+      "aliases": [
+        "WAISTE"
+      ],
+      "description": {
+        "it": "Alla vita.",
+        "en": "Around the waist."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "WRIST",
+      "aliases": [],
+      "description": {
+        "it": "Al polso.",
+        "en": "On a wrist."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "WIELD",
+      "aliases": [],
+      "description": {
+        "it": "Si impugna.",
+        "en": "Wielded."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "HOLD",
+      "aliases": [],
+      "description": {
+        "it": "Si tiene in mano.",
+        "en": "Held."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "BACK",
+      "aliases": [],
+      "description": {
+        "it": "Sulla schiena.",
+        "en": "On the back."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "EAR",
+      "aliases": [
+        "EARS"
+      ],
+      "description": {
+        "it": "All'orecchio.",
+        "en": "On an ear."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "EYE",
+      "aliases": [
+        "EYES"
+      ],
+      "description": {
+        "it": "Sugli occhi.",
+        "en": "On the eyes."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    }
+  ],
+  "exit": [
+    {
+      "name": "NONE",
+      "aliases": [],
+      "description": {
+        "it": "Senza porta.",
+        "en": "No door."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "CLOSABLE",
+      "aliases": [],
+      "description": {
+        "it": "Con porta che si apre e chiude.",
+        "en": "A door that opens and closes."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    },
+    {
+      "name": "PICKPROOF",
+      "aliases": [],
+      "description": {
+        "it": "Con porta che non si scassina.",
+        "en": "A door that cannot be picked."
+      },
+      "origin": "pachimud",
+      "implemented": true
+    }
+  ]
+}

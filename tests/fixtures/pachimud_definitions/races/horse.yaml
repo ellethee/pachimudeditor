@@ -1,0 +1,11 @@
+---
+race_id: horse
+name: Horse
+description: A strong riding animal (a horse), it can be ridden with mount.
+mob_only: true
+who_name: Horse
+form:
+  - MAMMAL
+parts:
+  - QUADRUPED
+  - TAIL

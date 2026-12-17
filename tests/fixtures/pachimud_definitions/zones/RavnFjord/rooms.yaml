@@ -1,0 +1,623 @@
+rooms:
+  - vnum: 400000
+    name: Piazza del Villaggio
+    description: |2
+         Ti trovi al centro di Ravnfjord, un piccolo villaggio vichingo stretto
+      tra i fiordi e la foresta. Il terreno è battuto e cosparso di paglia, e un
+      grande palo runico intagliato si erge al centro della piazza, testimone
+      silenzioso dei giuramenti prestati dai guerrieri prima di salpare. Il vento
+      porta con sé l'odore di legna bruciata e di sale marino.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400001
+        description: |
+          La lunga casa del capo villaggio domina il lato nord della piazza.
+        keywords: casa lunga longhouse
+      east:
+        target_vnum: 400010
+      south:
+        target_vnum: 400006
+      west:
+        target_vnum: 400004
+        description: |
+          Verso ovest il sentiero si addentra nella foresta di abeti.
+        keywords: foresta sentiero
+    extra_descriptions:
+      - keywords: palo runico palo rune
+        text: |2
+             Antiche rune sono incise profondamente nel legno, annerite dal fumo dei
+          falò. Nessuno ricorda più con certezza cosa dicano, ma si dice portino
+          fortuna a chi le tocca prima di un viaggio.
+  - vnum: 400001
+    name: Piazza del Mercato
+    description: |
+      Una piazza acciottolata, bancarelle vuote ai lati. A nord si apre un vicolo
+      buio. Il vociare della taverna arriva smorzato da est, mentre a ovest un
+      portone massiccio introduce alla grande sala dei giuramenti. Tra i ciottoli
+      resta l'odore umido di legno vecchio e di pesce, e nessuno si attarda
+      volentieri accanto al vicolo.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400002
+        description: Un vicolo buio si apre a nord.
+        keywords: vicolo porta
+        is_male: true
+        door_flag: CLOSABLE
+        is_open: false
+      south:
+        target_vnum: 400000
+      east:
+        target_vnum: 400032
+      west:
+        target_vnum: 400045
+    extra_descriptions:
+      - keywords: bancarella banco
+        text: Una bancarella vuota, abbandonata da tempo.
+  - vnum: 400002
+    name: Vicolo Buio
+    description: |
+      Un vicolo stretto e buio, puzzolente di rifiuti. I muri umidi si chiudono
+      sopra la tua testa e la luce della piazza arriva appena a rischiarare i primi
+      passi. Nell'ombra senti scorrere qualcosa tra i rifiuti, e ti viene voglia di
+      non fermarti troppo a lungo.
+    sector_type: CITY
+    flags:
+      - INDOORS
+    exits:
+      south:
+        target_vnum: 400001
+        keywords: porta
+        door_flag: CLOSABLE
+        is_open: false
+      north:
+        target_vnum: 400027
+  - vnum: 400003
+    name: Fucina di Ravnfjord
+    description: |2
+         Il calore della forgia riempie l'aria insieme al fumo e all'odore di
+      metallo rovente. Un'incudine annerita occupa il centro della stanza,
+      circondata da attrezzi da fabbro appesi con cura alle pareti di pietra
+      grezza. Scintille danzano nell'ombra ad ogni colpo di martello.
+    exits:
+      west:
+        target_vnum: 400006
+  - vnum: 400004
+    name: Sentiero nella Foresta
+    description: |-
+      Alti abeti si stringono attorno a un sentiero coperto di aghi di pino e
+      muschio. La luce filtra appena tra i rami, e il silenzio è rotto solo dal
+      canto lontano di qualche uccello e dallo scricchiolio del legno mosso dal
+      vento.
+    sector_type: FOREST
+    exits:
+      north:
+        target_vnum: 400005
+      east:
+        target_vnum: 400000
+  - vnum: 400005
+    name: Una Piccola Casa di Legno
+    description: |
+      Una piccola casa di legno costruita ai margini della foresta, poco distante
+      dal sentiero. È vuota, in attesa di un proprietario. Le assi sanno ancora di
+      resina e dagli spiragli tra i travi entra l'aria fresca degli abeti. Una porta
+      sul lato est dà verso le case del villaggio.
+    exits:
+      east:
+        target_vnum: 400042
+      south:
+        target_vnum: 400004
+  - vnum: 400006
+    name: Viale del mercato
+    description: |
+      Ti trovi all'inizio del viale del mercato, subito a sud della piazza centrale
+      di Ravnfjord. Tutto intorno ci sono alcuni negozi e mercanti intenti a vendere
+      le loro merci. Il suono delle voci e dei martelli si mescola all'odore del
+      ferro caldo che esce dalla fucina, a est.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400000
+      east:
+        target_vnum: 400003
+      south:
+        target_vnum: 400007
+      west:
+        target_vnum: 400028
+    extra_descriptions:
+      - keywords: mercanti
+        text: Sono qui intenti a vendere le loro merci.
+      - keywords: negozi negozio
+        text: EH son negozi vendono cose
+  - vnum: 400007
+    name: Viale del mercato
+    description: |
+      Ti trovi alla fine del viale del mercato, subito a nord della piazzetta di
+      Njord. Tutto intorno ci sono alcuni negozi e mercanti intenti a vendere le
+      loro merci. Da ovest arriva l'odore del pesce fresco, mentre a est un'insegna
+      dondola sopra la porta del negozio di Jørgen.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400006
+      east:
+        target_vnum: 400009
+      south:
+        target_vnum: 400008
+      west:
+        target_vnum: 400029
+  - vnum: 400008
+    name: Piazzetta di Njord
+    description: |
+      Ti trovi in una piccola piazza di terra battuta e pietre. Al centro c'è una
+      statua scolpita nel legno che rappresenta Njord, dio del mare calmo, al quale
+      gli abitanti del villaggio rivolgono preghiere per avere viaggi sicuri e
+      pesche abbondanti prima di uscire in mare. Verso sud puoi scorgere la Banchina
+      Nord, sul fiordo.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400007
+      south:
+        target_vnum: 400020
+    extra_descriptions:
+      - keywords: njord statua
+        text: Ci assomiglia davvero.
+  - vnum: 400009
+    name: Negozio di Jørgen
+    description: |
+      L'odore del pesce appeso ad affumicare nel retro penetra anche dentro al
+      negozio. Sparsi con ordine opinabile ci sono barili di alici sotto sale e
+      altri pieni di armi, scudi appesi alle pareti e molte cose su scaffali o
+      tavolini. Molte non sai a cosa servano.
+    exits:
+      west:
+        target_vnum: 400007
+    extra_descriptions:
+      - keywords: barili barile
+        text: c'è di tutto dentro
+      - keywords: armi
+        text: C'è un po' di tutto ma mi sa che vende solo quelle nella lista.
+      - keywords: alici
+        text: Non è il momento di pensare alla colazione
+  - vnum: 400010
+    name: Inizio del Viale degli Artigiani
+    description: |
+      Originariamente questa era la strada che portava alle foreste a est del
+      villaggio, dove c'era solo un campo di addestramento per guerrieri. Dopo
+      decenni di scambi culturali sono sorte lungo la via varie gilde che insegnano
+      arti e stili di combattimento. Qui il viale lascia la piazza e comincia a
+      riempirsi di botteghe.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400013
+      east:
+        target_vnum: 400011
+      south:
+        target_vnum: 400014
+      west:
+        target_vnum: 400000
+  - vnum: 400011
+    name: Viale degli Artigiani
+    description: |
+      Originariamente questa era la strada che portava alle foreste a est del
+      villaggio, dove c'era solo un campo di addestramento per guerrieri. Dopo
+      decenni di scambi culturali sono sorte lungo la via varie gilde che insegnano
+      arti e stili di combattimento. Il suono dei martelli e delle voci dei maestri
+      riempie il viale.
+    sector_type: CITY
+    exits:
+      east:
+        target_vnum: 400012
+      north:
+        target_vnum: 400030
+      south:
+        target_vnum: 400015
+      west:
+        target_vnum: 400010
+  - vnum: 400012
+    name: Fine del Viale degli Artigiani
+    description: |
+      Originariamente questa era la strada che portava alle foreste a est del
+      villaggio, dove c'era solo un campo di addestramento per guerrieri. Dopo
+      decenni di scambi culturali sono sorte lungo la via varie gilde che insegnano
+      arti e stili di combattimento. Qui il viale finisce davanti alla porta est del
+      villaggio, e a nord si intravede un edificio solido.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400041
+      east:
+        target_vnum: 400016
+      west:
+        target_vnum: 400011
+  - vnum: 400013
+    name: Bottega del Vasaio
+    description: |
+      È la gilda più vecchia a Ravnfjord. È qui che la maggior parte dei giovani
+      vichinghi viene a imparare quello che serve davvero per affrontare il mondo là
+      fuori. Il vasaio lavora tra scaffali di argilla ancora umida, e l'aria sa di
+      terra e di fumo di forno.
+    exits:
+      south:
+        target_vnum: 400010
+  - vnum: 400014
+    name: Bottega della Tessitrice
+    description: |
+      Qui i giovani imparano ad usare le arti degne di Loki per affrontare i nemici,
+      per raggirarli. Un grande telaio occupa un angolo, tra matasse di lana e fili
+      colorati. Tutto qui è silenzio e sguardi attenti, come se ogni gesto
+      nascondesse un secondo scopo.
+    exits:
+      north:
+        target_vnum: 400010
+  - vnum: 400015
+    name: Sala della Vecchia Gilda
+    description: |
+      Qui i monaci vengono ad imparare le arti marziali. Una sala spoglia dal
+      pavimento di legno consumato, dove l'unico rumore è il respiro lento di chi si
+      esercita. Dalle finestre entra una luce chiara e sobria, e l'aria è ferma.
+    exits:
+      north:
+        target_vnum: 400011
+  - vnum: 400016
+    name: Porta est
+    description: |
+      La palizzata di tronchi appuntiti si apre qui in una robusta porta, sempre
+      sorvegliata da una guardia che osserva chi entra e chi esce. A ovest il viale
+      degli artigiani riporta al cuore di Ravnfjord, a est la strada porta fuori,
+      tra i campi.
+    sector_type: CITY
+    exits:
+      east:
+        target_vnum: 400017
+      west:
+        target_vnum: 400012
+  - vnum: 400017
+    name: Fuori dalla porta est di Ravnfjord
+    description: |
+      Appena oltre la porta est, la strada si apre su un largo spiazzo erboso
+      battuto da carri e passi. Da qui si diramano i sentieri: a nord un piccolo
+      tempio, a sud il campo di addestramento, a est la via per la foresta. Dietro
+      di te le mura del villaggio e il fumo dei camini.
+    sector_type: FIELD
+    exits:
+      north:
+        target_vnum: 400035
+      east:
+        target_vnum: 400018
+      south:
+        target_vnum: 400034
+      west:
+        target_vnum: 400016
+  - vnum: 400018
+    name: Sentiero verso la foresta
+    description: |
+      Un sentiero di terra battuta corre tra l'erba alta e rade macchie di cespugli.
+      L'aria porta il profumo di resina degli abeti lontani. Il rumore del villaggio
+      si perde alle tue spalle, e davanti il bosco si fa sempre più scuro.
+    sector_type: FIELD
+    exits:
+      east:
+        target_vnum: 400019
+      west:
+        target_vnum: 400017
+  - vnum: 400019
+    name: Sentiero verso la foresta
+    description: |
+      Il sentiero si divide: la traccia più battuta scende verso est, nel bosco,
+      un'altra sale verso sud tra le colline. Gli abeti si fanno più fitti e il
+      vento tra i rami ha un suono basso e continuo. Da ovest ti arriva ancora,
+      debole, l'eco del villaggio.
+    sector_type: FIELD
+    exits:
+      east:
+        target_vnum: 400036
+      south:
+        target_vnum: 400039
+      west:
+        target_vnum: 400018
+  - vnum: 400020
+    name: Banchina Nord
+    description: |
+      Una lunga banchina di legno si allunga sull'acqua scura del fiordo, corde e
+      ceste ammucchiate lungo il bordo. Le assi scricchiolano sotto i passi e
+      l'odore di sale e catrame è denso. Un marinaio e un cane si aggirano tra le
+      funi, mentre a sud si staglia la nave ormeggiata e a est il faro.
+    sector_type: CITY
+    exits:
+      east:
+        target_vnum: 400023
+      north:
+        target_vnum: 400008
+      south:
+        target_vnum: 400024
+  - vnum: 400021
+    name: Magazzini del Porto
+    description: |
+      Grandi magazzini di legno custodiscono casse e botti in attesa di essere
+      caricate sulle navi. Le travi sono scure di sale e di umidità, e la luce
+      filtra a strisce tra le assi. Nell'aria c'è odore di legno bagnato, di corda e
+      di merci chiuse da troppo tempo.
+    sector_type: CITY
+    exits:
+      down:
+        target_vnum: 400026
+      south:
+        target_vnum: 400022
+  - vnum: 400022
+    name: Capitaneria di Porto
+    description: |
+      Un piccolo ufficio pieno di mappe e registri, dove il capitano del porto tiene
+      traccia di ogni nave in arrivo. Le carte sono sparse sul tavolo, fermate da
+      sassi levigati e da un compasso di ottone. Da una finestra si vede il fiordo,
+      e il rumore delle onde non smette mai.
+    exits:
+      west:
+        target_vnum: 400023
+      north:
+        target_vnum: 400021
+  - vnum: 400023
+    name: Faro di Ravnfjord
+    description: |
+      Un faro di pietra si erge all'imboccatura del fiordo, la sua luce guida da
+      generazioni le navi verso il porto. Il vento qui è forte e sa di sale, e le
+      onde battono con ritmo sordo sugli scogli ai piedi della torre. Da qui lo
+      sguardo corre lungo tutto il fiordo, fino all'acqua aperta.
+    sector_type: CITY
+    exits:
+      east:
+        target_vnum: 400022
+      west:
+        target_vnum: 400020
+  - vnum: 400024
+    name: Nave "Corvo del Fiordo" — Ponte
+    description: |
+      Il ponte di una robusta nave mercantile ormeggiata al molo, le vele arrotolate
+      e pronte per la prossima partenza. Il legno beccheggia piano sotto i piedi e
+      le gomene scricchiolano contro la banchina. Un boccaporto conduce
+      sottocoperta, mentre a nord la passerella torna a terra.
+    sector_type: WATER_SWIM
+    exits:
+      down:
+        target_vnum: 400025
+      north:
+        target_vnum: 400020
+  - vnum: 400025
+    name: Nave "Corvo del Fiordo" — Stiva
+    description: |
+      Una stiva buia, piena di casse legate strette per il viaggio. L'aria è stantia
+      e densa di catrame e di sale, e l'acqua batte sullo scafo con un rumore sordo
+      e regolare. Una scala di legno risale verso il ponte e la luce.
+    exits:
+      up:
+        target_vnum: 400024
+  - vnum: 400026
+    name: Passaggio Segreto
+    description: |
+      Uno stretto passaggio scavato dietro le assi di un magazzino, nascosto agli
+      occhi distratti. Le pareti di terra e legno sono umide e basse, e devi chinare
+      la testa. L'aria è ferma, e i rumori del porto arrivano soffocati da sopra.
+    exits:
+      south:
+        target_vnum: 400027
+      up:
+        target_vnum: 400021
+  - vnum: 400027
+    name: Rifugio del Ladro
+    description: |
+      Una stanza nascosta, arredata con poche cose essenziali e molte vie di fuga.
+      Una lanterna schermata getta una luce bassa e le ombre si allungano sulle
+      pareti. Tutto qui è pensato per sparire in fretta, senza lasciare tracce.
+    exits:
+      north:
+        target_vnum: 400026
+      south:
+        target_vnum: 400002
+  - vnum: 400028
+    name: Erboristeria
+    description: |
+      Mazzi di erbe essiccate pendono dal soffitto, riempiendo l'aria di un profumo
+      pungente. Sugli scaffali si allineano vasetti e fagottini di radici, ciascuno
+      con la sua etichetta di corteccia. L'erborista si muove con calma, come chi
+      conosce da sempre ogni pianta della foresta.
+    exits:
+      east:
+        target_vnum: 400006
+  - vnum: 400029
+    name: Pescheria
+    description: |
+      Banchi di pesce fresco luccicano sotto un velo di ghiaccio, l'odore di mare è
+      ovunque. L'acqua gocciola dai tavoli sul pavimento di assi bagnate. Il
+      pescivendolo grida i suoi prezzi sopra il rumore del mercato.
+    exits:
+      east:
+        target_vnum: 400007
+  - vnum: 400030
+    name: Conceria
+    description: |
+      Pelli tese su telai di legno riempiono la stanza, l'aria pesante di un odore
+      acre. Sui ganci pendono strisce di cuoio ancora umide, e il pavimento è
+      macchiato dalle tinture. Il conciapelli lavora senza fretta, indifferente al
+      fetore.
+    exits:
+      north:
+        target_vnum: 400031
+      south:
+        target_vnum: 400011
+  - vnum: 400031
+    name: Armaiolo
+    description: |
+      Archi, frecce e lame in lavorazione sono appoggiati ordinatamente lungo le
+      pareti. Il legno chiaro dei fusti spicca accanto al metallo scuro, e il banco
+      da lavoro è coperto di trucioli e di penne. Tutto qui è tenuto con cura, come
+      se ogni arma dovesse essere pronta a partire.
+    exits:
+      south:
+        target_vnum: 400030
+  - vnum: 400032
+    name: Taverna
+    description: |
+      Una sala calda e rumorosa, tavoli di legno consumati dal tempo e un grande
+      focolare acceso. Il fumo si raccoglie tra le travi del soffitto e l'aria sa di
+      birra, di carne arrostita e di lana bagnata. L'oste serve dietro il bancone,
+      mentre qualcuno canta a bassa voce in un angolo. Una scala di legno sale verso
+      le stanze.
+    exits:
+      west:
+        target_vnum: 400001
+      up:
+        target_vnum: 400033
+  - vnum: 400033
+    name: Locanda
+    description: |
+      Un piccolo pianerottolo con alcune porte che conducono a camere semplici ma
+      pulite. Il pavimento di assi scricchiola e dal piano di sotto salgono il
+      calore e il brusio della taverna. La locandiera tiene tutto in ordine, e ogni
+      cosa profuma di lenzuola e di legno lavato.
+    exits:
+      down:
+        target_vnum: 400032
+  - vnum: 400034
+    name: Campo di Addestramento
+    description: |
+      Un campo battuto appena fuori dalle mura, segnato da pali d'allenamento e
+      bersagli consumati. La terra è smossa dai passi di generazioni di guerrieri, e
+      l'aria è piena di colpi di legno e di respiri affannati. Un maestro veterano
+      osserva tutto con occhio severo.
+    sector_type: FIELD
+    exits:
+      north:
+        target_vnum: 400017
+  - vnum: 400035
+    name: Tempio di Njord
+    description: |
+      Un piccolo tempio di pietra dedicato a Njord, il mormorio delle onde
+      percepibile anche qui dentro. La luce filtra tenue da poche feritoie e l'aria
+      è fresca e salmastra. Un sacerdote veglia in silenzio accanto a un cavaliere
+      che sorveglia l'ingresso.
+    exits:
+      south:
+        target_vnum: 400017
+  - vnum: 400036
+    name: Sentiero verso la Torre
+    description: |
+      Un sentiero stretto si inoltra più a fondo nella foresta, l'aria si fa più
+      fredda a ogni passo. Gli abeti si chiudono sopra di te e il muschio attutisce
+      i passi. Più avanti, tra i rami, si intravede una massa di pietra grigia.
+    sector_type: FOREST
+    exits:
+      north:
+        target_vnum: 400037
+      west:
+        target_vnum: 400019
+  - vnum: 400037
+    name: Torre del Mago — Base
+    description: |
+      L'ingresso di una torre di pietra grigia, scaffali carichi di libri polverosi
+      lungo le pareti. L'aria è fredda e sa di carta vecchia e di cera. Una scala a
+      chiocciola sale verso l'alto, perdendosi nell'ombra.
+    exits:
+      south:
+        target_vnum: 400036
+      up:
+        target_vnum: 400038
+  - vnum: 400038
+    name: Torre del Mago — Sommità
+    description: |
+      In cima alla torre, finestre aperte sulla foresta e strumenti arcani sparsi su
+      un tavolo di pietra. Il vento muove le pagine di alcuni fogli abbandonati e
+      gli abeti si stendono fino all'orizzonte. Il mago della torre sembra non
+      accorgersi del vuoto sotto di sé.
+    exits:
+      down:
+        target_vnum: 400037
+  - vnum: 400039
+    name: Sentiero verso il Monastero
+    description: |
+      Il sentiero sale dolcemente tra le colline, verso un edificio appena visibile
+      in lontananza. L'erba bassa ondeggia al vento e il cielo sembra più ampio. Da
+      qui si può ancora scorgere il bosco più a nord, mentre il silenzio si fa più
+      profondo a ogni passo.
+    sector_type: HILLS
+    exits:
+      north:
+        target_vnum: 400019
+      south:
+        target_vnum: 400040
+  - vnum: 400040
+    name: Monastero
+    description: |
+      Un monastero semplice e silenzioso, l'unico suono è quello del vento tra le
+      travi di legno. Le pareti sono spoglie, il pavimento levigato dai passi di chi
+      ci vive. I monaci vi si muovono con calma, e il tempo sembra scorrere più
+      lento.
+    exits:
+      north:
+        target_vnum: 400039
+  - vnum: 400041
+    name: Banca di Ravnfjord
+    description: |
+      Un edificio solido con un bancone robusto e una porta di ferro che conduce a
+      un piccolo caveau. Le pareti di pietra tengono lontano ogni rumore del viale.
+      Dietro il bancone il banchiere conta e annota con cura, senza mai alzare la
+      voce.
+    exits:
+      south:
+        target_vnum: 400012
+  - vnum: 400042
+    name: Vicolo delle Case
+    description: |
+      Un vicolo tranquillo fiancheggiato da case di legno, panni stesi ad asciugare
+      tra una finestra e l'altra. Il rumore del villaggio arriva smorzato, e un
+      gatto randagio si aggira lungo i muri. Le porte sono basse e il tetto di torba
+      sporge sopra la strada.
+    sector_type: CITY
+    exits:
+      north:
+        target_vnum: 400043
+      south:
+        target_vnum: 400044
+      west:
+        target_vnum: 400005
+  - vnum: 400043
+    name: Casa in Vendita
+    description: |
+      Una casa vuota, pulita e in ordine, in attesa di un nuovo proprietario. Il
+      pavimento di assi è stato spazzato di recente e dalle finestre entra una luce
+      quieta. Qui basterebbe un focolare acceso perché sembri subito un luogo
+      abitato.
+    exits:
+      south:
+        target_vnum: 400042
+  - vnum: 400044
+    name: Casa degli Artigiani
+    description: |
+      Una casa modesta ma accogliente, segno di una famiglia che vive di lavoro
+      manuale. Utensili e pezzi in lavorazione sono sistemati con cura accanto al
+      focolare, e ovunque c'è un lieve odore di legno e di cera. Tutto è semplice ma
+      tenuto con orgoglio.
+    exits:
+      north:
+        target_vnum: 400042
+  - vnum: 400045
+    name: L'Interno della Grande Hof
+    flags:
+      - NO_TAKE_ALL
+    description: |
+      Le massicce pareti di legno di quercia si innalzano imponenti, annerite dal
+      fumo secolare e intrise dell'odore di idromele, grasso d'orso e resina. Sotto
+      l'alto soffitto a capriate regna un silenzio solenne, rotto dal crepitio di un
+      braciere. In fondo alla sala si erge lo stallr: un maestoso altare di pietra
+      squadrata, ricoperto da rune protettive, con un anello d'oro e effigi di Thor
+      e di Odino il Monocolo. Una grande {bold}ciotola{!bold} di bronzo è posata
+      sull'{bold}altare{!bold}: qui gli avventurieri di passaggio lasciano i propri
+      tributi per sostenere i nuovi arrivati nel Midgard.
+    exits:
+      east:
+        target_vnum: 400001
+    extra_descriptions:
+      - keywords: Altare Ciotola
+        text: 'Lo stallr di pietra è freddo al tatto, ma emana un''aura di antico potere. La grande ciotola di bronzo funge da raccoglitore per le offerte: oggetti, armi e armature lasciati dai veterani luccicano al suo interno, pronti a essere raccolti da chi ne ha più bisogno. Un''iscrizione runica sul bordo recita: "Un dono cerca sempre un altro dono".'

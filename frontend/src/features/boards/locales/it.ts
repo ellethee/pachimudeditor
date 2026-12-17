@@ -1,0 +1,46 @@
+/** Messaggi italiani della feature (lingua di riferimento). */
+export default {
+  boards: {
+    title: 'Bacheche',
+    description: 'Le bacheche del gioco e i loro messaggi; della posta solo quante lettere aspettano ogni giocatore',
+    tabs: { boards: 'Bacheche', mail: 'Posta' },
+    refresh: 'Ricarica',
+    noTable: 'Il database del gioco non ha la tabella delle bacheche: aggiorna lo schema del gioco (pachimud db upgrade).',
+    noMailTable: 'Il database del gioco non ha la tabella della posta: aggiorna lo schema del gioco (pachimud db upgrade).',
+    empty: 'Nessuna bacheca.',
+    columns: { boardId: 'Bacheca', objects: 'Oggetti', count: 'Messaggi', inMemory: 'In memoria', limit: 'Limite' },
+    orphan: 'senza oggetto',
+    noObjects: 'nessun oggetto',
+    search: 'Cerca (autore, titolo, testo)',
+    back: 'Tutte le bacheche',
+    messages: 'Messaggi di «{id}»',
+    noMessages: 'Nessun messaggio.',
+    message: { number: 'N.', author: 'Autore', date: 'Data', title: 'Titolo', id: 'Id riga' },
+    moderation: {
+      live: 'Cancellare passa dal gioco acceso (DB e memoria insieme): i giocatori vedono subito il cambiamento.',
+      noLive: 'Sola lettura: per cancellare messaggi serve il canale live del gioco (non configurato per questo mondo).',
+      disconnected: 'Sola lettura: il gioco non risponde sul canale live, quindi non si può cancellare.',
+      notAllowed: 'Sola lettura: il canale live non permette scritture o il gioco non ha i comandi per le bacheche.',
+    },
+    delete: {
+      button: 'Cancella il messaggio',
+      title: 'Cancellare il messaggio?',
+      message: 'Il messaggio n. {number} di {author} («{title}») sparisce dalla bacheca nel gioco acceso.',
+      done: 'Messaggio cancellato.',
+    },
+    clear: {
+      button: 'Svuota la bacheca',
+      title: 'Svuotare la bacheca?',
+      message: 'Tutti i {count} messaggi di «{id}» spariscono dal gioco acceso. Non si può annullare.',
+      done: '{count} messaggi cancellati.',
+    },
+    mail: {
+      privacy: 'Per privacy si vede solo quante lettere aspettano ogni giocatore, mai il testo.',
+      total: 'Lettere in attesa: {count}',
+      recipient: 'Destinatario',
+      count: 'Lettere',
+      empty: 'Nessuna lettera in attesa.',
+      search: 'Cerca destinatario',
+    },
+  },
+}

@@ -1,0 +1,46 @@
+---
+race_id: half_ogre
+name: Half-Ogre
+description: Huge and strong, slow of wit.
+mob_only: false
+who_name: Half-Ogre
+form:
+  - HUMANOID
+parts:
+  - HUMANOID
+affected_by:
+  - INFRARED
+size: LARGE
+class_max_level:  # livello massimo per classe, 0 = non ammessa
+  mage: 0
+  cleric: 30
+  warrior: 51
+  thief: 0
+  druid: 0
+  monk: 0
+  barbarian: 0
+  sorcerer: 0
+  paladin: 0
+  ranger: 0
+  psi: 0
+class_choices:  # le uniche combinazioni di classi selezionabili alla creazione
+  - [cleric]
+  - [warrior]
+  - [cleric, warrior]
+stat_modifiers:  # ritocchi ai punteggi alla creazione
+  strength: 1
+  constitution: 1
+  dexterity: -1
+  intelligence: -1
+move_modifier: 50  # modificatore del movimento massimo
+body:  # altezza (cm) e peso (kg) alla creazione: un valore a caso fra minimo e massimo
+  male:
+    height: [200, 230]
+    weight: [200, 400]
+  female:
+    height: [190, 220]
+    weight: [180, 350]
+default_language: ogre  # lingua parlata all'inizio
+class_skills:  # percentuali di partenza delle competenze di una classe (il ladro)
+  thief: {}
+order: 10  # posizione nella scelta della razza

@@ -1,0 +1,105 @@
+class_id: psi
+index: 10
+name: Psionist
+abbreviation: Ps
+description: A class that wields the power of the mind.
+attrs_priority:  # ordine di default dei punteggi alla creazione
+  - wisdom
+  - intelligence
+  - dexterity
+  - constitution
+  - strength
+  - charisma
+exp_per_level:  # livelli 1-50 (51-60 immortali): esperienza totale per raggiungere il livello
+  [0, 1, 1000, 2500, 4700, 8100, 14800, 28300, 55300, 110000, 200000, 420000, 640000, 860000, 1080000, 1300000, 1600000, 1900000, 2200000, 2500000, 2800000, 3300000, 3800000, 4300000, 4800000, 5300000, 5900000, 6500000, 7100000, 7700000, 8400000, 9400000, 10400000, 11400000, 12400000, 13400000, 14400000, 15700000, 17000000, 18500000, 20000000, 22000000, 24000000, 26000000, 28000000, 31000000, 34000000, 37000000, 40000000, 44000000, 50000000, 200000000, 231000000, 232000000, 233000000, 234000000, 235000000, 236000000, 237000000, 238000000, 239000000]
+titles:  # titolo maschile e femminile per livello (indice = livello)
+  - {male: Man, female: Woman}
+  - {male: Brain, female: Brain}
+  - {male: Seeker, female: Seeker}
+  - {male: Finder, female: Finder}
+  - {male: Psycho, female: Psycho}
+  - {male: Psychic, female: Psychic}
+  - {male: Telepath, female: Telepath}
+  - {male: Controller, female: Controller}
+  - {male: Mind Bender, female: Mind Bender}
+  - {male: Palm Reader, female: Palm Reader}
+  - {male: Fortune Teller, female: Fortune Teller}
+  - {male: Sensor, female: Sensor}
+  - {male: Divinator, female: Divinator}
+  - {male: Clairsentient, female: Clairsentient}
+  - {male: Firestarter, female: Firestarter}
+  - {male: Metapsionic, female: Metapsionic}
+  - {male: Psionic Student, female: Psionic Student}
+  - {male: Psionic Tutor, female: Psionic Tutor}
+  - {male: Psionic Instructor, female: Psionic Instructor}
+  - {male: Psionic Teacher, female: Psionic Teacher}
+  - {male: Grand Psionic, female: Grand Psionic}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Psionist, female: Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+  - {male: Immortal Psionist, female: Immortal Psionist}
+thac0:  # THAC0 per livello: piu' basso e' meglio
+  [100, 20, 20, 20, 19, 19, 19, 19, 18, 18, 18, 17, 17, 17, 17, 16, 16, 16, 15, 15, 15, 15, 14, 14, 14, 13, 13, 13, 13, 12, 12, 12, 11, 11, 11, 11, 10, 10, 10, 9, 9, 9, 9, 8, 8, 8, 7, 7, 7, 7, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+hp_gain:  # number(n, m) sotto until_level, poi flat_after; + bonus Costituzione, diviso per le classi
+  dice: [2, 10]
+  until_level: 12
+  flat_after: 2
+  con_bonus_cap: 2
+saving_throws:  # tiri salvezza per livello (indice = livello): piu' basso e' meglio
+  para: [16, 14, 14, 13, 13, 11, 11, 10, 10, 8, 8, 7, 7, 5, 5, 4, 4, 3, 3, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  rod: [18, 16, 16, 15, 15, 13, 13, 12, 12, 10, 10, 9, 9, 7, 7, 6, 6, 5, 5, 5, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  petri: [17, 15, 15, 14, 14, 12, 12, 11, 11, 9, 9, 8, 8, 6, 6, 5, 5, 4, 4, 4, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  breath: [20, 17, 17, 16, 16, 13, 13, 12, 12, 9, 9, 8, 8, 5, 5, 4, 4, 4, 4, 4, 4, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  spell: [19, 17, 17, 16, 16, 14, 14, 13, 13, 11, 11, 10, 10, 8, 8, 7, 7, 6, 6, 6, 6, 4, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+start_hp:  # 10 + un tiro di dice + bonus, diviso per le classi
+  dice: [1, 6]
+  bonus: 0
+  group: thief_psi
+mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
+  base: 100
+  per_level: 5
+  level_divisor: 1
+magic_order: 5  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
+cast_order: 5  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
+abilities: [memorize, psionic]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 7  # colonna in `allspells`
+letters: i  # lettere di `advance`
+psi_strength_die: 6  # `mind_psi_strength`: 1d6 di Forza
+level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
+  {below: 12, low: 10, high: 2, minimum: 4}

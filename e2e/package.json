@@ -1,0 +1,21 @@
+{
+  "name": "pachimud-webeditor-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Test end-to-end del webeditor pachimud (Chrome headless proprio, o connectOverCDP con E2E_CDP_URL)",
+  "scripts": {
+    "test": "tsx run.ts",
+    "stack": "tsx serve.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "playwright-core": "^1.64.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

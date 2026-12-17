@@ -1,0 +1,112 @@
+class_id: ranger
+index: 9
+name: Ranger
+abbreviation: Ra
+description: A class of wilderness warriors skilled in tracking and the bow.
+attrs_priority:  # ordine di default dei punteggi alla creazione
+  - dexterity
+  - strength
+  - constitution
+  - wisdom
+  - intelligence
+  - charisma
+exp_per_level:  # livelli 1-50 (51-60 immortali): esperienza totale per raggiungere il livello
+  [0, 1, 1000, 2500, 4700, 8000, 14800, 28300, 55000, 110000, 220000, 435000, 650000, 865000, 1080000, 1300000, 1500000, 1800000, 2100000, 2400000, 2800000, 3400000, 4000000, 4600000, 5200000, 5800000, 6500000, 7200000, 7900000, 8600000, 9300000, 10200000, 11200000, 12200000, 13200000, 14200000, 15200000, 16200000, 17200000, 18200000, 19200000, 20500000, 22000000, 23500000, 25500000, 28000000, 31000000, 34000000, 40000000, 47000000, 60000000, 200000000, 231000000, 232000000, 233000000, 234000000, 235000000, 236000000, 237000000, 238000000, 239000000]
+titles:  # titolo maschile e femminile per livello (indice = livello)
+  - {male: Man, female: Woman}
+  - {male: Woodsman, female: Woodswoman}
+  - {male: Brother, female: Sister}
+  - {male: Woodland Brother, female: Woodland Sister}
+  - {male: Forest Watcher, female: Forest Watcher}
+  - {male: Forest Protector, female: Forest Protector}
+  - {male: Forest Guardian, female: Forest Guardian}
+  - {male: Pathseeker, female: Pathseeker}
+  - {male: Pathfinder, female: Pathfinder}
+  - {male: Pathmaker, female: Pathmaker}
+  - {male: Ranger, female: Ranger}
+  - {male: Wanderer, female: Wanderer}
+  - {male: Forester, female: Forester}
+  - {male: Gatherer, female: Gatherer}
+  - {male: Guardian, female: Guardian}
+  - {male: Searcher, female: Searcher}
+  - {male: Freeman, female: Freewoman}
+  - {male: Trapper, female: Trapper}
+  - {male: Huntsman, female: Huntswoman}
+  - {male: Frontiersman, female: Frontierswoman}
+  - {male: Forest Brother, female: Forest Sister}
+  - {male: Bounty Hunter, female: Bounty Hunter}
+  - {male: Animal Tamer, female: Animal Tamer}
+  - {male: Scout, female: Scout}
+  - {male: Explorer, female: Explorer}
+  - {male: Archer, female: Archer}
+  - {male: Walker, female: Walker}
+  - {male: Strider, female: Strider}
+  - {male: Bushman, female: Bushwoman}
+  - {male: Runner, female: Runner}
+  - {male: Tracker, female: Tracker}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Forest Ranger, female: Forest Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+  - {male: Immortal Ranger, female: Immortal Ranger}
+thac0:  # THAC0 per livello: piu' basso e' meglio
+  [100, 20, 20, 19, 19, 18, 18, 17, 17, 16, 16, 15, 15, 14, 14, 13, 13, 12, 12, 11, 11, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+hp_gain:  # number(n, m) sotto until_level, poi flat_after; + bonus Costituzione, diviso per le classi
+  dice: [3, 13]
+  until_level: 11
+  flat_after: 4
+saving_throws:  # tiri salvezza per livello (indice = livello): piu' basso e' meglio
+  para: [11, 10, 10, 10, 9, 9, 9, 7, 7, 7, 6, 6, 6, 5, 5, 5, 4, 4, 4, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  rod: [16, 14, 14, 14, 13, 13, 13, 11, 11, 11, 10, 10, 10, 9, 9, 9, 8, 8, 8, 6, 6, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  petri: [15, 13, 13, 13, 12, 12, 12, 10, 10, 10, 9, 9, 9, 8, 8, 8, 7, 7, 7, 5, 5, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  breath: [18, 16, 16, 16, 15, 15, 15, 13, 13, 13, 12, 12, 12, 11, 11, 11, 10, 10, 10, 8, 8, 7, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  spell: [17, 15, 15, 15, 14, 14, 14, 12, 12, 12, 11, 11, 11, 10, 10, 10, 9, 9, 9, 7, 7, 6, 5, 4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+start_hp:  # 10 + un tiro di dice + bonus, diviso per le classi
+  dice: [1, 10]
+  bonus: 0
+  group: fighter
+mana:  # base + per_level * (livello // level_divisor); + ((INT / 3) + 2) * 3
+  base: 100
+  per_level: 5
+  level_divisor: 4
+start_alignment: 1000  # allineamento iniziale
+magic_order: 6  # ordine di precedenza fra le classi per la magia (il piu' basso vince)
+cast_order: 7  # ordine di `cast_level` (la prima classe che si ha decide il livello di lancio)
+abilities: [bash, kick, rescue, disarm, carve, panic_flee, memorize, hide, tan, ambidextrous, first_aid]  # capacita' controllate dai comandi (docs/estendere.md)
+spell_column: 6  # colonna in `allspells`
+letters: r  # lettere di `advance`
+attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30
+faith:  # le soglie 0 e -350 sul valore assoluto non scattano mai; sotto -350 diventa guerriero
+  keep: extreme
+  steps: [500, 0, -350]
+  convert: {to: warrior, below: -350}
+outdoors_only: [sneak, hide]  # si muove furtivo e si nasconde solo all'aperto
+hunt_multiplier: 3  # `hunt`: distanza x3
+tan_bonus: 1  # `tan`: +1 al bonus di CA degli oggetti conciati
+level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
+  {below: 11, low: 13, high: 4, minimum: 5}

@@ -1,0 +1,16 @@
+---
+race_id: zombie
+name: Zombie
+description: A corpse raised by necromancy.
+mob_only: true
+who_name: Zombie
+immunity:
+  - POISON
+form:
+  - UNDEAD
+  - BIPED
+parts:
+  - HEAD
+  - ARMS
+  - LEGS
+  - HEART
