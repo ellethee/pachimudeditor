@@ -188,8 +188,8 @@ importers:
         specifier: 6.7.4
         version: 6.7.4
       '@codemirror/view':
-        specifier: 6.43.13
-        version: 6.43.13
+        specifier: 6.44.3
+        version: 6.44.3
       '@ilpachi/fastquasar-profile':
         specifier: ^0.1.1
         version: 0.1.1(@ilpachi/pachi-i18n@0.1.1(@quasar/extras@2.1.0)(quasar@2.35.1)(vue-i18n@11.4.14(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)))(@ilpachi/use-alova@2.1.2(alova@3.5.5)(vue@3.5.44(typescript@6.0.3)))(@quasar/extras@2.1.0)(quasar@2.35.1)(vue-i18n@11.4.14(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
@@ -234,7 +234,7 @@ importers:
         version: 6.0.2
       codemirror-json-schema:
         specifier: 0.8.1
-        version: 0.8.1(@codemirror/language@6.12.4)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.4)(@codemirror/view@6.43.13)(@lezer/common@1.5.6)
+        version: 0.8.1(@codemirror/language@6.12.4)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.4)(@codemirror/view@6.44.3)(@lezer/common@1.5.6)
       pinia:
         specifier: ^4.1.0
         version: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.44(typescript@6.0.3))
@@ -365,6 +365,9 @@ packages:
 
   '@codemirror/view@6.43.13':
     resolution: {integrity: sha512-sihaFrUzAsYBQsL9J2t69y8nfMQGwcYmggAZsk+kjPbjYZMyuf2hU8tUNTZ+P+isb6XRr8JE22TZlJxBoVdH1A==}
+
+  '@codemirror/view@6.44.3':
+    resolution: {integrity: sha512-mPhbIjcKO7ZM87ewSWnpQzatJgteDP9MQ8SFUtn0rluXiCPPot18Cu1PNlcrg+Ckt0+1uO2L0/2HqTC0eboi+g==}
 
   '@esbuild/aix-ppc64@0.25.12':
     resolution: {integrity: sha512-Hhmwd6CInZ3dwpuGTF8fJG6yoWmsToE+vYgD4nytZVxcu1ulHpUQRAB1UJ8+N1Am3Mz4+xOByoQoSZf4D+CpkA==}
@@ -3043,7 +3046,7 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.12.4
       '@codemirror/state': 6.7.4
-      '@codemirror/view': 6.43.13
+      '@codemirror/view': 6.44.3
       '@lezer/common': 1.5.6
 
   '@codemirror/lang-json@6.0.2':
@@ -3073,13 +3076,13 @@ snapshots:
   '@codemirror/lint@6.9.7':
     dependencies:
       '@codemirror/state': 6.7.4
-      '@codemirror/view': 6.43.13
+      '@codemirror/view': 6.44.3
       crelt: 1.0.7
 
   '@codemirror/search@6.7.2':
     dependencies:
       '@codemirror/state': 6.7.4
-      '@codemirror/view': 6.43.13
+      '@codemirror/view': 6.44.3
       crelt: 1.0.7
 
   '@codemirror/state@6.7.4':
@@ -3087,6 +3090,13 @@ snapshots:
       '@marijn/find-cluster-break': 1.0.4
 
   '@codemirror/view@6.43.13':
+    dependencies:
+      '@codemirror/state': 6.7.4
+      crelt: 1.0.7
+      style-mod: 4.1.5
+      w3c-keyname: 2.2.8
+
+  '@codemirror/view@6.44.3':
     dependencies:
       '@codemirror/state': 6.7.4
       crelt: 1.0.7
@@ -4194,12 +4204,12 @@ snapshots:
       kind-of: 6.0.3
       shallow-clone: 3.0.1
 
-  codemirror-json-schema@0.8.1(@codemirror/language@6.12.4)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.4)(@codemirror/view@6.43.13)(@lezer/common@1.5.6):
+  codemirror-json-schema@0.8.1(@codemirror/language@6.12.4)(@codemirror/lint@6.9.7)(@codemirror/state@6.7.4)(@codemirror/view@6.44.3)(@lezer/common@1.5.6):
     dependencies:
       '@codemirror/language': 6.12.4
       '@codemirror/lint': 6.9.7
       '@codemirror/state': 6.7.4
-      '@codemirror/view': 6.43.13
+      '@codemirror/view': 6.44.3
       '@lezer/common': 1.5.6
       '@sagold/json-pointer': 5.1.2
       '@shikijs/markdown-it': 1.29.2
@@ -4221,7 +4231,7 @@ snapshots:
     dependencies:
       '@codemirror/language': 6.12.4
       '@codemirror/state': 6.7.4
-      '@codemirror/view': 6.43.13
+      '@codemirror/view': 6.44.3
       '@lezer/common': 1.5.6
       '@lezer/highlight': 1.2.5
       json5: 2.2.3
@@ -4236,7 +4246,7 @@ snapshots:
       '@codemirror/lint': 6.9.7
       '@codemirror/search': 6.7.2
       '@codemirror/state': 6.7.4
-      '@codemirror/view': 6.43.13
+      '@codemirror/view': 6.44.3
 
   colorjs.io@0.7.1: {}
 
