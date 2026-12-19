@@ -101,7 +101,6 @@ abilities: [backstab, thievery, hide, pick_lock]  # capacita' controllate dai co
 letters: t  # lettere di `advance`
 poses: thief  # la colonna di tables/poses.yaml
 hunt_multiplier: 2  # `hunt`: distanza x2
-psi_strength_die: 6  # `mind_psi_strength`: 1d6 di Forza
 memorize_refusal: steal
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 12, low: 10, high: 2, minimum: 4}

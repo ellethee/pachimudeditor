@@ -201,7 +201,8 @@ def _race_item(store: YamlDirStore, stored: StoredFile, usage: Mapping[str, int]
         item = store.parse(stored.raw)
         assert isinstance(item, LoaderRace)
         race_id = item.race_id
-        return RaceItem(**item.model_dump(), file=stored.path.name, disabled=stored.renamed_disabled, mob_count=usage.get(race_id, 0))
+        values = item.model_dump() | {"disabled": bool(item.disabled) or stored.renamed_disabled}
+        return RaceItem(**values, file=stored.path.name, mob_count=usage.get(race_id, 0))
     except Exception as error:
         detail = getattr(error, "detail", None)
         message = detail[0].get("params", {}).get("detail") if isinstance(detail, list) and detail else str(error)

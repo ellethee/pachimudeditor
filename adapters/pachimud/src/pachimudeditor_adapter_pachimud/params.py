@@ -154,14 +154,22 @@ def read_game_config(path: Path) -> dict[str, Any]:
 
 
 def extension_roots(extensions: list[str], base: Path | None) -> tuple[Path, ...]:
-    """Le cartelle `definitions` delle estensioni del pacchetto del gioco (`pachimud.extras.<x>`, accanto a `base`) che esistono.
+    """Le cartelle `definitions` delle estensioni del pacchetto del gioco che esistono, nell'ordine di `extensions` (come `definition_roots` del gioco):
+    i pacchetti di contenuti `pachimud.packs.<x>` (es. `classic`) e le estensioni `pachimud.extras.<x>`, accanto a `base`.
 
     shortcut: le estensioni di terzi (`percorso:modulo`, entry point) non si leggono, servirebbe importarle; si aggiungono se servono.
     """
     if base is None:
         return ()
-    names = (str(e).removeprefix("pachimud.extras.") for e in extensions if str(e).startswith("pachimud.extras."))
-    return tuple(p.resolve() for name in names if (p := base.parent / "extras" / name / "definitions").is_dir())
+    found = []
+    for ext in map(str, extensions):
+        for kind in ("packs", "extras"):
+            if (
+                ext.startswith(f"pachimud.{kind}.")
+                and (p := base.parent / kind / ext.removeprefix(f"pachimud.{kind}.") / "definitions").is_dir()
+            ):
+                found.append(p.resolve())
+    return tuple(found)
 
 
 def extra_roots(game: dict[str, Any], game_path: Path | None, read: set[Path | None]) -> tuple[Path, ...]:

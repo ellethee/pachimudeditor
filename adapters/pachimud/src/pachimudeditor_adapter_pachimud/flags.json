@@ -822,18 +822,6 @@
       "implemented": true
     },
     {
-      "name": "ANTI_PSIONIST",
-      "aliases": [
-        "ANTI_PSI"
-      ],
-      "description": {
-        "it": "Non lo usano gli psionici.",
-        "en": "Not for psionists."
-      },
-      "origin": "pachimud",
-      "implemented": true
-    },
-    {
       "name": "ANTI_MONK",
       "aliases": [],
       "description": {

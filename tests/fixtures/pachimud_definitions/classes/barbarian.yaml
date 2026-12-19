@@ -102,7 +102,6 @@ letters: b  # lettere di `advance`
 attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30
 to_hit_bonus: always  # tables/progression.yaml `to_hit_bonus.barbarian`, anche con un'arma
 outdoors_only: [hide]  # si nasconde solo all'aperto
-psi_strength_die: 8  # `mind_psi_strength`: 1d8 di Forza
 memorize_refusal: fight
 pure_move_bonus: 45  # movimento in piu' al barbaro puro
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`

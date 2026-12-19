@@ -384,19 +384,23 @@ async def test_extra_definition_paths_zones_are_read_and_written(tmp_path: Path)
 
 
 def test_extension_definitions_are_layers(tmp_path: Path) -> None:
-    """Le `definitions` delle estensioni `pachimud.extras.<x>` del `pachimud.yaml` sono strati fra la base e quelle dell'utente."""
+    """Le `definitions` dei pacchetti `pachimud.packs.<x>` e delle estensioni `pachimud.extras.<x>` del `pachimud.yaml` sono strati, nell'ordine
+    di `extensions`, fra la base e quelle dell'utente."""
     from pachimudeditor.common.adapters.registry import WorldConfig
     from pachimudeditor_adapter_pachimud.adapter import PachimudAdapter
     from pachimudeditor_adapter_pachimud.params import extension_roots
 
     base = tmp_path / "src" / "pachimud" / "definitions"
+    classic = tmp_path / "src" / "pachimud" / "packs" / "classic" / "definitions"
     necro = tmp_path / "src" / "pachimud" / "extras" / "necromancer" / "definitions"
-    for path in (base, necro, tmp_path / "src" / "pachimud" / "extras" / "runes"):
+    for path in (base, classic, necro, tmp_path / "src" / "pachimud" / "extras" / "runes"):
         path.mkdir(parents=True)
     game = tmp_path / "pachimud.yaml"
-    game.write_text("definition_path: ./definitions\nextensions: [pachimud.extras.necromancer, pachimud.extras.runes, /altro:modulo]\n")
+    game.write_text(
+        "definition_path: ./definitions\nextensions: [pachimud.packs.classic, pachimud.extras.necromancer, pachimud.extras.runes, /altro:modulo]\n"
+    )
     adapter = PachimudAdapter(WorldConfig(id="p", kind="pachimud", name="p", params={"config_path": str(game)}))
-    assert adapter.params.layers == (base.resolve(), necro.resolve(), (tmp_path / "definitions").resolve())
+    assert adapter.params.layers == (base.resolve(), classic.resolve(), necro.resolve(), (tmp_path / "definitions").resolve())
     assert extension_roots(["pachimud.extras.necromancer"], None) == ()
 
 

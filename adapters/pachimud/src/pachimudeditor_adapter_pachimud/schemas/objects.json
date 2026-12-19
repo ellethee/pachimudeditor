@@ -1981,6 +1981,18 @@
           "default": null,
           "title": "Isfollow"
         },
+        "iskiller": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iskiller"
+        },
         "hashit": {
           "anyOf": [
             {
@@ -2389,7 +2401,8 @@
           "default": "n",
           "enum": [
             "n",
-            "i"
+            "i",
+            "any"
           ],
           "title": "Who",
           "type": "string"

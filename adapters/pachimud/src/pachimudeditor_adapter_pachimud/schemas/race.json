@@ -117,6 +117,11 @@
       "default": false,
       "title": "Mob Only"
     },
+    "disabled": {
+      "default": false,
+      "title": "Disabled",
+      "type": "boolean"
+    },
     "immunity": {
       "anyOf": [
         {
@@ -394,6 +399,60 @@
       "default": 0,
       "title": "Move Modifier",
       "type": "integer"
+    },
+    "kinds": {
+      "default": [],
+      "items": {
+        "enum": [
+          "animal",
+          "veggie",
+          "demon",
+          "reptile",
+          "undead",
+          "giant",
+          "people",
+          "other"
+        ],
+        "type": "string"
+      },
+      "title": "Kinds",
+      "type": "array"
+    },
+    "rideable": {
+      "default": false,
+      "title": "Rideable",
+      "type": "boolean"
+    },
+    "dragon": {
+      "default": false,
+      "title": "Dragon",
+      "type": "boolean"
+    },
+    "always_evil": {
+      "default": false,
+      "title": "Always Evil",
+      "type": "boolean"
+    },
+    "hunt_multiplier": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Hunt Multiplier",
+      "type": "integer"
+    },
+    "aquatic": {
+      "default": false,
+      "title": "Aquatic",
+      "type": "boolean"
+    },
+    "web_immune": {
+      "default": false,
+      "title": "Web Immune",
+      "type": "boolean"
+    },
+    "withers_in_sun": {
+      "default": false,
+      "title": "Withers In Sun",
+      "type": "boolean"
     }
   },
   "required": [

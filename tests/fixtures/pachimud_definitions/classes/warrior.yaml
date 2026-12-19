@@ -100,7 +100,6 @@ abilities: [bash, kick, rescue, disarm, bellow, panic_flee, tan, golem_body]  # 
 letters: wf  # lettere di `advance`
 attacks: {per_level: 0.05, max_level: 30}  # `ClassSpecificStuff`: 0.05 attacchi in piu' per livello, fino al 30
 poses: warrior  # la colonna di tables/poses.yaml
-psi_strength_die: 8  # `mind_psi_strength`: 1d8 di Forza
 memorize_refusal: fight
 level_loss:  # punti ferita persi, in piu' al bonus di Costituzione, sotto il livello `below` (`low`) o da li' in su (`high`), almeno `minimum`
   {below: 10, low: 16, high: 4, minimum: 6}

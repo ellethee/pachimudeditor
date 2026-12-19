@@ -89,6 +89,30 @@
           "default": 4,
           "title": "Max Connections",
           "type": "integer"
+        },
+        "hello_timeout": {
+          "default": 5.0,
+          "exclusiveMinimum": 0,
+          "title": "Hello Timeout",
+          "type": "number"
+        },
+        "idle_timeout": {
+          "default": 300.0,
+          "exclusiveMinimum": 0,
+          "title": "Idle Timeout",
+          "type": "number"
+        },
+        "rate_per_second": {
+          "default": 20,
+          "minimum": 1,
+          "title": "Rate Per Second",
+          "type": "integer"
+        },
+        "min_token": {
+          "default": 32,
+          "minimum": 1,
+          "title": "Min Token",
+          "type": "integer"
         }
       },
       "title": "LivectlConfig",
@@ -616,7 +640,6 @@
       "type": "string"
     },
     "start_room": {
-      "default": 400001,
       "title": "Start Room",
       "type": "integer"
     },
@@ -743,6 +766,9 @@
       "type": "object"
     }
   },
+  "required": [
+    "start_room"
+  ],
   "title": "PachimudConfig",
   "type": "object"
 }

@@ -548,11 +548,6 @@
       "title": "Letters",
       "type": "string"
     },
-    "psi_strength_die": {
-      "default": 4,
-      "title": "Psi Strength Die",
-      "type": "integer"
-    },
     "poverty_below": {
       "anyOf": [
         {

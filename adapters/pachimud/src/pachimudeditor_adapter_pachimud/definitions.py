@@ -3,7 +3,7 @@
 I modelli sono copie minime di `LoaderRace`/`LoaderClass` del gioco (`character/{race,classes}/schema/`): stessi campi
 e default, cosi' un file valido per il gioco lo e' anche qui. `read_races`/`read_classes` riproducono il caricamento di
 `RaceManager`/`ClassManager` (solo i `*.yaml`, `.yaml.disabled` esclusi) ma in modo tollerante: un file illeggibile
-viene saltato con un avviso nel log invece di far fallire tutto. Le classi con `disabled: true` non sono caricate.
+viene saltato con un avviso nel log invece di far fallire tutto. Le classi e le razze con `disabled: true` non sono caricate.
 """
 
 import logging
@@ -15,6 +15,10 @@ from pydantic import BaseModel, Field, model_validator
 import yaml
 
 log = logging.getLogger(__name__)
+
+
+Kind = Literal["animal", "veggie", "demon", "reptile", "undead", "giant", "people", "other"]
+"""Le categorie di creature di `character/race/kinds.py` del gioco."""
 
 
 class Stats(BaseModel):
@@ -49,6 +53,7 @@ class LoaderRace(BaseModel):
     name: str
     description: str
     mob_only: Optional[bool] = False
+    disabled: bool = False
     immunity: Optional[list[str]] = []
     resistance: Optional[list[str]] = []
     vulnerability: Optional[list[str]] = []
@@ -73,6 +78,14 @@ class LoaderRace(BaseModel):
     stat_modifiers: dict[str, int] = {}
     start_hp_bonus: int = 0
     move_modifier: int = 0
+    kinds: list[Kind] = []
+    rideable: bool = False
+    dragon: bool = False
+    always_evil: bool = False
+    hunt_multiplier: int = Field(default=1, ge=1)
+    aquatic: bool = False
+    web_immune: bool = False
+    withers_in_sun: bool = False
 
 
 class ClassTitle(BaseModel):
@@ -181,7 +194,6 @@ class LoaderClass(BaseModel):
     poses: Optional[str] = None
     spell_column: Optional[int] = None
     letters: str = ""
-    psi_strength_die: int = 4
     poverty_below: Optional[int] = None
     rent_max_items: Optional[int] = None
     pure_move_bonus: int = 0
@@ -260,8 +272,9 @@ def _layers(definitions: "Path | tuple[Path, ...] | None") -> tuple[Path, ...]:
 
 
 def read_races(definitions: "Path | tuple[Path, ...] | None") -> dict[str, LoaderRace]:
-    """Le razze caricabili, per `race_id` (strati in ordine: il gioco ha prima il suo pacchetto, poi `definitions_path`)."""
-    return _read(_layers(definitions), "races", LoaderRace, "race_id")  # type: ignore[return-value]
+    """Le razze caricabili (non `disabled`), per `race_id` (strati in ordine: il gioco ha prima il suo pacchetto, poi `definitions_path`)."""
+    found = _read(_layers(definitions), "races", LoaderRace, "race_id")
+    return {key: value for key, value in found.items() if not value.disabled}  # type: ignore[attr-defined]
 
 
 def read_classes(definitions: "Path | tuple[Path, ...] | None") -> dict[str, LoaderClass]:

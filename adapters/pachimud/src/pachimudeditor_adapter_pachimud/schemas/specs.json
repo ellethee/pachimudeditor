@@ -324,7 +324,7 @@
     },
     {
       "name": "stalliere",
-      "status": "implemented",
+      "status": "alias",
       "requires": [
         "stable"
       ],
