@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "CreatedExtra": {
+      "additionalProperties": false,
+      "description": "Una extra description di un oggetto creato, con il testo per lingua.",
+      "properties": {
+        "keywords": {
+          "title": "Keywords",
+          "type": "string"
+        },
+        "text": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Text",
+          "type": "object"
+        }
+      },
+      "required": [
+        "keywords",
+        "text"
+      ],
+      "title": "CreatedExtra",
+      "type": "object"
+    },
+    "CreatedObject": {
+      "additionalProperties": false,
+      "description": "Un oggetto creato dal gioco: i campi del prototipo in `proto`, i testi per lingua a parte. Nei testi valgono i segnaposto\n`{name}` (il morto, l'oggetto distrutto), `{amount}` (le monete) e `{room}` (dove porta il portale).",
+      "properties": {
+        "proto": {
+          "additionalProperties": true,
+          "title": "Proto",
+          "type": "object"
+        },
+        "short": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Short",
+          "type": "object"
+        },
+        "long": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Long",
+          "type": "object"
+        },
+        "short_one": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Short One",
+          "type": "object"
+        },
+        "long_one": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "title": "Long One",
+          "type": "object"
+        },
+        "extra": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/CreatedExtra"
+          },
+          "title": "Extra",
+          "type": "array"
+        }
+      },
+      "required": [
+        "proto",
+        "short",
+        "long"
+      ],
+      "title": "CreatedObject",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`tables/created_objects.yaml`.",
+  "properties": {
+    "objects": {
+      "additionalProperties": {
+        "$ref": "#/$defs/CreatedObject"
+      },
+      "title": "Objects",
+      "type": "object"
+    }
+  },
+  "required": [
+    "objects"
+  ],
+  "title": "CreatedObjectsFile",
+  "type": "object"
+}

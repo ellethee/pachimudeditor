@@ -1,0 +1,47 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/challenge.yaml`.",
+  "properties": {
+    "step_seconds": {
+      "minimum": 1,
+      "title": "Step Seconds",
+      "type": "integer"
+    },
+    "preparation_seconds": {
+      "minimum": 0,
+      "title": "Preparation Seconds",
+      "type": "integer"
+    },
+    "duration_seconds": {
+      "minimum": 1,
+      "title": "Duration Seconds",
+      "type": "integer"
+    },
+    "exp_loss_percent": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Exp Loss Percent",
+      "type": "integer"
+    },
+    "points_per_win": {
+      "minimum": 0,
+      "title": "Points Per Win",
+      "type": "integer"
+    },
+    "ranking_from": {
+      "minimum": 0,
+      "title": "Ranking From",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "step_seconds",
+    "preparation_seconds",
+    "duration_seconds",
+    "exp_loss_percent",
+    "points_per_win",
+    "ranking_from"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

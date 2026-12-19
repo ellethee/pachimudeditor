@@ -1,0 +1,15 @@
+{
+  "description": "`tables/names.yaml`: i nomi vietati ai personaggi nuovi.",
+  "properties": {
+    "forbidden": {
+      "items": {
+        "pattern": "^\\*?[A-Za-z]+\\*?$",
+        "type": "string"
+      },
+      "title": "Forbidden",
+      "type": "array"
+    }
+  },
+  "title": "NamesFile",
+  "type": "object"
+}

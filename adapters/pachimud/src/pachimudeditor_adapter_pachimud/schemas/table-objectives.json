@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "ObjectiveEntry": {
+      "description": "Una voce di `tables/objectives.yaml`.",
+      "properties": {
+        "counter": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Counter"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "distinct": {
+          "default": false,
+          "title": "Distinct",
+          "type": "boolean"
+        },
+        "reward": {
+          "$ref": "#/$defs/RewardEntry"
+        }
+      },
+      "title": "ObjectiveEntry",
+      "type": "object"
+    },
+    "RewardEntry": {
+      "additionalProperties": false,
+      "description": "La ricompensa di un obiettivo: solo queste tre voci, che il personaggio che lo completa riceve una volta sola.",
+      "properties": {
+        "gold": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "quest_points": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Quest Points",
+          "type": "integer"
+        },
+        "practices": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Practices",
+          "type": "integer"
+        }
+      },
+      "title": "RewardEntry",
+      "type": "object"
+    }
+  },
+  "description": "`tables/objectives.yaml`: gli obiettivi per id, nell'ordine in cui si mostrano.",
+  "properties": {
+    "objectives": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ObjectiveEntry"
+      },
+      "title": "Objectives",
+      "type": "object"
+    }
+  },
+  "title": "ObjectivesFile",
+  "type": "object"
+}

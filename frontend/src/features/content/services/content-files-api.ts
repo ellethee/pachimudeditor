@@ -34,7 +34,7 @@ export async function listFiles(area: FileArea): Promise<IFileEntry[]> {
 }
 
 /**
- * Il JSON Schema di un file YAML del gioco (`zone`, `rooms`, `mobs`, `objects`, `resets`, `race`, `character-class`, `pachimud`).
+ * Il JSON Schema di un file YAML del gioco (`zone`, `rooms`, `mobs`, `objects`, `resets`, `race`, `character-class`, `pachimud`, `table-<tabella>`).
  * @param name nome dello schema
  */
 export async function getSchema(name: string): Promise<object> {

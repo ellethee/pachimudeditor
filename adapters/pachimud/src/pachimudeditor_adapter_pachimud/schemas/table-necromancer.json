@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/necromancer.yaml`.",
+  "properties": {
+    "base_souls": {
+      "minimum": 0,
+      "title": "Base Souls",
+      "type": "integer"
+    },
+    "objective_level": {
+      "minimum": 0,
+      "title": "Objective Level",
+      "type": "integer"
+    },
+    "soulless": {
+      "items": {
+        "enum": [
+          "animal",
+          "veggie",
+          "demon",
+          "reptile",
+          "undead",
+          "giant",
+          "people",
+          "other"
+        ],
+        "type": "string"
+      },
+      "title": "Soulless",
+      "type": "array"
+    }
+  },
+  "required": [
+    "base_souls",
+    "objective_level",
+    "soulless"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

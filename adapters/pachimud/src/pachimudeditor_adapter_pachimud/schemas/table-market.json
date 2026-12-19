@@ -1,0 +1,74 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/market.yaml`.",
+  "properties": {
+    "min_level": {
+      "minimum": 1,
+      "title": "Min Level",
+      "type": "integer"
+    },
+    "roles": {
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer"
+          }
+        ],
+        "type": "array"
+      },
+      "maxItems": 8,
+      "minItems": 8,
+      "title": "Roles",
+      "type": "array"
+    },
+    "stall_limit": {
+      "minimum": 1,
+      "title": "Stall Limit",
+      "type": "integer"
+    },
+    "licence_days": {
+      "minimum": 1,
+      "title": "Licence Days",
+      "type": "integer"
+    },
+    "licence_transactions": {
+      "minimum": 0,
+      "title": "Licence Transactions",
+      "type": "integer"
+    },
+    "keep_limit": {
+      "minimum": 0,
+      "title": "Keep Limit",
+      "type": "integer"
+    },
+    "board_hours": {
+      "minimum": 1,
+      "title": "Board Hours",
+      "type": "integer"
+    },
+    "prestige": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Prestige",
+      "type": "object"
+    }
+  },
+  "required": [
+    "min_level",
+    "roles",
+    "stall_limit",
+    "licence_days",
+    "licence_transactions",
+    "keep_limit",
+    "board_hours",
+    "prestige"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

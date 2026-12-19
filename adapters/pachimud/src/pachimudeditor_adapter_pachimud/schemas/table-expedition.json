@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/expedition.yaml`.",
+  "properties": {
+    "circle": {
+      "minimum": 1,
+      "title": "Circle",
+      "type": "integer"
+    },
+    "min_scalps": {
+      "minimum": 0,
+      "title": "Min Scalps",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "circle",
+    "min_scalps"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

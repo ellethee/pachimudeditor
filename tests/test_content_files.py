@@ -136,6 +136,8 @@ async def test_json_schemas(api: httpx.AsyncClient) -> None:
     """I JSON Schema dei file YAML del gioco: quelli noti si servono, un nome sconosciuto e' 422."""
     assert "properties" in data(await api.get("/api/content/schemas/mobs"))
     assert (await api.get("/api/content/schemas/nope")).status_code == 422
+    assert "properties" in data(await api.get("/api/content/schemas/table-gmcp"))
+    assert error_code(await api.get("/api/content/schemas/table-liquids"), 404) == "content.not_found"
 
 
 async def test_files_reject_bad_paths_and_yaml(api: httpx.AsyncClient, layers: tuple[Path, Path]) -> None:

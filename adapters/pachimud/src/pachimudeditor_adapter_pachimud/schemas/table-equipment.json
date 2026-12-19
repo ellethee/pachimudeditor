@@ -1,0 +1,87 @@
+{
+  "description": "`tables/equipment.yaml`: le tabelle di `wear`, `equipment` e degli `APPLY_*`.",
+  "properties": {
+    "keywords": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Keywords",
+      "type": "object"
+    },
+    "chain": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Chain",
+      "type": "array"
+    },
+    "slots": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Slots",
+      "type": "object"
+    },
+    "show_order": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Show Order",
+      "type": "array"
+    },
+    "armor_factor": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Armor Factor",
+      "type": "object"
+    },
+    "anti_classes": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Anti Classes",
+      "type": "object"
+    },
+    "anti_barbarian": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Anti Barbarian",
+      "type": "array"
+    },
+    "stat_apply": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Stat Apply",
+      "type": "object"
+    },
+    "skill_apply": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Skill Apply",
+      "type": "object"
+    },
+    "immunity": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Immunity",
+      "type": "object"
+    },
+    "other_apply": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Other Apply",
+      "type": "array"
+    }
+  },
+  "title": "EquipmentFile",
+  "type": "object"
+}

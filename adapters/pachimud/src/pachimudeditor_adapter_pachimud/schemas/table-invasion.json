@@ -1,0 +1,35 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/invasion.yaml`.",
+  "properties": {
+    "max_scalps": {
+      "minimum": 1,
+      "title": "Max Scalps",
+      "type": "integer"
+    },
+    "killer_bonus": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Killer Bonus",
+      "type": "number"
+    },
+    "reforge_min_level": {
+      "minimum": 0,
+      "title": "Reforge Min Level",
+      "type": "integer"
+    },
+    "march_every": {
+      "minimum": 1,
+      "title": "March Every",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "max_scalps",
+    "killer_bonus",
+    "reforge_min_level",
+    "march_every"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

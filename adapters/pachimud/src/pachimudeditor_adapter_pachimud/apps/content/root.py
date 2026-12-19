@@ -465,14 +465,21 @@ SCHEMAS_DIR = Path(__file__).parents[2] / "schemas"
 """Copia versionata dei JSON Schema del gioco con tutte le estensioni dell'esempio (`pachimud json-schema --cfg-path pachimud.yaml.example`); `tests/test_pachimud_files.py` la confronta col gioco."""
 
 SchemaName = Annotated[
-    str, PathParam(pattern=r"^(pachimud|character-class|race|zone|rooms|mobs|objects|resets|quests|transports|wild|invasions|specs)$")
+    str,
+    PathParam(
+        pattern=r"^(pachimud|character-class|race|zone|rooms|mobs|objects|resets|quests|transports|wild|invasions|specs|table-[a-z_]+)$"
+    ),
 ]
 
 
 @router.get("/schemas/{name}", response_model=dict[str, Any])
 async def get_content_schema(name: SchemaName) -> dict[str, Any]:
-    """Il JSON Schema di un file YAML del gioco (`zone`, `rooms`, `mobs`, `objects`, `resets`, `race`, `character-class`, `pachimud`), per l'editor YAML."""
-    return json.loads((SCHEMAS_DIR / f"{name}.json").read_text(encoding="utf-8"))
+    """Il JSON Schema di un file YAML del gioco (`zone`, `rooms`, `mobs`, `objects`, `resets`, `race`, `character-class`, `pachimud`,
+    `table-<tabella>` per `tables/<tabella>.yaml`), per l'editor YAML. 404 `content.not_found` se la tabella non ha uno schema."""
+    path = SCHEMAS_DIR / f"{name}.json"
+    if not path.is_file():
+        raise api_error(404, "content.not_found", id=name)
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @router.get("/files/{area}", response_model=list[FileEntry])

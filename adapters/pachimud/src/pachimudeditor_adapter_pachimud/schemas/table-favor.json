@@ -1,0 +1,44 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/favor.yaml`.",
+  "properties": {
+    "limit": {
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "offer_wait": {
+      "minimum": 0,
+      "title": "Offer Wait",
+      "type": "integer"
+    },
+    "offer_max": {
+      "minimum": 1,
+      "title": "Offer Max",
+      "type": "integer"
+    },
+    "kill_enemy": {
+      "title": "Kill Enemy",
+      "type": "integer"
+    },
+    "kill_ally": {
+      "title": "Kill Ally",
+      "type": "integer"
+    },
+    "align_band": {
+      "minimum": 0,
+      "title": "Align Band",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "limit",
+    "offer_wait",
+    "offer_max",
+    "kill_enemy",
+    "kill_ally",
+    "align_band"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

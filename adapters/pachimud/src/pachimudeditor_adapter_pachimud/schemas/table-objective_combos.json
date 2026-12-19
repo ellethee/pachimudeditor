@@ -1,0 +1,17 @@
+{
+  "description": "`tables/objective_combos.yaml`.",
+  "properties": {
+    "combos": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Combos",
+      "type": "array"
+    }
+  },
+  "title": "ComboFile",
+  "type": "object"
+}

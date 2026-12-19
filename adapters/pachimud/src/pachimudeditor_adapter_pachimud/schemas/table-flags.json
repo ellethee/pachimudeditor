@@ -1,0 +1,82 @@
+{
+  "$defs": {
+    "FlagEntry": {
+      "description": "Una voce di `tables/flags.yaml`. Tutti i campi hanno un default: uno strato dopo ne scrive solo alcuni.",
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "origin": {
+          "default": "pachimud",
+          "title": "Origin",
+          "type": "string"
+        },
+        "description": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Description",
+          "type": "object"
+        },
+        "implemented": {
+          "default": true,
+          "title": "Implemented",
+          "type": "boolean"
+        },
+        "implies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Implies",
+          "type": "array"
+        }
+      },
+      "title": "FlagEntry",
+      "type": "object"
+    }
+  },
+  "description": "`tables/flags.yaml`: i flag per tipo, per nome canonico.",
+  "properties": {
+    "room": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FlagEntry"
+      },
+      "title": "Room",
+      "type": "object"
+    },
+    "mob": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FlagEntry"
+      },
+      "title": "Mob",
+      "type": "object"
+    },
+    "object_extra": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FlagEntry"
+      },
+      "title": "Object Extra",
+      "type": "object"
+    },
+    "object_wear": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FlagEntry"
+      },
+      "title": "Object Wear",
+      "type": "object"
+    },
+    "exit": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FlagEntry"
+      },
+      "title": "Exit",
+      "type": "object"
+    }
+  },
+  "title": "FlagsFile",
+  "type": "object"
+}

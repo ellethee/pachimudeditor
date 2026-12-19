@@ -1,0 +1,28 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/bounty.yaml`.",
+  "properties": {
+    "bounty_per_level": {
+      "minimum": 0,
+      "title": "Bounty Per Level",
+      "type": "integer"
+    },
+    "hunters_fee": {
+      "minimum": 0,
+      "title": "Hunters Fee",
+      "type": "integer"
+    },
+    "revenge_level": {
+      "minimum": 1,
+      "title": "Revenge Level",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "bounty_per_level",
+    "hunters_fee",
+    "revenge_level"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

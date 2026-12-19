@@ -1,0 +1,279 @@
+{
+  "$defs": {
+    "AffectLetter": {
+      "additionalProperties": false,
+      "description": "Una protezione e la lettera che la rappresenta nel prompt (`%S`).",
+      "properties": {
+        "affect": {
+          "title": "Affect",
+          "type": "string"
+        },
+        "letter": {
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Letter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "affect",
+        "letter"
+      ],
+      "title": "AffectLetter",
+      "type": "object"
+    },
+    "Ladder": {
+      "additionalProperties": false,
+      "description": "Una scala di gradini, dal primo che il valore soddisfa; `beyond` per chi li supera tutti.",
+      "properties": {
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "beyond": {
+          "title": "Beyond",
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "beyond"
+      ],
+      "title": "Ladder",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "description": "Un gradino: `name` per chi supera `limit` (o resta sotto, secondo la scala).",
+      "properties": {
+        "limit": {
+          "title": "Limit",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "limit",
+        "name"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "WearLoss": {
+      "additionalProperties": false,
+      "description": "L'usura di un oggetto indossato: nessuna perdita, le fasce crescenti (`<`), oltre l'ultima.",
+      "properties": {
+        "intact": {
+          "$ref": "#/$defs/WearWords"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/WearStep"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "beyond": {
+          "$ref": "#/$defs/WearWords"
+        }
+      },
+      "required": [
+        "intact",
+        "steps",
+        "beyond"
+      ],
+      "title": "WearLoss",
+      "type": "object"
+    },
+    "WearStep": {
+      "additionalProperties": false,
+      "description": "Una fascia di usura: vale per una perdita (da 0 a 1) minore di `limit`.",
+      "properties": {
+        "usage": {
+          "title": "Usage",
+          "type": "string"
+        },
+        "damage": {
+          "title": "Damage",
+          "type": "string"
+        },
+        "limit": {
+          "title": "Limit",
+          "type": "number"
+        }
+      },
+      "required": [
+        "usage",
+        "damage",
+        "limit"
+      ],
+      "title": "WearStep",
+      "type": "object"
+    },
+    "WearWords": {
+      "additionalProperties": false,
+      "description": "Le due parole di `Char.Eq` per una fascia di usura.",
+      "properties": {
+        "usage": {
+          "title": "Usage",
+          "type": "string"
+        },
+        "damage": {
+          "title": "Damage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "usage",
+        "damage"
+      ],
+      "title": "WearWords",
+      "type": "object"
+    },
+    "Words": {
+      "additionalProperties": false,
+      "description": "Le parole singole dei pacchetti.",
+      "properties": {
+        "yes": {
+          "title": "Yes",
+          "type": "string"
+        },
+        "no": {
+          "title": "No",
+          "type": "string"
+        },
+        "none": {
+          "title": "None",
+          "type": "string"
+        },
+        "resistance": {
+          "title": "Resistance",
+          "type": "string"
+        },
+        "immunity": {
+          "title": "Immunity",
+          "type": "string"
+        },
+        "block": {
+          "title": "Block",
+          "type": "string"
+        },
+        "other_type": {
+          "title": "Other Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "yes",
+        "no",
+        "none",
+        "resistance",
+        "immunity",
+        "block",
+        "other_type"
+      ],
+      "title": "Words",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/gmcp.yaml`.",
+  "properties": {
+    "alignment": {
+      "$ref": "#/$defs/Ladder"
+    },
+    "armor": {
+      "$ref": "#/$defs/Ladder"
+    },
+    "bonus": {
+      "$ref": "#/$defs/Ladder"
+    },
+    "condition": {
+      "$ref": "#/$defs/Ladder"
+    },
+    "hour": {
+      "$ref": "#/$defs/Ladder"
+    },
+    "wear_loss": {
+      "$ref": "#/$defs/WearLoss"
+    },
+    "language_names": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Language Names",
+      "type": "object"
+    },
+    "buffs": {
+      "items": {
+        "$ref": "#/$defs/AffectLetter"
+      },
+      "title": "Buffs",
+      "type": "array"
+    },
+    "slots": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Slots",
+      "type": "object"
+    },
+    "object_types": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Object Types",
+      "type": "object"
+    },
+    "resistances": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Resistances",
+      "type": "object"
+    },
+    "wear_numbers": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Wear Numbers",
+      "type": "object"
+    },
+    "look_types": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Look Types",
+      "type": "object"
+    },
+    "words": {
+      "$ref": "#/$defs/Words"
+    }
+  },
+  "required": [
+    "alignment",
+    "armor",
+    "bonus",
+    "condition",
+    "hour",
+    "wear_loss",
+    "language_names",
+    "buffs",
+    "slots",
+    "object_types",
+    "resistances",
+    "wear_numbers",
+    "look_types",
+    "words"
+  ],
+  "title": "GmcpProfile",
+  "type": "object"
+}

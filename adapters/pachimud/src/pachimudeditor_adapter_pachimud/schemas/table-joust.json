@@ -1,0 +1,16 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/joust.yaml`.",
+  "properties": {
+    "circle": {
+      "minimum": 1,
+      "title": "Circle",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "circle"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "AffectLetter": {
+      "additionalProperties": false,
+      "description": "Una protezione e la lettera che la rappresenta nel prompt (`%S`).",
+      "properties": {
+        "affect": {
+          "title": "Affect",
+          "type": "string"
+        },
+        "letter": {
+          "maxLength": 1,
+          "minLength": 1,
+          "title": "Letter",
+          "type": "string"
+        }
+      },
+      "required": [
+        "affect",
+        "letter"
+      ],
+      "title": "AffectLetter",
+      "type": "object"
+    },
+    "CommandCategories": {
+      "additionalProperties": false,
+      "description": "Le 13 categorie del comando `commands` (i nomi stanno nel catalogo `commands.misc.commands.category`).",
+      "properties": {
+        "groups": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Groups",
+          "type": "object"
+        },
+        "commands": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Commands",
+          "type": "object"
+        }
+      },
+      "required": [
+        "groups",
+        "commands"
+      ],
+      "title": "CommandCategories",
+      "type": "object"
+    },
+    "ConsiderSection": {
+      "additionalProperties": false,
+      "description": "Le scale di `consider`: livello, rapporti, danno, attacchi.",
+      "properties": {
+        "level": {
+          "$ref": "#/$defs/Ladder"
+        },
+        "ratio": {
+          "$ref": "#/$defs/Ladder"
+        },
+        "damage": {
+          "$ref": "#/$defs/Ladder"
+        },
+        "attacks": {
+          "$ref": "#/$defs/Ladder"
+        }
+      },
+      "required": [
+        "level",
+        "ratio",
+        "damage",
+        "attacks"
+      ],
+      "title": "ConsiderSection",
+      "type": "object"
+    },
+    "HealthSection": {
+      "additionalProperties": false,
+      "description": "Lo stato di salute a parole.",
+      "properties": {
+        "look": {
+          "$ref": "#/$defs/Ladder"
+        },
+        "prompt": {
+          "$ref": "#/$defs/Ladder"
+        }
+      },
+      "required": [
+        "look",
+        "prompt"
+      ],
+      "title": "HealthSection",
+      "type": "object"
+    },
+    "Ladder": {
+      "additionalProperties": false,
+      "description": "Una scala di gradini, dal primo che il valore soddisfa; `beyond` per chi li supera tutti.",
+      "properties": {
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "beyond": {
+          "title": "Beyond",
+          "type": "string"
+        }
+      },
+      "required": [
+        "steps",
+        "beyond"
+      ],
+      "title": "Ladder",
+      "type": "object"
+    },
+    "PromptSection": {
+      "additionalProperties": false,
+      "description": "I prompt: la maschera di serie, quella degli immortali, quelle numerate di `prompt <n>`, le lettere delle protezioni.",
+      "properties": {
+        "default": {
+          "type": "string",
+          "title": "Default"
+        },
+        "default_immortal": {
+          "title": "Default Immortal",
+          "type": "string"
+        },
+        "presets": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Presets",
+          "type": "object"
+        },
+        "affect_letters": {
+          "items": {
+            "$ref": "#/$defs/AffectLetter"
+          },
+          "title": "Affect Letters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "default",
+        "default_immortal",
+        "presets",
+        "affect_letters"
+      ],
+      "title": "PromptSection",
+      "type": "object"
+    },
+    "ReportSection": {
+      "additionalProperties": false,
+      "description": "Il riepilogo di `pachimud validate --report`.",
+      "properties": {
+        "level_bands": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Level Bands",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level_bands"
+      ],
+      "title": "ReportSection",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "description": "Un gradino: `name` per chi supera `limit` (o resta sotto, secondo la scala).",
+      "properties": {
+        "limit": {
+          "title": "Limit",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "limit",
+        "name"
+      ],
+      "title": "Step",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/presentation.yaml`.",
+  "properties": {
+    "consider": {
+      "$ref": "#/$defs/ConsiderSection"
+    },
+    "how_good": {
+      "$ref": "#/$defs/Ladder"
+    },
+    "health": {
+      "$ref": "#/$defs/HealthSection"
+    },
+    "prompt": {
+      "$ref": "#/$defs/PromptSection"
+    },
+    "command_categories": {
+      "$ref": "#/$defs/CommandCategories"
+    },
+    "report": {
+      "$ref": "#/$defs/ReportSection"
+    }
+  },
+  "required": [
+    "consider",
+    "how_good",
+    "health",
+    "prompt",
+    "command_categories",
+    "report"
+  ],
+  "title": "Presentation",
+  "type": "object"
+}

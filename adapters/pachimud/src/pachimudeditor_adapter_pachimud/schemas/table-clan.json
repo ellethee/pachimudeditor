@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/clan.yaml`.",
+  "properties": {
+    "max_members": {
+      "minimum": 1,
+      "title": "Max Members",
+      "type": "integer"
+    },
+    "max_aspirants": {
+      "minimum": 0,
+      "title": "Max Aspirants",
+      "type": "integer"
+    },
+    "max_circle": {
+      "minimum": 1,
+      "title": "Max Circle",
+      "type": "integer"
+    },
+    "max_commanders": {
+      "minimum": 1,
+      "title": "Max Commanders",
+      "type": "integer"
+    },
+    "glory_for_channel": {
+      "minimum": 0,
+      "title": "Glory For Channel",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "max_members",
+    "max_aspirants",
+    "max_circle",
+    "max_commanders",
+    "glory_for_channel"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

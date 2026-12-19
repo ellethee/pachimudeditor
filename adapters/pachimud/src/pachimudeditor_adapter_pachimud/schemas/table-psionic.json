@@ -1,0 +1,23 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/psionic.yaml`.",
+  "properties": {
+    "strength_die": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Strength Die",
+      "type": "object"
+    },
+    "default_strength_die": {
+      "minimum": 1,
+      "title": "Default Strength Die",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "default_strength_die"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

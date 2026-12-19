@@ -1,0 +1,369 @@
+{
+  "$defs": {
+    "Daylight": {
+      "additionalProperties": false,
+      "description": "Alba e tramonto (ore) per i mesi dell'intervallo.",
+      "properties": {
+        "first": {
+          "minimum": 0,
+          "title": "First",
+          "type": "integer"
+        },
+        "last": {
+          "minimum": 0,
+          "title": "Last",
+          "type": "integer"
+        },
+        "sun_rise": {
+          "minimum": 0,
+          "title": "Sun Rise",
+          "type": "integer"
+        },
+        "sun_set": {
+          "minimum": 1,
+          "title": "Sun Set",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first",
+        "last",
+        "sun_rise",
+        "sun_set"
+      ],
+      "title": "Daylight",
+      "type": "object"
+    },
+    "MonthSpan": {
+      "additionalProperties": false,
+      "description": "Un intervallo di mesi, estremi compresi (il primo mese dell'anno e' lo 0).",
+      "properties": {
+        "first": {
+          "minimum": 0,
+          "title": "First",
+          "type": "integer"
+        },
+        "last": {
+          "minimum": 0,
+          "title": "Last",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ],
+      "title": "MonthSpan",
+      "type": "object"
+    },
+    "Moon": {
+      "additionalProperties": false,
+      "description": "Il ciclo della luna e le ore in cui sorge, cala e fa luce.",
+      "properties": {
+        "cycle_days": {
+          "minimum": 1,
+          "title": "Cycle Days",
+          "type": "integer"
+        },
+        "rise_hour": {
+          "minimum": 0,
+          "title": "Rise Hour",
+          "type": "integer"
+        },
+        "set_hour": {
+          "minimum": 0,
+          "title": "Set Hour",
+          "type": "integer"
+        },
+        "noon_hour": {
+          "minimum": 0,
+          "title": "Noon Hour",
+          "type": "integer"
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/$defs/MoonPhase"
+          },
+          "minItems": 1,
+          "title": "Phases",
+          "type": "array"
+        },
+        "bright": {
+          "$ref": "#/$defs/MonthSpan"
+        },
+        "dark_at_set": {
+          "$ref": "#/$defs/MonthSpan"
+        }
+      },
+      "required": [
+        "cycle_days",
+        "rise_hour",
+        "set_hour",
+        "noon_hour",
+        "phases",
+        "bright",
+        "dark_at_set"
+      ],
+      "title": "Moon",
+      "type": "object"
+    },
+    "MoonPhase": {
+      "additionalProperties": false,
+      "description": "Una fase della luna: vale per i giorni del ciclo prima di `below` (la prima che corrisponde; l'ultima prende il resto).",
+      "properties": {
+        "below": {
+          "minimum": 1,
+          "title": "Below",
+          "type": "integer"
+        },
+        "phase": {
+          "title": "Phase",
+          "type": "string"
+        }
+      },
+      "required": [
+        "below",
+        "phase"
+      ],
+      "title": "MoonPhase",
+      "type": "object"
+    },
+    "Night": {
+      "additionalProperties": false,
+      "description": "Le ore di buio con cui parte il server prima del primo cambio d'ora.",
+      "properties": {
+        "dark_until": {
+          "title": "Dark Until",
+          "type": "integer"
+        },
+        "dark_from": {
+          "title": "Dark From",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "dark_until",
+        "dark_from"
+      ],
+      "title": "Night",
+      "type": "object"
+    },
+    "Pressure": {
+      "additionalProperties": false,
+      "description": "La pressione e le soglie con cui cambia il cielo (sereno, nuvoloso, pioggia, temporale).",
+      "properties": {
+        "min": {
+          "title": "Min",
+          "type": "integer"
+        },
+        "max": {
+          "title": "Max",
+          "type": "integer"
+        },
+        "max_change": {
+          "minimum": 0,
+          "title": "Max Change",
+          "type": "integer"
+        },
+        "start_base": {
+          "title": "Start Base",
+          "type": "integer"
+        },
+        "start_calm_dice": {
+          "minimum": 1,
+          "title": "Start Calm Dice",
+          "type": "integer"
+        },
+        "start_other_dice": {
+          "minimum": 1,
+          "title": "Start Other Dice",
+          "type": "integer"
+        },
+        "target_unstable": {
+          "title": "Target Unstable",
+          "type": "integer"
+        },
+        "target_stable": {
+          "title": "Target Stable",
+          "type": "integer"
+        },
+        "maybe_one_in": {
+          "minimum": 1,
+          "title": "Maybe One In",
+          "type": "integer"
+        },
+        "clear_to_cloudy": {
+          "title": "Clear To Cloudy",
+          "type": "integer"
+        },
+        "clear_to_cloudy_maybe": {
+          "title": "Clear To Cloudy Maybe",
+          "type": "integer"
+        },
+        "cloudy_to_rain": {
+          "title": "Cloudy To Rain",
+          "type": "integer"
+        },
+        "cloudy_to_rain_maybe": {
+          "title": "Cloudy To Rain Maybe",
+          "type": "integer"
+        },
+        "cloudy_to_clear": {
+          "title": "Cloudy To Clear",
+          "type": "integer"
+        },
+        "rain_to_storm_maybe": {
+          "title": "Rain To Storm Maybe",
+          "type": "integer"
+        },
+        "rain_to_cloudy": {
+          "title": "Rain To Cloudy",
+          "type": "integer"
+        },
+        "rain_to_cloudy_maybe": {
+          "title": "Rain To Cloudy Maybe",
+          "type": "integer"
+        },
+        "storm_to_cloudy": {
+          "title": "Storm To Cloudy",
+          "type": "integer"
+        },
+        "storm_to_cloudy_maybe": {
+          "title": "Storm To Cloudy Maybe",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "max_change",
+        "start_base",
+        "start_calm_dice",
+        "start_other_dice",
+        "target_unstable",
+        "target_stable",
+        "maybe_one_in",
+        "clear_to_cloudy",
+        "clear_to_cloudy_maybe",
+        "cloudy_to_rain",
+        "cloudy_to_rain_maybe",
+        "cloudy_to_clear",
+        "rain_to_storm_maybe",
+        "rain_to_cloudy",
+        "rain_to_cloudy_maybe",
+        "storm_to_cloudy",
+        "storm_to_cloudy_maybe"
+      ],
+      "title": "Pressure",
+      "type": "object"
+    },
+    "Season": {
+      "additionalProperties": false,
+      "description": "Un cambio di stagione: dal mese `month` si emette l'evento `signal` (`spring`, `summer`, `fall` o `winter`).",
+      "properties": {
+        "month": {
+          "minimum": 0,
+          "title": "Month",
+          "type": "integer"
+        },
+        "signal": {
+          "title": "Signal",
+          "type": "string"
+        }
+      },
+      "required": [
+        "month",
+        "signal"
+      ],
+      "title": "Season",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/calendar.yaml`.",
+  "properties": {
+    "hours_per_day": {
+      "minimum": 1,
+      "title": "Hours Per Day",
+      "type": "integer"
+    },
+    "days_per_month": {
+      "minimum": 1,
+      "title": "Days Per Month",
+      "type": "integer"
+    },
+    "months_per_year": {
+      "minimum": 1,
+      "title": "Months Per Year",
+      "type": "integer"
+    },
+    "days_per_week": {
+      "minimum": 1,
+      "title": "Days Per Week",
+      "type": "integer"
+    },
+    "played_secs_per_hour": {
+      "minimum": 1,
+      "title": "Played Secs Per Hour",
+      "type": "integer"
+    },
+    "month_messages": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Month Messages",
+      "type": "array"
+    },
+    "seasons": {
+      "items": {
+        "$ref": "#/$defs/Season"
+      },
+      "title": "Seasons",
+      "type": "array"
+    },
+    "daylight": {
+      "items": {
+        "$ref": "#/$defs/Daylight"
+      },
+      "minItems": 1,
+      "title": "Daylight",
+      "type": "array"
+    },
+    "warm_months": {
+      "$ref": "#/$defs/MonthSpan"
+    },
+    "low_pressure_months": {
+      "$ref": "#/$defs/MonthSpan"
+    },
+    "calm_start_months": {
+      "$ref": "#/$defs/MonthSpan"
+    },
+    "moon": {
+      "$ref": "#/$defs/Moon"
+    },
+    "pressure": {
+      "$ref": "#/$defs/Pressure"
+    },
+    "night": {
+      "$ref": "#/$defs/Night"
+    }
+  },
+  "required": [
+    "hours_per_day",
+    "days_per_month",
+    "months_per_year",
+    "days_per_week",
+    "played_secs_per_hour",
+    "month_messages",
+    "seasons",
+    "daylight",
+    "warm_months",
+    "low_pressure_months",
+    "calm_start_months",
+    "moon",
+    "pressure",
+    "night"
+  ],
+  "title": "Calendar",
+  "type": "object"
+}

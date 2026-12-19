@@ -1,0 +1,35 @@
+{
+  "description": "`tables/attacks.yaml`: tipi d'attacco, punti colpiti e soglie di danno.",
+  "properties": {
+    "attacks": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Attacks",
+      "type": "object"
+    },
+    "locations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Locations",
+      "type": "array"
+    },
+    "favoured": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Favoured",
+      "type": "array"
+    },
+    "damage_levels": {
+      "items": {
+        "type": "integer"
+      },
+      "title": "Damage Levels",
+      "type": "array"
+    }
+  },
+  "title": "AttacksFile",
+  "type": "object"
+}

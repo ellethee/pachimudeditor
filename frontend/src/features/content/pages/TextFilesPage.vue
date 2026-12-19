@@ -55,7 +55,7 @@
             :hint="t('content.files.pathHint', { ext: area === 'texts' ? '.txt' : '.yaml' })"
             data-testid="file-path"
           />
-          <code-editor v-model="text" :language="isYaml ? 'yaml' : 'text'" :readonly="readOnly" fill data-testid="file-text" />
+          <code-editor v-model="text" :language="isYaml ? 'yaml' : 'text'" :schema="schema" :readonly="readOnly" fill data-testid="file-text" />
           <q-banner v-if="error" dense rounded class="bg-negative text-white" data-testid="file-error">{{ error }}</q-banner>
           <div class="row items-center q-gutter-sm">
             <q-btn color="primary" no-caps :icon="mdiContentSave" :label="t('forms.save')" :loading="saving" :disable="!dirty || readOnly" data-testid="file-save" @click="save" />
@@ -85,7 +85,7 @@ import { vFitHeight } from '@ilpachi/pachi-kit/ui'
 import CodeEditor from '../../shared/components/CodeEditor.vue'
 import { useWorld } from '../../shared/helpers/world-state'
 import { describeError } from '../helpers/describe-error'
-import { deleteFile, getFile, listFiles, putFile } from '../services/content-files-api'
+import { deleteFile, getFile, getSchema, listFiles, putFile } from '../services/content-files-api'
 import type { FileArea, IFileContent, IFileEntry, ReloadKind } from '../types/content-files'
 
 const props = defineProps<{
@@ -126,6 +126,8 @@ const isYaml = computed(() => {
   const path = (isNew.value ? newPath.value : (current.value?.path ?? '')).trim()
   return path ? path.endsWith('.yaml') : area.value !== 'texts'
 })
+/** JSON Schema della tabella aperta (`table-<nome>`), se il gioco ne ha uno; per gli altri file nessuno. */
+const schema = ref<object | null>(null)
 const dirty = computed(() => text.value !== original.value || (isNew.value && newPath.value.trim() !== ''))
 
 /** Carica gli elenchi di tutte le aree. */
@@ -162,8 +164,24 @@ async function open(row: IRow): Promise<void> {
     current.value = file
     text.value = original.value = file.text
     error.value = ''
+    schema.value = await loadSchema(row.area, row.path)
   } catch (e) {
     $q.notify({ type: 'negative', message: await describeError(e) })
+  }
+}
+
+/**
+ * Lo schema di un file di `tables/` (`tables/gmcp.yaml` -> `table-gmcp`); `null` per le altre aree o se la tabella non ne ha uno.
+ * @param fileArea area del file
+ * @param path percorso relativo all'area
+ */
+async function loadSchema(fileArea: FileArea, path: string): Promise<object | null> {
+  const name = /^([a-z_]+)\.yaml$/.exec(path)?.[1]
+  if (fileArea !== 'tables' || !name) return null
+  try {
+    return await getSchema(`table-${name}`)
+  } catch {
+    return null
   }
 }
 
@@ -174,6 +192,7 @@ async function startCreate(): Promise<void> {
   isNew.value = true
   newPath.value = ''
   current.value = { path: t('content.files.newFile'), layer: 'user', text: '' }
+  schema.value = null
   text.value = original.value = ''
   error.value = ''
 }

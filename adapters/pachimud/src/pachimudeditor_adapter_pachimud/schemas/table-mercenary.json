@@ -1,0 +1,40 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/mercenary.yaml`.",
+  "properties": {
+    "max_hours": {
+      "minimum": 1,
+      "title": "Max Hours",
+      "type": "integer"
+    },
+    "tax_hours": {
+      "minimum": 0,
+      "title": "Tax Hours",
+      "type": "integer"
+    },
+    "max_online": {
+      "minimum": 0,
+      "title": "Max Online",
+      "type": "integer"
+    },
+    "max_level": {
+      "minimum": 1,
+      "title": "Max Level",
+      "type": "integer"
+    },
+    "objective_hours": {
+      "minimum": 1,
+      "title": "Objective Hours",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "max_hours",
+    "tax_hours",
+    "max_online",
+    "max_level",
+    "objective_hours"
+  ],
+  "title": "Balance",
+  "type": "object"
+}

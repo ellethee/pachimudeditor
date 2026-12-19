@@ -1,0 +1,29 @@
+{
+  "additionalProperties": false,
+  "description": "Il contenuto di `tables/dragonlore.yaml`.",
+  "properties": {
+    "fee": {
+      "minimum": 0,
+      "title": "Fee",
+      "type": "integer"
+    },
+    "reduction": {
+      "maximum": 100,
+      "minimum": 0,
+      "title": "Reduction",
+      "type": "integer"
+    },
+    "slain_needed": {
+      "minimum": 0,
+      "title": "Slain Needed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "fee",
+    "reduction",
+    "slain_needed"
+  ],
+  "title": "Balance",
+  "type": "object"
+}
