@@ -443,6 +443,35 @@
           },
           "title": "Trap Damage Kinds",
           "type": "array"
+        },
+        "hit_points": {
+          "$ref": "#/$defs/HitPointThresholds"
+        },
+        "learn_caps": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Learn Caps",
+          "type": "array"
+        },
+        "group_exp": {
+          "$ref": "#/$defs/GroupExp"
+        },
+        "exp_penalty_level": {
+          "minimum": 1,
+          "title": "Exp Penalty Level",
+          "type": "integer"
+        },
+        "breath_min_damage": {
+          "minimum": 0,
+          "title": "Breath Min Damage",
+          "type": "integer"
+        },
+        "breath_cost": {
+          "minimum": 0,
+          "title": "Breath Cost",
+          "type": "integer"
         }
       },
       "required": [
@@ -455,9 +484,77 @@
         "breath_protections",
         "breath_object_damage",
         "peaceful_damage",
-        "trap_damage_kinds"
+        "trap_damage_kinds",
+        "hit_points",
+        "learn_caps",
+        "group_exp",
+        "exp_penalty_level",
+        "breath_min_damage",
+        "breath_cost"
       ],
       "title": "CombatSection",
+      "type": "object"
+    },
+    "GroupExp": {
+      "additionalProperties": false,
+      "description": "L'esperienza di gruppo: il guadagno dei giocatori in piu' e la finestra di livelli che conta per il tetto.",
+      "properties": {
+        "leader_percent": {
+          "minimum": 0,
+          "title": "Leader Percent",
+          "type": "integer"
+        },
+        "member_percent": {
+          "minimum": 0,
+          "title": "Member Percent",
+          "type": "integer"
+        },
+        "max_players": {
+          "minimum": 1,
+          "title": "Max Players",
+          "type": "integer"
+        },
+        "level_range": {
+          "minimum": 1,
+          "title": "Level Range",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "leader_percent",
+        "member_percent",
+        "max_players",
+        "level_range"
+      ],
+      "title": "GroupExp",
+      "type": "object"
+    },
+    "HitPointThresholds": {
+      "additionalProperties": false,
+      "description": "I punti ferita (zero o negativi) sotto cui si cambia posizione: stordito sopra, poi incapace, moribondo, morto.",
+      "properties": {
+        "incapacitated": {
+          "maximum": 0,
+          "title": "Incapacitated",
+          "type": "integer"
+        },
+        "mortally_wounded": {
+          "maximum": 0,
+          "title": "Mortally Wounded",
+          "type": "integer"
+        },
+        "dead": {
+          "maximum": 0,
+          "title": "Dead",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "incapacitated",
+        "mortally_wounded",
+        "dead"
+      ],
+      "title": "HitPointThresholds",
       "type": "object"
     },
     "ItemSave": {
@@ -523,6 +620,11 @@
         "max_immortal": {
           "title": "Max Immortal",
           "type": "integer"
+        },
+        "adept": {
+          "minimum": 1,
+          "title": "Adept",
+          "type": "integer"
         }
       },
       "required": [
@@ -531,7 +633,8 @@
         "saint",
         "demigod",
         "implementor",
-        "max_immortal"
+        "max_immortal",
+        "adept"
       ],
       "title": "LevelsSection",
       "type": "object"
@@ -873,6 +976,16 @@
           "title": "Max Saved Per Room",
           "type": "integer"
         },
+        "corpse_ticks_player": {
+          "minimum": 1,
+          "title": "Corpse Ticks Player",
+          "type": "integer"
+        },
+        "corpse_ticks_mob": {
+          "minimum": 1,
+          "title": "Corpse Ticks Mob",
+          "type": "integer"
+        },
         "blow_thresholds": {
           "additionalProperties": {
             "type": "integer"
@@ -887,6 +1000,8 @@
         "trap_sleep_ticks",
         "max_affects",
         "max_saved_per_room",
+        "corpse_ticks_player",
+        "corpse_ticks_mob",
         "blow_thresholds"
       ],
       "title": "ObjectsSection",
