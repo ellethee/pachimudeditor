@@ -269,6 +269,36 @@
           "title": "Default Language Percent",
           "type": "integer"
         },
+        "start_gold": {
+          "minimum": 0,
+          "title": "Start Gold",
+          "type": "integer"
+        },
+        "start_experience": {
+          "minimum": 0,
+          "title": "Start Experience",
+          "type": "integer"
+        },
+        "start_hit_points": {
+          "minimum": 1,
+          "title": "Start Hit Points",
+          "type": "integer"
+        },
+        "start_mana": {
+          "minimum": 1,
+          "title": "Start Mana",
+          "type": "integer"
+        },
+        "start_move": {
+          "minimum": 1,
+          "title": "Start Move",
+          "type": "integer"
+        },
+        "level_loss_divisor": {
+          "minimum": 1,
+          "title": "Level Loss Divisor",
+          "type": "integer"
+        },
         "max_condition": {
           "minimum": 1,
           "title": "Max Condition",
@@ -358,6 +388,12 @@
         "max_practices",
         "learned_by_practice",
         "default_language_percent",
+        "start_gold",
+        "start_experience",
+        "start_hit_points",
+        "start_mana",
+        "start_move",
+        "level_loss_divisor",
         "max_condition",
         "pkill_min_level",
         "poison_damage",
