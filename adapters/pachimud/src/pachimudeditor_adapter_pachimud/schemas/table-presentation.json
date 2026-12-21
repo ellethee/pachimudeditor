@@ -22,6 +22,24 @@
       "title": "AffectLetter",
       "type": "object"
     },
+    "BuildSection": {
+      "additionalProperties": false,
+      "description": "Altezza e corporatura a parole (`look` su qualcuno).",
+      "properties": {
+        "height": {
+          "$ref": "#/$defs/Ladder"
+        },
+        "weight": {
+          "$ref": "#/$defs/Ladder"
+        }
+      },
+      "required": [
+        "height",
+        "weight"
+      ],
+      "title": "BuildSection",
+      "type": "object"
+    },
     "CommandCategories": {
       "additionalProperties": false,
       "description": "Le 13 categorie del comando `commands` (i nomi stanno nel catalogo `commands.misc.commands.category`).",
@@ -213,6 +231,9 @@
     "health": {
       "$ref": "#/$defs/HealthSection"
     },
+    "build": {
+      "$ref": "#/$defs/BuildSection"
+    },
     "prompt": {
       "$ref": "#/$defs/PromptSection"
     },
@@ -227,6 +248,7 @@
     "consider",
     "how_good",
     "health",
+    "build",
     "prompt",
     "command_categories",
     "report"

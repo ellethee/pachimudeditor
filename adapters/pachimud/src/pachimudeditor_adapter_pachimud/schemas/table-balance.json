@@ -304,6 +304,21 @@
           "title": "Max Condition",
           "type": "integer"
         },
+        "satiated": {
+          "minimum": 0,
+          "title": "Satiated",
+          "type": "integer"
+        },
+        "tipsy": {
+          "minimum": 0,
+          "title": "Tipsy",
+          "type": "integer"
+        },
+        "sloshed": {
+          "minimum": 0,
+          "title": "Sloshed",
+          "type": "integer"
+        },
         "pkill_min_level": {
           "minimum": 1,
           "title": "Pkill Min Level",
@@ -395,6 +410,9 @@
         "start_move",
         "level_loss_divisor",
         "max_condition",
+        "satiated",
+        "tipsy",
+        "sloshed",
         "pkill_min_level",
         "poison_damage",
         "poison_strength",
@@ -972,13 +990,25 @@
           "minimum": 1,
           "title": "Track Global Level",
           "type": "integer"
+        },
+        "run_min_move": {
+          "minimum": 0,
+          "title": "Run Min Move",
+          "type": "integer"
+        },
+        "run_tired_move": {
+          "minimum": 0,
+          "title": "Run Tired Move",
+          "type": "integer"
         }
       },
       "required": [
         "min_step_cost",
         "climb_cost",
         "swim_tired_ticks",
-        "track_global_level"
+        "track_global_level",
+        "run_min_move",
+        "run_tired_move"
       ],
       "title": "MovementSection",
       "type": "object"
@@ -1012,6 +1042,11 @@
           "title": "Max Saved Per Room",
           "type": "integer"
         },
+        "vial_capacity": {
+          "minimum": 1,
+          "title": "Vial Capacity",
+          "type": "integer"
+        },
         "corpse_ticks_player": {
           "minimum": 1,
           "title": "Corpse Ticks Player",
@@ -1036,6 +1071,7 @@
         "trap_sleep_ticks",
         "max_affects",
         "max_saved_per_room",
+        "vial_capacity",
         "corpse_ticks_player",
         "corpse_ticks_mob",
         "blow_thresholds"
@@ -1222,6 +1258,21 @@
           "title": "Junk Max Value",
           "type": "integer"
         },
+        "junk_newbie_level": {
+          "minimum": 1,
+          "title": "Junk Newbie Level",
+          "type": "integer"
+        },
+        "junk_max_exp": {
+          "minimum": 0,
+          "title": "Junk Max Exp",
+          "type": "integer"
+        },
+        "prayer_bonus": {
+          "minimum": 0,
+          "title": "Prayer Bonus",
+          "type": "integer"
+        },
         "carcass_min_weight": {
           "minimum": 0,
           "title": "Carcass Min Weight",
@@ -1265,6 +1316,9 @@
         "once_a_day",
         "prayer_hours",
         "junk_max_value",
+        "junk_newbie_level",
+        "junk_max_exp",
+        "prayer_bonus",
         "carcass_min_weight",
         "ration_weight",
         "web_move_loss",
