@@ -1200,6 +1200,28 @@
           "minimum": 0,
           "title": "Web Move Loss",
           "type": "integer"
+        },
+        "follow_ticks": {
+          "minimum": 1,
+          "title": "Follow Ticks",
+          "type": "integer"
+        },
+        "follow_charisma": {
+          "minimum": 1,
+          "title": "Follow Charisma",
+          "type": "integer"
+        },
+        "follow_fallback": {
+          "minimum": 1,
+          "title": "Follow Fallback",
+          "type": "integer"
+        },
+        "study_levels": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Study Levels",
+          "type": "array"
         }
       },
       "required": [
@@ -1209,7 +1231,11 @@
         "junk_max_value",
         "carcass_min_weight",
         "ration_weight",
-        "web_move_loss"
+        "web_move_loss",
+        "follow_ticks",
+        "follow_charisma",
+        "follow_fallback",
+        "study_levels"
       ],
       "title": "SkillsSection",
       "type": "object"
