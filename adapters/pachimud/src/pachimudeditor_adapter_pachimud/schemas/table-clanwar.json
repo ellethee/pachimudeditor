@@ -6,10 +6,22 @@
       "minimum": 1,
       "title": "Circle",
       "type": "integer"
+    },
+    "warlord_total": {
+      "minimum": 1,
+      "title": "Warlord Total",
+      "type": "integer"
+    },
+    "warlord_single": {
+      "minimum": 1,
+      "title": "Warlord Single",
+      "type": "integer"
     }
   },
   "required": [
-    "circle"
+    "circle",
+    "warlord_total",
+    "warlord_single"
   ],
   "title": "Balance",
   "type": "object"

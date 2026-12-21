@@ -1090,6 +1090,16 @@
           "title": "Max Saved Per Room",
           "type": "integer"
         },
+        "rare_rent": {
+          "minimum": 1,
+          "title": "Rare Rent",
+          "type": "integer"
+        },
+        "legendary_rent": {
+          "minimum": 1,
+          "title": "Legendary Rent",
+          "type": "integer"
+        },
         "vial_capacity": {
           "minimum": 1,
           "title": "Vial Capacity",
@@ -1119,6 +1129,8 @@
         "trap_sleep_ticks",
         "max_affects",
         "max_saved_per_room",
+        "rare_rent",
+        "legendary_rent",
         "vial_capacity",
         "corpse_ticks_player",
         "corpse_ticks_mob",

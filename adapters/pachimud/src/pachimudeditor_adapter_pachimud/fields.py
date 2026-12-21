@@ -32,7 +32,7 @@ EXTRA: dict[ResourceType, list[ExtraFieldDescriptor]] = {
         xf("area"), xf("name"), xf("attacks", "number"), xf("persona", "text"), xf("strength", "number"), xf("dexterity", "number"), xf("constitution", "number"),
         xf("intelligence", "number"), xf("wisdom", "number"), xf("charisma", "number"),
         xf("postmaster", "boolean"), xf("receptionist", "boolean"), xf("weaponImmunity", "number", nullable=True),
-        xf("breath", "flags"), xf("breathCost", "number"), xf("shop", "json"), xf("triggers", "json"),
+        xf("breath", "flags"), xf("breathCost", "number", nullable=True), xf("shop", "json"), xf("triggers", "json"),
         xf("mobPosition", "enum", "mobPosition"), xf("clanId", nullable=True), xf("noise", "json"), xf("permAffects", "flags", "pachimudAffects"),
         xf("immunities", "flags", "pachimudResistance"), xf("resistances", "flags", "pachimudResistance"),
         xf("vulnerabilities", "flags", "pachimudResistance"), xf("spec", "enum", "pachimudMobSpecs", nullable=True), xf("stable", "json"), xf("mercenary", "json"),

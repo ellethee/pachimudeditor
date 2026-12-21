@@ -942,7 +942,6 @@
           "type": "integer"
         },
         "min_remove_level": {
-          "default": 51,
           "title": "Min Remove Level",
           "type": "integer"
         },

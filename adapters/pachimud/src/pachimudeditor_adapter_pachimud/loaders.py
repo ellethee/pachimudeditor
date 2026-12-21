@@ -590,7 +590,7 @@ class LoaderMob(BaseModel):
     receptionist: bool = False
     weapon_immunity: Optional[int] = Field(default=None, ge=0, le=4)
     breath: list[str] = []
-    breath_cost: int = 30
+    breath_cost: Optional[int] = Field(default=None, ge=0)
     teaches_class_ids: Optional[list[str]] = None
     teaches_skill_ids: Optional[list[str]] = None
     triggers: list[LoaderTrigger] = []

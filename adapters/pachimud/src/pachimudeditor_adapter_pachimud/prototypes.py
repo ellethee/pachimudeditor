@@ -74,7 +74,8 @@ class PrototypesMixin(PachimudSupport):
         if "breath" in extra:
             mapping.put(raw, "breath", [str(b) for b in extra["breath"] or []], default=[])
         if "breathCost" in extra:
-            mapping.put(raw, "breath_cost", int(extra["breathCost"]), default=30)
+            value = extra["breathCost"]
+            mapping.put(raw, "breath_cost", None if value in (None, "") else int(value))
         if "shop" in extra:
             mapping.put(raw, "shop", mapping.shop_value(extra["shop"]))
         if "triggers" in extra:

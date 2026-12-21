@@ -1600,9 +1600,17 @@
           "type": "array"
         },
         "breath_cost": {
-          "default": 30,
-          "title": "Breath Cost",
-          "type": "integer"
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Breath Cost"
         },
         "teaches_class_ids": {
           "anyOf": [
