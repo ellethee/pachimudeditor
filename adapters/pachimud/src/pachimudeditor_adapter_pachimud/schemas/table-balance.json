@@ -416,6 +416,47 @@
       "title": "ItemSave",
       "type": "object"
     },
+    "LevelsSection": {
+      "additionalProperties": false,
+      "description": "La scala dei livelli: dove finiscono i mortali e i gradi degli immortali (il livello da cui vale un comando o una regola).",
+      "properties": {
+        "max_mortal": {
+          "minimum": 1,
+          "title": "Max Mortal",
+          "type": "integer"
+        },
+        "creator": {
+          "title": "Creator",
+          "type": "integer"
+        },
+        "saint": {
+          "title": "Saint",
+          "type": "integer"
+        },
+        "demigod": {
+          "title": "Demigod",
+          "type": "integer"
+        },
+        "implementor": {
+          "title": "Implementor",
+          "type": "integer"
+        },
+        "max_immortal": {
+          "title": "Max Immortal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_mortal",
+        "creator",
+        "saint",
+        "demigod",
+        "implementor",
+        "max_immortal"
+      ],
+      "title": "LevelsSection",
+      "type": "object"
+    },
     "LimitsSection": {
       "additionalProperties": false,
       "description": "I limiti di lunghezza e di quantita' che il gioco impone ai testi e agli elenchi.",
@@ -428,6 +469,28 @@
         "password_min": {
           "minimum": 1,
           "title": "Password Min",
+          "type": "integer"
+        },
+        "account_name_min": {
+          "minimum": 1,
+          "title": "Account Name Min",
+          "type": "integer"
+        },
+        "account_name_max": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Account Name Max",
+          "type": "integer"
+        },
+        "character_name_min": {
+          "minimum": 1,
+          "title": "Character Name Min",
+          "type": "integer"
+        },
+        "character_name_max": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Character Name Max",
           "type": "integer"
         },
         "description_max": {
@@ -527,6 +590,10 @@
       "required": [
         "login_tries",
         "password_min",
+        "account_name_min",
+        "account_name_max",
+        "character_name_min",
+        "character_name_max",
         "description_max",
         "board_note_max",
         "report_line_max",
@@ -1094,6 +1161,9 @@
     "admin": {
       "$ref": "#/$defs/AdminSection"
     },
+    "levels": {
+      "$ref": "#/$defs/LevelsSection"
+    },
     "limits": {
       "$ref": "#/$defs/LimitsSection"
     },
@@ -1127,6 +1197,7 @@
     "shop",
     "zone",
     "admin",
+    "levels",
     "limits",
     "scaffold"
   ],
