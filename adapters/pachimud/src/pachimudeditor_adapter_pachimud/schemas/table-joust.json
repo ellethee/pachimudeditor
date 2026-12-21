@@ -6,10 +6,18 @@
       "minimum": 1,
       "title": "Circle",
       "type": "integer"
+    },
+    "gmcp_stages": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Gmcp Stages",
+      "type": "object"
     }
   },
   "required": [
-    "circle"
+    "circle",
+    "gmcp_stages"
   ],
   "title": "Balance",
   "type": "object"

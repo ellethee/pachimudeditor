@@ -16,12 +16,20 @@
       "minimum": 1,
       "title": "Warlord Single",
       "type": "integer"
+    },
+    "gmcp_states": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Gmcp States",
+      "type": "object"
     }
   },
   "required": [
     "circle",
     "warlord_total",
-    "warlord_single"
+    "warlord_single",
+    "gmcp_states"
   ],
   "title": "Balance",
   "type": "object"
