@@ -81,13 +81,41 @@
         },
         "attacks": {
           "$ref": "#/$defs/Ladder"
+        },
+        "detail_attacks": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Detail Attacks",
+          "type": "integer"
+        },
+        "detail_damage": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Detail Damage",
+          "type": "integer"
+        },
+        "detail_hit": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Detail Hit",
+          "type": "integer"
+        },
+        "max_percent": {
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Percent",
+          "type": "integer"
         }
       },
       "required": [
         "level",
         "ratio",
         "damage",
-        "attacks"
+        "attacks",
+        "detail_attacks",
+        "detail_damage",
+        "detail_hit",
+        "max_percent"
       ],
       "title": "ConsiderSection",
       "type": "object"
@@ -146,6 +174,11 @@
           "title": "Default Immortal",
           "type": "string"
         },
+        "immortal_from": {
+          "minimum": 1,
+          "title": "Immortal From",
+          "type": "integer"
+        },
         "presets": {
           "additionalProperties": {
             "type": "string"
@@ -164,6 +197,7 @@
       "required": [
         "default",
         "default_immortal",
+        "immortal_from",
         "presets",
         "affect_letters"
       ],

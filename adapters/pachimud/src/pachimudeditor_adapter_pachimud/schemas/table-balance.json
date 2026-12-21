@@ -112,6 +112,11 @@
           "minimum": 1,
           "title": "Box Slots",
           "type": "integer"
+        },
+        "box_objective_level": {
+          "minimum": 1,
+          "title": "Box Objective Level",
+          "type": "integer"
         }
       },
       "required": [
@@ -119,7 +124,8 @@
         "per_level",
         "unlimited_from",
         "box_price",
-        "box_slots"
+        "box_slots",
+        "box_objective_level"
       ],
       "title": "BankSection",
       "type": "object"
@@ -754,6 +760,11 @@
           "title": "Title Max",
           "type": "integer"
         },
+        "title_input_max": {
+          "minimum": 1,
+          "title": "Title Input Max",
+          "type": "integer"
+        },
         "alias_max": {
           "minimum": 1,
           "title": "Alias Max",
@@ -835,6 +846,7 @@
         "report_line_max",
         "report_file_max",
         "title_max",
+        "title_input_max",
         "alias_max",
         "who_label_width",
         "help_width",
@@ -905,6 +917,38 @@
       "additionalProperties": false,
       "description": "Comportamento dei mob.",
       "properties": {
+        "bonus_magic_user": {
+          "minimum": 0,
+          "title": "Bonus Magic User",
+          "type": "integer"
+        },
+        "bonus_warrior": {
+          "minimum": 0,
+          "title": "Bonus Warrior",
+          "type": "integer"
+        },
+        "bonus_per_attack": {
+          "minimum": 0,
+          "title": "Bonus Per Attack",
+          "type": "integer"
+        },
+        "bonus_hit_points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Bonus Hit Points",
+          "type": "array"
+        },
         "home_search_depth": {
           "minimum": 1,
           "title": "Home Search Depth",
@@ -917,6 +961,10 @@
         }
       },
       "required": [
+        "bonus_magic_user",
+        "bonus_warrior",
+        "bonus_per_attack",
+        "bonus_hit_points",
         "home_search_depth",
         "hunt_rounds"
       ],
