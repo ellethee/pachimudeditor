@@ -204,6 +204,20 @@
       "title": "PromptSection",
       "type": "object"
     },
+    "ReceptionSection": {
+      "additionalProperties": false,
+      "description": "Le parole del receptionist (`offer`).",
+      "properties": {
+        "rare": {
+          "$ref": "#/$defs/Ladder"
+        }
+      },
+      "required": [
+        "rare"
+      ],
+      "title": "ReceptionSection",
+      "type": "object"
+    },
     "ReportSection": {
       "additionalProperties": false,
       "description": "Il riepilogo di `pachimud validate --report`.",
@@ -268,6 +282,9 @@
     "build": {
       "$ref": "#/$defs/BuildSection"
     },
+    "reception": {
+      "$ref": "#/$defs/ReceptionSection"
+    },
     "prompt": {
       "$ref": "#/$defs/PromptSection"
     },
@@ -283,6 +300,7 @@
     "how_good",
     "health",
     "build",
+    "reception",
     "prompt",
     "command_categories",
     "report"

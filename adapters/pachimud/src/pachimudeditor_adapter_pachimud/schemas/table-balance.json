@@ -735,6 +735,12 @@
           "title": "Character Name Max",
           "type": "integer"
         },
+        "mount_name_max": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Mount Name Max",
+          "type": "integer"
+        },
         "description_max": {
           "minimum": 1,
           "title": "Description Max",
@@ -841,6 +847,7 @@
         "account_name_max",
         "character_name_min",
         "character_name_max",
+        "mount_name_max",
         "description_max",
         "board_note_max",
         "report_line_max",
@@ -1343,6 +1350,11 @@
           "title": "Ration Weight",
           "type": "integer"
         },
+        "teacher_margin": {
+          "minimum": 0,
+          "title": "Teacher Margin",
+          "type": "integer"
+        },
         "web_move_loss": {
           "minimum": 0,
           "title": "Web Move Loss",
@@ -1381,6 +1393,7 @@
         "prayer_bonus",
         "carcass_min_weight",
         "ration_weight",
+        "teacher_margin",
         "web_move_loss",
         "follow_ticks",
         "follow_charisma",
