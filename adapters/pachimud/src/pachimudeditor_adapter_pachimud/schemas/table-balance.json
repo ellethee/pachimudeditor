@@ -178,6 +178,29 @@
       "title": "BodySize",
       "type": "object"
     },
+    "BreathObjectDamage": {
+      "additionalProperties": false,
+      "description": "Il danno di un soffio allo zaino di chi lo subisce.",
+      "properties": {
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "stop": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Stop",
+          "type": "array"
+        }
+      },
+      "required": [
+        "message",
+        "stop"
+      ],
+      "title": "BreathObjectDamage",
+      "type": "object"
+    },
     "Category": {
       "additionalProperties": false,
       "description": "Una categoria dalla media dei livelli: `name` per chi ha una media sotto `below`.",
@@ -271,6 +294,13 @@
           "title": "Ego Min Cost",
           "type": "integer"
         },
+        "no_ego_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "No Ego Types",
+          "type": "array"
+        },
         "body_by_size": {
           "additionalProperties": {
             "$ref": "#/$defs/BodySize"
@@ -333,6 +363,7 @@
         "poison_damage",
         "poison_strength",
         "ego_min_cost",
+        "no_ego_types",
         "body_by_size",
         "body_spread",
         "categories",
@@ -347,7 +378,7 @@
     },
     "CombatSection": {
       "additionalProperties": false,
-      "description": "Esperienza e tiro a distanza.",
+      "description": "Esperienza, tiro a distanza e le mappe fisse dei danni (elementi, soffi, trappole).",
       "properties": {
         "exp_cap": {
           "minimum": 1,
@@ -370,13 +401,61 @@
           },
           "title": "Stab Weapon Types",
           "type": "array"
+        },
+        "elements": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Elements",
+          "type": "object"
+        },
+        "attack_elements": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Attack Elements",
+          "type": "object"
+        },
+        "breath_protections": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Breath Protections",
+          "type": "object"
+        },
+        "breath_object_damage": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BreathObjectDamage"
+          },
+          "title": "Breath Object Damage",
+          "type": "object"
+        },
+        "peaceful_damage": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Peaceful Damage",
+          "type": "array"
+        },
+        "trap_damage_kinds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Trap Damage Kinds",
+          "type": "array"
         }
       },
       "required": [
         "exp_cap",
         "see_range",
         "max_throw",
-        "stab_weapon_types"
+        "stab_weapon_types",
+        "elements",
+        "attack_elements",
+        "breath_protections",
+        "breath_object_damage",
+        "peaceful_damage",
+        "trap_damage_kinds"
       ],
       "title": "CombatSection",
       "type": "object"
