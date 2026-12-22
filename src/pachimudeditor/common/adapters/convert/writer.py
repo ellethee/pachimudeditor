@@ -197,7 +197,7 @@ async def _restore(target: WorldAdapter, zone_id: int, snap: SourceZone, index: 
     cmds = [
         ResetCommandIn(
             command_type=c.command_type, if_flag=c.if_flag, arg1=c.arg1, arg2=c.arg2, arg3=c.arg3, arg4=c.arg4,
-            arg_str=c.arg_str, if_value=c.if_value, comment=c.comment, extra=c.extra,
+            arg_str=c.arg_str, count=c.count, if_value=c.if_value, comment=c.comment, extra=c.extra,
         )
         for c in snap.resets
     ]  # fmt: skip

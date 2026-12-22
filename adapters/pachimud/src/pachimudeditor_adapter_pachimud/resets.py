@@ -25,15 +25,15 @@ from pachimudeditor.common.enums import Direction, ZoneCommandType
 from pachimudeditor_adapter_pachimud.loaders import LoaderResetContent, LoaderResetFile
 from pachimudeditor_adapter_pachimud.store import YamlStore, ZoneEntry
 
-Tuple = tuple[ZoneCommandType, int | None, int | None, int | None, int | None, str | None]
-"""`(tipo, arg1, arg2, arg3, arg4, arg_str)`: la forma confrontabile di un comando."""
+Tuple = tuple[ZoneCommandType, int | None, int | None, int | None, int | None, str | None, int]
+"""`(tipo, arg1, arg2, arg3, arg4, arg_str, count)`: la forma confrontabile di un comando."""
 
 
 def _contents(items: list[LoaderResetContent], parent: int) -> list[Tuple]:
     """I `P` dei contenuti di un oggetto (ricorsivi)."""
     out: list[Tuple] = []
     for item in items:
-        out.append((ZoneCommandType.PUT_OBJECT, item.obj_vnum, item.max_existing, parent, None, None))
+        out.append((ZoneCommandType.PUT_OBJECT, item.obj_vnum, item.max_existing, parent, None, None, item.count))
         out += _contents(item.contains, item.obj_vnum)
     return out
 
@@ -49,17 +49,17 @@ def flatten_files(files: list[LoaderResetFile]) -> list[Tuple]:
     for file in files:
         r = file.resets
         for o in r.objects:
-            out.append((ZoneCommandType.LOAD_OBJECT, o.obj_vnum, o.max_existing, o.room_vnum, o.room_limit, None))
+            out.append((ZoneCommandType.LOAD_OBJECT, o.obj_vnum, o.max_existing, o.room_vnum, o.room_limit, None, o.count))
             out += _contents(o.contains, o.obj_vnum)
         for m in r.mobs:
-            out.append((ZoneCommandType.LOAD_MOB, m.mob_vnum, m.max_existing, m.room_vnum, m.room_limit, None))
+            out.append((ZoneCommandType.LOAD_MOB, m.mob_vnum, m.max_existing, m.room_vnum, m.room_limit, None, m.count))
             for i in m.inventory:
                 kind = ZoneCommandType.EQUIP_OBJECT if i.wear_slot else ZoneCommandType.GIVE_OBJECT
-                out.append((kind, i.obj_vnum, i.max_existing, None, None, i.wear_slot or None))
+                out.append((kind, i.obj_vnum, i.max_existing, None, None, i.wear_slot or None, i.count))
                 out += _contents(i.contains, i.obj_vnum)
         for d in r.doors:
             direction = int(Direction[d.direction.upper()]) if d.direction.upper() in Direction.__members__ else 0
-            out.append((ZoneCommandType.SET_DOOR_STATE, d.room_vnum, direction, None, None, d.state.upper()))
+            out.append((ZoneCommandType.SET_DOOR_STATE, d.room_vnum, direction, None, None, d.state.upper(), 1))
     return out
 
 
@@ -67,15 +67,25 @@ def to_out(zone_vnum: int, commands: list[Tuple]) -> list[ResetCommandOut]:
     """I comandi come DTO (`id == orderIndex`)."""
     return [
         ResetCommandOut(
-            id=i, zone_id=zone_vnum, order_index=i, command_type=t, if_flag=False, arg1=a1, arg2=a2, arg3=a3, arg4=a4, arg_str=s
+            id=i,
+            zone_id=zone_vnum,
+            order_index=i,
+            command_type=t,
+            if_flag=False,
+            arg1=a1,
+            arg2=a2,
+            arg3=a3,
+            arg4=a4,
+            arg_str=s,
+            count=n,
         )
-        for i, (t, a1, a2, a3, a4, s) in enumerate(commands)
+        for i, (t, a1, a2, a3, a4, s, n) in enumerate(commands)
     ]
 
 
-def _content(arg1: int, arg2: int | None) -> dict[str, Any]:
-    """Un oggetto senza stanza (`max_existing` assente = nessun limite)."""
-    return {"obj_vnum": arg1, **({} if arg2 is None else {"max_existing": arg2})}
+def _content(arg1: int, arg2: int | None, count: int = 1) -> dict[str, Any]:
+    """Un oggetto senza stanza (`max_existing` assente = nessun limite; `count` solo se > 1, come nel file)."""
+    return {"obj_vnum": arg1, **({} if count == 1 else {"count": count}), **({} if arg2 is None else {"max_existing": arg2})}
 
 
 def build(commands: list[ResetCommandIn]) -> dict[str, list[dict[str, Any]]]:
@@ -94,12 +104,13 @@ def build(commands: list[ResetCommandIn]) -> dict[str, list[dict[str, Any]]]:
         t, loc = c.command_type, ("body", "commands", index)
         a1, a2, a3, a4 = c.arg1, c.arg2, c.arg3, c.arg4
         if t is ZoneCommandType.LOAD_OBJECT:
-            entry = {**_content(a1, a2), "room_vnum": a3, "room_limit": 1 if a4 is None else a4, "contains": []}  # type: ignore[arg-type]
+            entry = {**_content(a1, a2, c.count), "room_vnum": a3, "room_limit": 1 if a4 is None else a4, "contains": []}  # type: ignore[arg-type]
             objects.append(entry)
             mob, placed = None, [entry]
         elif t is ZoneCommandType.LOAD_MOB:
             mob = {
                 "mob_vnum": a1,
+                **({} if c.count == 1 else {"count": c.count}),
                 "max_existing": 1 if a2 is None else a2,
                 "room_vnum": a3,
                 "room_limit": 1 if a4 is None else a4,
@@ -110,7 +121,7 @@ def build(commands: list[ResetCommandIn]) -> dict[str, list[dict[str, Any]]]:
         elif t in (ZoneCommandType.GIVE_OBJECT, ZoneCommandType.EQUIP_OBJECT):
             if mob is None:
                 raise api_error(422, "pachimud.reset_orphan", loc=loc, index=index)
-            entry = {**_content(a1, a2), "contains": []}  # type: ignore[arg-type]
+            entry = {**_content(a1, a2, c.count), "contains": []}  # type: ignore[arg-type]
             if t is ZoneCommandType.EQUIP_OBJECT:
                 entry["wear_slot"] = (c.arg_str or "").strip()
             mob["inventory"].append(entry)
@@ -119,7 +130,7 @@ def build(commands: list[ResetCommandIn]) -> dict[str, list[dict[str, Any]]]:
             parent = next((p for p in reversed(placed) if p["obj_vnum"] == a3), None)
             if parent is None:
                 raise api_error(422, "pachimud.reset_orphan", loc=loc, index=index)
-            entry = {**_content(a1, a2), "contains": []}  # type: ignore[arg-type]
+            entry = {**_content(a1, a2, c.count), "contains": []}  # type: ignore[arg-type]
             parent["contains"].append(entry)
             placed.append(entry)
         elif t is ZoneCommandType.SET_DOOR_STATE:

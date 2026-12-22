@@ -78,6 +78,15 @@ _REQUIRED: dict[Any, tuple[str, ...]] = {
 _ARG_STR_TYPES = (ZoneCommandType.EQUIP_OBJECT, ZoneCommandType.SET_DOOR_STATE)
 """Gli unici comandi in cui `argStr` ha significato."""
 
+COUNT_TYPES = (
+    ZoneCommandType.LOAD_MOB,
+    ZoneCommandType.LOAD_OBJECT,
+    ZoneCommandType.GIVE_OBJECT,
+    ZoneCommandType.EQUIP_OBJECT,
+    ZoneCommandType.PUT_OBJECT,
+)
+"""I comandi che caricano qualcosa: gli unici dove `count` (copie) puo' valere piu' di 1, nei mondi che lo supportano."""
+
 MAX_SANE = 100
 """Oltre questo `max esistenti` si segnala un avvertimento (probabile refuso)."""
 
@@ -138,13 +147,16 @@ def first_structural_message(command_type: ZoneCommandType, **args: Any) -> str 
     return translate(problems[0].code, problems[0].params) if problems else None
 
 
-async def validate_script(lookup: ResetLookup, commands: Sequence[ResetCommandDraft]) -> list[tuple[int, Problem]]:
+async def validate_script(
+    lookup: ResetLookup, commands: Sequence[ResetCommandDraft], *, supports_count: bool = False
+) -> list[tuple[int, Problem]]:
     """Tutti i problemi dello script (ordine di esecuzione = ordine lista) come coppie (indice, problema).
 
     Errori: problemi strutturali e vnum inesistenti. Avvertimenti: `ifFlag` sul primo comando,
     G/E senza un `LOAD_MOB` prima, P il cui contenitore non e' stato caricato prima, massimi
     sospetti (zero, oltre `MAX_SANE`, limite per stanza sopra il globale), porta su un'uscita
-    inesistente o senza porta. Non scrive nulla.
+    inesistente o senza porta. `count != 1` e' un errore se il mondo non lo supporta (`supports_count`) o il comando non
+    carica nulla. Non scrive nulla.
     """
     mob_vnums: set[int] = set()
     object_vnums: set[int] = set()
@@ -186,6 +198,8 @@ async def validate_script(lookup: ResetLookup, commands: Sequence[ResetCommandDr
     for index, c in enumerate(commands):
         t = c.command_type
         out.extend((index, p) for p in structural_problems(t, arg1=c.arg1, arg2=c.arg2, arg3=c.arg3, arg4=c.arg4, arg_str=c.arg_str))
+        if c.count != 1 and not (supports_count and t in COUNT_TYPES):
+            out.append((index, Problem("zones.reset_count_not_allowed", {"index": index, "value": c.count})))
         if c.if_flag and index == 0:
             out.append((index, Problem("zones.reset_if_flag_first", {"index": index}, "warning")))
 

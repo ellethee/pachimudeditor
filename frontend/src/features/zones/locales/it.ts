@@ -98,6 +98,8 @@ export default {
       ifFlag: 'Solo se il passo precedente è riuscito (if_flag)',
       moveUp: 'Sposta su',
       moveDown: 'Sposta giù',
+      count: 'Quantità',
+      countHint: 'Copie da caricare con questo passo (come ripeterlo N volte); ogni copia rispetta i limiti',
       remove: 'Elimina passo',
       direction: 'Direzione',
       slot: 'Slot (es. WIELD, BODY)',

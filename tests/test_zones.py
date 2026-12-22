@@ -110,6 +110,24 @@ async def test_clone(client: httpx.AsyncClient) -> None:
     assert error_code(await client.post("/api/zones/999999/clone", json={"vnum": 99, "name": "x"}), 404) == "zones.not_found"
 
 
+async def test_reset_commands_count_round_trip(client: httpx.AsyncClient) -> None:
+    """`count` va nel file (solo se > 1), torna in lettura e si rifiuta dove non carica nulla."""
+    zone = await by_vnum(client, "zones", 10)
+    url = f"/api/zones/{zone['id']}/reset-commands"
+    body = {"commands": [{"commandType": 1, "arg1": 1001, "arg2": 10, "arg3": 1000, "arg4": 10, "count": 10},
+                         {"commandType": 0, "arg1": 1001, "arg2": 5, "arg3": 1001, "arg4": 5, "count": 3}]}  # fmt: skip
+    saved = data(await client.put(url, json=body))
+    assert [c["count"] for c in saved] == [10, 3]
+    assert data(await client.get(url)) == saved
+    text = (zones_dir() / "ZonaAlfa" / "resets.yaml").read_text()
+    assert "count: 10" in text and "count: 3" in text
+    plain = data(await client.put(url, json={"commands": [{"commandType": 1, "arg1": 1001, "arg2": 1, "arg3": 1000}]}))
+    assert plain[0]["count"] == 1 and "count" not in (zones_dir() / "ZonaAlfa" / "resets.yaml").read_text()
+    door = {"commands": [{"commandType": 5, "arg1": 1000, "arg2": 0, "argStr": "closed", "count": 2}]}
+    assert error_code(await client.put(url, json=door), 422) == "zones.reset_count_not_allowed"
+    assert (await client.put(url, json={"commands": [{"commandType": 1, "arg1": 1001, "arg3": 1000, "count": 0}]})).status_code == 422
+
+
 async def test_reset_commands_get_and_replace(client: httpx.AsyncClient) -> None:
     """GET dello script seminato; PUT sostituisce tutto rinumerando orderIndex."""
     zone = await by_vnum(client, "zones", 10)

@@ -133,6 +133,20 @@
             @update:model-value="model.arg4 = toNumberOrNull($event)"
           />
           <q-input
+            v-if="spec.count && hasCount"
+            :model-value="model.count ?? 1"
+            type="number"
+            min="1"
+            outlined
+            dense
+            stack-label
+            :label="t('zones.resets.count')"
+            :hint="t('zones.resets.countHint')"
+            class="col"
+            data-test="reset-count"
+            @update:model-value="model.count = Math.max(1, toNumberOrNull($event) ?? 1)"
+          />
+          <q-input
             v-if="spec.argStr === 'text'"
             v-model="model.argStr"
             outlined
@@ -213,6 +227,8 @@ const { fieldOf } = useWorld()
 /** Il mondo ha `if_flag` intero / il commento di riga (dichiarati e non "unsupported" dal backend). */
 const hasIfValue = computed(() => fieldOf('reset_command', 'ifValue')?.unsupported === false)
 const hasComment = computed(() => fieldOf('reset_command', 'comment')?.unsupported === false)
+/** Il mondo ha il moltiplicatore `count` (campo dichiarato dal backend). */
+const hasCount = computed(() => fieldOf('reset_command', 'count')?.unsupported === false)
 
 const spec = computed(() => specFor(model.value.commandType))
 const unknownArg1 = computed(() => isUnknownVnum(spec.value.arg1, model.value.arg1, props.lookups))
@@ -245,7 +261,8 @@ function setIfValue(value: string | number | null): void {
  * @param commandType nuovo tipo
  */
 function changeType(commandType: number): void {
-  const { ifFlag, ifValue, comment } = model.value
-  Object.assign(model.value, emptyCommand(commandType), { ifFlag, ifValue, comment })
+  const { ifFlag, ifValue, comment, count } = model.value
+  // il moltiplicatore resta solo se il nuovo tipo carica qualcosa (altrimenti il backend lo rifiuta)
+  Object.assign(model.value, emptyCommand(commandType), { ifFlag, ifValue, comment, count: specFor(commandType).count ? count : undefined })
 }
 </script>

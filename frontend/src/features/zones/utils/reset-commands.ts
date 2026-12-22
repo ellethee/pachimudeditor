@@ -35,6 +35,8 @@ export interface ICommandSpec {
   /** Etichetta di arg4 (numero semplice). */
   arg4LabelKey?: string
   argStr?: 'text' | 'doorState'
+  /** Il passo carica qualcosa: puo' avere un moltiplicatore `count` (nei mondi che lo supportano). */
+  count?: true
 }
 
 /**
@@ -48,18 +50,19 @@ export function specFor(commandType: number): ICommandSpec {
   const room: IVnumArgSpec = { labelKey: 'zones.resets.args.roomVnum', kind: 'room' }
   switch (commandType) {
     case CommandType.LOAD_MOB:
-      return { arg1: mob, arg2: 'number', arg3: room, arg4LabelKey: 'zones.resets.args.roomLimit' }
+      return { arg1: mob, arg2: 'number', arg3: room, arg4LabelKey: 'zones.resets.args.roomLimit', count: true }
     case CommandType.LOAD_OBJECT:
-      return { arg1: obj, arg2: 'number', arg3: room, arg4LabelKey: 'zones.resets.args.roomLimit' }
+      return { arg1: obj, arg2: 'number', arg3: room, arg4LabelKey: 'zones.resets.args.roomLimit', count: true }
     case CommandType.GIVE_OBJECT:
-      return { arg1: obj, arg2: 'number' }
+      return { arg1: obj, arg2: 'number', count: true }
     case CommandType.EQUIP_OBJECT:
-      return { arg1: obj, arg2: 'number', argStr: 'text' }
+      return { arg1: obj, arg2: 'number', argStr: 'text', count: true }
     case CommandType.PUT_OBJECT:
       return {
         arg1: obj,
         arg2: 'number',
         arg3: { labelKey: 'zones.resets.args.containerVnum', kind: 'object' },
+        count: true,
       }
     case CommandType.SET_DOOR_STATE:
       return { arg1: room, arg2: 'direction', argStr: 'doorState' }

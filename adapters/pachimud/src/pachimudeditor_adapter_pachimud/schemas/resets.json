@@ -37,6 +37,12 @@
           "title": "Obj Vnum",
           "type": "integer"
         },
+        "count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
         "max_existing": {
           "anyOf": [
             {
@@ -103,6 +109,12 @@
           "title": "Mob Vnum",
           "type": "integer"
         },
+        "count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
         "max_existing": {
           "title": "Max Existing",
           "type": "integer"
@@ -148,6 +160,12 @@
       "properties": {
         "obj_vnum": {
           "title": "Obj Vnum",
+          "type": "integer"
+        },
+        "count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Count",
           "type": "integer"
         },
         "max_existing": {
@@ -201,6 +219,12 @@
       "properties": {
         "obj_vnum": {
           "title": "Obj Vnum",
+          "type": "integer"
+        },
+        "count": {
+          "default": 1,
+          "minimum": 1,
+          "title": "Count",
           "type": "integer"
         },
         "max_existing": {

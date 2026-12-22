@@ -76,6 +76,8 @@ Come il loader del gioco: `zone.yaml` si cerca ricorsivamente sotto `zones/` e i
   ciascuna), mentre le altre voci, i commenti fra le voci e il resto del file restano byte per byte come erano, anche i testi a capo
   su piu' righe. Il testo ottenuto e' riletto e confrontato con il documento; se non coincide (file con una forma insolita, come un
   trattino su una riga a parte) si ripiega sulla scrittura completa. `zone.yaml` e i file dei reset si scrivono sempre per intero.
+- **Reset con `count`**: una voce con `count: N` (oggetti, mob, inventario, contenuti) e' un solo passo dello script con `count = N`; si riscrive
+  `count` solo se > 1. `count != 1` sui passi che non caricano nulla (porte) o in un altro mondo e' un 422 `zones.reset_count_not_allowed`.
 - **Dove va una nuova entita'**: nel file base della zona (`rooms.yaml`, `mobs.yaml`, `objects.yaml`) o, con `extra.area`, nel file
   di quell'area (`rooms_<area>.yaml`); il file si crea se manca. Cambiare `zoneId` o `extra.area` sposta la voce nel file di
   destinazione. Una **zona nuova** e' una cartella `zones/<Nome>/` con il solo `zone.yaml` (`extra.folder` sceglie il nome, altrimenti

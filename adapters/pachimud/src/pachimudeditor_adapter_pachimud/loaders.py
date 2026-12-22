@@ -100,6 +100,8 @@ class LoaderResetContent(BaseModel):
     """Un oggetto senza stanza: dentro un contenitore o nell'inventario di un mob."""
 
     obj_vnum: int
+    count: int = Field(1, ge=1)
+    """Quante copie carica la voce (come ripeterla `count` volte)."""
     max_existing: int | None = None
     repop_percent: list[Annotated[float, Field(ge=0, le=100)]] = []
     """Probabilita' (%) per la 1a, 2a, 3a... copia nel mondo (l'ultima vale per le successive)."""
@@ -123,6 +125,8 @@ class LoaderResetMob(BaseModel):
     """Un mob da caricare in una stanza, con il suo inventario."""
 
     mob_vnum: int
+    count: int = Field(1, ge=1)
+    """Quante copie carica la voce (come ripeterla `count` volte)."""
     max_existing: int
     room_vnum: int
     room_limit: int

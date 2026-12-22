@@ -225,7 +225,7 @@ def _warnings(
                 out.append(ImportWarning(code="unknown_key", params={"room": room.vnum, "direction": direction, "vnum": ex.key_vnum}))
     from pachimudeditor.common.enums import ZoneCommandType as T
 
-    for index, (t, a1, _a2, a3, _a4, _s) in enumerate(script):
+    for index, (t, a1, _a2, a3, _a4, _s, _n) in enumerate(script):
         refs = {T.LOAD_MOB: [("mob", a1), ("room", a3)], T.LOAD_OBJECT: [("object", a1), ("room", a3)], T.PUT_OBJECT: [("object", a1), ("object", a3)],
                 T.GIVE_OBJECT: [("object", a1)], T.EQUIP_OBJECT: [("object", a1)], T.SET_DOOR_STATE: [("room", a1)]}.get(t, [])  # fmt: skip
         out += [
@@ -284,5 +284,8 @@ def apply(store: YamlStore, parsed: ParsedZone) -> None:
         resets.write(
             store,
             zone,
-            [ResetCommandIn(command_type=t, arg1=a1, arg2=a2, arg3=a3, arg4=a4, arg_str=s) for t, a1, a2, a3, a4, s in new_script],
+            [
+                ResetCommandIn(command_type=t, arg1=a1, arg2=a2, arg3=a3, arg4=a4, arg_str=s, count=n)
+                for t, a1, a2, a3, a4, s, n in new_script
+            ],
         )

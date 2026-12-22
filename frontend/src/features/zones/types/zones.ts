@@ -57,6 +57,8 @@ export interface IResetCommand {
   arg3: number | null
   arg4: number | null
   argStr: string | null
+  /** Copie caricate dal passo (mondi che lo dichiarano, es. PachiMud; altrove assente = 1). */
+  count?: number
   /** `if_flag` come intero (mondi che lo dichiarano, es. Diku Modificato: `> 0` condizionato, `<= 0` sempre, anche -5). */
   ifValue?: number | null
   /** Commento della riga (mondi che lo dichiarano). */

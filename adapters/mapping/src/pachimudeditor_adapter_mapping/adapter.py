@@ -79,7 +79,7 @@ class MappingAdapter(ZonesMixin, PrototypesMixin, WorldAdapter):
             (describe_resource("extra_description", ExtraDescriptionOut, ExtraDescriptionIn), None),
             (describe_resource("mob", MobOut, MobIn), self.mob_map),
             (describe_resource("object", ObjectOut, ObjectIn), self.object_map),
-            (describe_resource("reset_command", ResetCommandOut, ResetCommandIn), None),
+            (describe_resource("reset_command", ResetCommandOut, ResetCommandIn, skip=frozenset({"extra", "count"})), None),
         ]
         resources = []
         for info, mapper in pairs:

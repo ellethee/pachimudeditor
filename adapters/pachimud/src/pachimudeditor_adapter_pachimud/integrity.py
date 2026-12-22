@@ -41,7 +41,7 @@ def collect(store: YamlStore) -> list[Warn]:
         commands = scripts[zone.vnum]
         if not commands and (zone.items["mob"] or zone.items["object"]):
             out.append(Warn("zone_empty_reset_script", "zone", m.vnum, m.name, zone))
-        for index, (t, a1, a2, a3, _a4, _s) in enumerate(commands):
+        for index, (t, a1, a2, a3, _a4, _s, _n) in enumerate(commands):
             refs: list[tuple[str, int | None]] = []
             if t is ZoneCommandType.LOAD_MOB:
                 refs = [("mob", a1), ("room", a3)]

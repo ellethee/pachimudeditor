@@ -193,6 +193,8 @@ class ResetCommandOut(AliasedBaseModel):
     arg3: int | None
     arg4: int | None
     arg_str: str | None
+    count: int = 1
+    """Quante copie carica il passo (O/M/G/E/P; solo i mondi che lo dichiarano, pachimud: `count` dei reset). Gli altri: 1."""
     if_value: int | None = None
     """`if_flag` come intero, per i MUD in cui non e' un booleano (Diku Modificato: `> 0` condizionato, `<= 0` sempre, es. -5)."""
     comment: str | None = None
@@ -214,6 +216,8 @@ class ResetCommandIn(AliasedBaseModel):
     arg3: int | None = Field(default=None, ge=0, le=MAX_INT)
     arg4: int | None = Field(default=None, ge=0, le=MAX_INT)
     arg_str: str | None = None
+    count: int = Field(default=1, ge=1, le=MAX_INT)
+    """Copie da caricare (solo O/M/G/E/P e solo nei mondi che lo dichiarano; altrove != 1 e' un 422)."""
     if_value: int | None = None
     """Se presente prevale su `ifFlag` (MUD con `if_flag` intero)."""
     comment: str | None = None
@@ -254,6 +258,7 @@ class ResetCommandDraft(AliasedBaseModel):
     arg3: int | None = None
     arg4: int | None = None
     arg_str: str | None = None
+    count: int = 1
     if_value: int | None = None
     comment: str | None = None
     extra: dict[str, Any] = Field(default_factory=dict)

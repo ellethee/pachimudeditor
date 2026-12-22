@@ -101,6 +101,8 @@ const en: PachiMessages<typeof it> = {
       ifFlag: 'Only if the previous step succeeded (if_flag)',
       moveUp: 'Move up',
       moveDown: 'Move down',
+      count: 'Quantity',
+      countHint: 'Copies loaded by this step (like repeating it N times); each copy respects the limits',
       remove: 'Delete step',
       direction: 'Direction',
       slot: 'Slot (e.g. WIELD, BODY)',

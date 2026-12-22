@@ -13,6 +13,7 @@ MESSAGES: dict[str, str] = {
     "zones.reset_slot_required": "Per equipaggiare un oggetto serve lo slot (argStr).",
     "zones.reset_invalid_door_state": "Stato della porta non valido («{value}»): usa OPEN, CLOSED o LOCKED.",
     "zones.reset_arg_str_not_allowed": "argStr non è ammesso per questo tipo di comando.",
+    "zones.reset_count_not_allowed": "Il moltiplicatore («count», {value}) non è ammesso: solo i comandi che caricano mob o oggetti, e solo nei mondi che lo supportano.",
     "zones.reset_unknown_mob": "Comando {index}: il mob con vnum {vnum} non esiste.",
     "zones.reset_unknown_object": "Comando {index}: l'oggetto con vnum {vnum} non esiste.",
     "zones.reset_unknown_room": "Comando {index}: la stanza con vnum {vnum} non esiste.",

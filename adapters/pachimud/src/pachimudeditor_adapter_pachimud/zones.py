@@ -248,8 +248,8 @@ class ZonesMixin(PachimudSupport):
         async with self.writing():
             zone = self.zone_or_404(zone_id)
             drafts = [ResetCommandDraft.model_validate(c.model_dump(by_alias=False)) for c in data.commands]
-            rules.raise_script_errors(await rules.validate_script(PachimudResetLookup(self.store), drafts))
-            new = [(c.command_type, c.arg1, c.arg2, c.arg3, c.arg4, c.arg_str) for c in data.commands]
+            rules.raise_script_errors(await rules.validate_script(PachimudResetLookup(self.store), drafts, supports_count=True))
+            new = [(c.command_type, c.arg1, c.arg2, c.arg3, c.arg4, c.arg_str, c.count) for c in data.commands]
             resets.build(data.commands)  # 422 se lo script non e' esprimibile prima di toccare i file
             if _normalized(new) != _normalized(resets.flatten(zone)):
                 resets.write(self.store, zone, data.commands)
@@ -258,17 +258,17 @@ class ZonesMixin(PachimudSupport):
     async def validate_reset_commands(self, zone_id: int, data: ResetDraftScriptIn) -> ResetValidation:
         """Controlla uno script senza salvarlo (errori e avvertimenti per passo)."""
         self.zone_or_404(zone_id)
-        issues = rules.to_issues(await rules.validate_script(PachimudResetLookup(self.store), data.commands))
+        issues = rules.to_issues(await rules.validate_script(PachimudResetLookup(self.store), data.commands, supports_count=True))
         return ResetValidation(ok=not any(i.severity == "error" for i in issues), issues=issues)
 
 
 def _normalized(commands: list[Any]) -> list[tuple[Any, ...]]:
     """Comandi come tuple confrontabili (gli argomenti opzionali assenti valgono come nel file: massimo 1, limite 1)."""
     out = []
-    for t, a1, a2, a3, a4, s in commands:
+    for t, a1, a2, a3, a4, s, n in commands:
         if t.name in ("LOAD_OBJECT", "LOAD_MOB"):
             a2, a4 = 1 if a2 is None else a2, 1 if a4 is None else a4
-        out.append((t, a1, a2, a3, a4, (s or "").upper() if t.name == "SET_DOOR_STATE" else s))
+        out.append((t, a1, a2, a3, a4, (s or "").upper() if t.name == "SET_DOOR_STATE" else s, n))
     return out
 
 
@@ -281,4 +281,5 @@ def _as_in(command: ResetCommandOut) -> Any:
         arg3=command.arg3,
         arg4=command.arg4,
         arg_str=command.arg_str,
+        count=command.count,
     )

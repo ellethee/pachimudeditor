@@ -114,6 +114,7 @@ const store = useZonesStore()
 const { readOnly, fieldOf } = useWorld()
 const hasIfValue = computed(() => fieldOf('reset_command', 'ifValue')?.unsupported === false)
 const hasComment = computed(() => fieldOf('reset_command', 'comment')?.unsupported === false)
+const hasCount = computed(() => fieldOf('reset_command', 'count')?.unsupported === false)
 
 const zones = ref<IZone[]>([])
 const rows = ref<IEditableRow[]>([])
@@ -202,6 +203,7 @@ async function loadRows(): Promise<void> {
           // solo nei mondi che li dichiarano (Diku Modificato): senza, un salvataggio perderebbe condizione e commento
           ...(hasIfValue.value ? { ifValue: c.ifValue ?? (c.ifFlag ? 1 : 0) } : {}),
           ...(hasComment.value ? { comment: c.comment ?? null } : {}),
+          ...(hasCount.value ? { count: c.count ?? 1 } : {}),
         },
       }))
     baseline.value = serialize()

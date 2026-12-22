@@ -93,7 +93,7 @@ class DikumodAdapter(ZonesMixin, RoomsMixin, PrototypesMixin, MetaMixin, Players
             describe_resource("extra_description", ExtraDescriptionOut, ExtraDescriptionIn),
             describe_resource("mob", MobOut, MobIn),
             describe_resource("object", ObjectOut, ObjectIn),
-            describe_resource("reset_command", ResetCommandOut, ResetCommandIn),
+            describe_resource("reset_command", ResetCommandOut, ResetCommandIn, skip=frozenset({"extra", "count"})),
         ]
         return AdapterInfo(
             id=self.config.id,
